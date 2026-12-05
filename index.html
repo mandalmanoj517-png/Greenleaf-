@@ -8,37 +8,42 @@
 
 <style>
 :root{
-  --green-dark:#0e4f29;
-  --green-main:#177a3e;
+  --green-dark:#0d4725;
+  --green-main:#16793d;
   --green-leaf:#5eb01e;
-  --green-soft:#e7f6ec;
+  --green-soft:#e8f6ed;
   --orange-accent:#f37a12;
-  --orange-deep:#d96202;
-  --orange-soft:#fff2e4;
-  --bg-page:#f2f8f4;
+  --orange-deep:#d65f00;
+  --orange-soft:#fff2e3;
+  --bg-page:#f1f8f4;
   --surface:#ffffff;
-  --text-dark:#17291e;
-  --text-muted:#556b5d;
-  --border-soft:#d9ebe0;
-  --shadow-sm:0 4px 14px rgba(14,79,41,0.06);
-  --shadow-md:0 10px 26px rgba(14,79,41,0.12);
+  --text-dark:#15281c;
+  --text-muted:#546a5c;
+  --border-soft:#d7eae0;
+  --shadow-sm:0 4px 14px rgba(13,71,37,0.06);
+  --shadow-md:0 12px 28px rgba(13,71,37,0.13);
 }
 
 *{box-sizing:border-box}
 body{
   margin:0;
   background:
-    radial-gradient(circle at 88% 4%, #dcf2e4 0%, transparent 36%),
-    radial-gradient(circle at 8% 18%, #fff0df 0%, transparent 32%),
+    radial-gradient(circle at 90% 3%, #daf2e3 0%, transparent 36%),
+    radial-gradient(circle at 6% 18%, #ffefd9 0%, transparent 32%),
     var(--bg-page);
   color:var(--text-dark);
   font-family:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif;
   min-height:100vh;
   line-height:1.45;
+  padding-bottom:74px;
+}
+
+@media (min-width:861px){
+  body{padding-bottom:24px}
 }
 
 .promo-strip{
-  background:linear-gradient(90deg,#0c4423 0%,var(--green-main) 52%,var(--orange-accent) 100%);
+  background:linear-gradient(90deg,#0b4021 0%,var(--green-main) 52%,var(--orange-accent) 100%);
   color:#fff;
   text-align:center;
   padding:8px 14px;
@@ -48,25 +53,25 @@ body{
 }
 
 header{
-  background:linear-gradient(135deg,#0c4b26 0%,var(--green-main) 58%,#218d4a 100%);
+  background:linear-gradient(135deg,#0b4623 0%,var(--green-main) 58%,#228e4b 100%);
   color:#fff;
-  padding:18px 20px 22px;
-  box-shadow:0 8px 24px rgba(12,75,38,0.22);
+  padding:16px 20px 20px;
+  box-shadow:0 8px 24px rgba(11,70,35,0.22);
   border-bottom:4px solid var(--orange-accent);
 }
 .header-inner{
-  max-width:1060px;
+  max-width:1080px;
   margin:0 auto;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:18px;
+  gap:16px;
   flex-wrap:wrap;
 }
 .brand-lockup{
   display:flex;
   align-items:center;
-  gap:16px;
+  gap:15px;
   flex-wrap:wrap;
 }
 .site-logo-wrap{
@@ -74,34 +79,34 @@ header{
   padding:7px 14px;
   border-radius:16px;
   box-shadow:0 8px 20px rgba(0,0,0,0.18);
-  border:2px solid rgba(243,122,18,0.5);
+  border:2px solid rgba(243,122,18,0.55);
   display:inline-flex;
   align-items:center;
   justify-content:center;
   flex-shrink:0;
 }
 .site-logo{
-  height:66px;
+  height:62px;
   width:auto;
-  max-width:190px;
+  max-width:185px;
   object-fit:contain;
   display:block;
 }
 .header-copy h1{
-  margin:0 0 4px;
-  font-size:28px;
+  margin:0 0 3px;
+  font-size:27px;
   font-weight:900;
   letter-spacing:0.2px;
 }
 .header-copy p{
   margin:0;
   opacity:0.95;
-  font-size:14px;
+  font-size:13.8px;
 }
 .header-pill{
-  background:linear-gradient(135deg,#fff5e8 0%,#ffe2c2 100%);
-  color:#8d3c00;
-  border:1px solid #ffc78a;
+  background:linear-gradient(135deg,#fff5e8 0%,#ffe1bf 100%);
+  color:#8c3a00;
+  border:1px solid #ffc685;
   padding:8px 15px;
   border-radius:999px;
   font-size:12.5px;
@@ -111,7 +116,7 @@ header{
 }
 
 nav{
-  background:rgba(255,255,255,0.94);
+  background:rgba(255,255,255,0.95);
   backdrop-filter:blur(12px);
   padding:10px 14px;
   display:flex;
@@ -130,9 +135,58 @@ nav button{
   font-size:13.5px;
 }
 
+/* MOBILE BOTTOM BAR */
+.mobile-bottom-nav{
+  display:none;
+}
+@media (max-width:860px){
+  .mobile-bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:45;
+    background:rgba(255,255,255,0.98);
+    backdrop-filter:blur(12px);
+    border-top:1.5px solid var(--border-soft);
+    box-shadow:0 -6px 20px rgba(13,71,37,0.12);
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    padding:6px 6px 8px;
+    gap:4px;
+  }
+  .mobile-bottom-nav button{
+    margin:0;
+    padding:7px 4px;
+    border-radius:12px;
+    font-size:11.5px;
+    font-weight:800;
+    background:transparent;
+    color:var(--green-dark);
+    box-shadow:none;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:2px;
+  }
+  .mobile-bottom-nav button:hover{
+    background:var(--green-soft);
+    transform:none;
+    box-shadow:none;
+  }
+  .mob-badge{
+    background:var(--orange-accent);
+    color:#fff;
+    border-radius:999px;
+    padding:1px 6px;
+    font-size:10px;
+    font-weight:900;
+  }
+}
+
 main{
-  max-width:1060px;
-  margin:22px auto 38px;
+  max-width:1080px;
+  margin:20px auto 36px;
   padding:0 14px;
 }
 
@@ -140,7 +194,7 @@ button{
   border:0;
   border-radius:11px;
   padding:10px 16px;
-  background:linear-gradient(135deg,var(--green-main) 0%,#115c2e 100%);
+  background:linear-gradient(135deg,var(--green-main) 0%,#105a2d 100%);
   color:#fff;
   cursor:pointer;
   margin:3px;
@@ -151,7 +205,7 @@ button{
 button:hover{
   filter:brightness(1.06);
   transform:translateY(-1px);
-  box-shadow:0 6px 14px rgba(17,92,46,0.24);
+  box-shadow:0 6px 14px rgba(16,90,45,0.24);
 }
 button:active{transform:translateY(0)}
 button:disabled{
@@ -202,6 +256,148 @@ input:focus,textarea:focus,select:focus{
   outline:none;
   border-color:var(--green-main);
   box-shadow:0 0 0 4px rgba(23,122,62,0.14);
+}
+
+/* TRUST SLIDESHOW (STORE & FARM FIELD) */
+.trust-carousel{
+  position:relative;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:var(--shadow-md);
+  border:1.5px solid var(--border-soft);
+  margin-bottom:18px;
+  background:#0e3d21;
+}
+.slides-track{
+  display:flex;
+  transition:transform 0.45s cubic-bezier(0.22,1,0.36,1);
+}
+.trust-slide{
+  min-width:100%;
+  height:285px;
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  background-size:cover;
+  background-position:center;
+}
+@media (max-width:640px){
+  .trust-slide{height:235px}
+}
+.trust-slide::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(9,36,20,0.12) 0%,rgba(9,36,20,0.48) 48%,rgba(8,30,17,0.90) 100%);
+}
+.slide-content{
+  position:relative;
+  z-index:2;
+  padding:22px 24px 28px;
+  color:#fff;
+  max-width:680px;
+}
+.slide-pill{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--orange-accent) 0%,var(--orange-deep) 100%);
+  color:#fff;
+  font-size:11.5px;
+  font-weight:800;
+  letter-spacing:0.5px;
+  padding:4px 12px;
+  border-radius:999px;
+  margin-bottom:8px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.22);
+}
+.slide-content h3{
+  margin:0 0 6px;
+  font-size:23px;
+  font-weight:900;
+  line-height:1.2;
+}
+@media (max-width:640px){
+  .slide-content h3{font-size:18px}
+}
+.slide-content p{
+  margin:0;
+  font-size:13.8px;
+  color:#e8f6ed;
+  opacity:0.96;
+}
+.carousel-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:3;
+  width:38px;
+  height:38px;
+  border-radius:999px;
+  padding:0;
+  margin:0;
+  background:rgba(255,255,255,0.9);
+  color:var(--green-dark);
+  font-size:18px;
+  font-weight:900;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 4px 12px rgba(0,0,0,0.22);
+}
+.carousel-arrow.prev{left:12px}
+.carousel-arrow.next{right:12px}
+.carousel-dots{
+  position:absolute;
+  bottom:10px;
+  right:18px;
+  z-index:3;
+  display:flex;
+  gap:7px;
+}
+.carousel-dot{
+  width:9px;
+  height:9px;
+  border-radius:999px;
+  border:0;
+  padding:0;
+  margin:0;
+  background:rgba(255,255,255,0.45);
+  cursor:pointer;
+  transition:width 0.25s ease,background 0.25s ease;
+}
+.carousel-dot.active{
+  width:24px;
+  background:var(--orange-accent);
+}
+
+.trust-strip-badges{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:10px;
+  margin-bottom:18px;
+}
+.trust-mini-card{
+  background:#fff;
+  border:1px solid var(--border-soft);
+  border-radius:14px;
+  padding:11px 14px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  box-shadow:var(--shadow-sm);
+  font-size:13px;
+  font-weight:700;
+  color:var(--green-dark);
+}
+.trust-mini-icon{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:var(--green-soft);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:17px;
+  flex-shrink:0;
 }
 
 .radius-banner{
@@ -347,7 +543,7 @@ input:focus,textarea:focus,select:focus{
   background:linear-gradient(125deg,#ffffff 0%,#e8f7ee 62%,var(--orange-soft) 100%);
   border:1px solid var(--border-soft);
   border-radius:20px;
-  padding:20px 24px;
+  padding:18px 22px;
   margin-bottom:16px;
   box-shadow:var(--shadow-sm);
   display:flex;
@@ -374,7 +570,7 @@ input:focus,textarea:focus,select:focus{
 }
 .shop-hero h2{
   margin:0 0 4px;
-  font-size:23px;
+  font-size:22px;
   font-weight:900;
   color:var(--green-dark);
 }
@@ -439,7 +635,7 @@ input:focus,textarea:focus,select:focus{
   overflow:hidden;
 }
 .product:hover{
-  transform:translateY(-5px);
+  transform:translateY(-4px);
   box-shadow:var(--shadow-md);
   border-color:#b5dcc4;
 }
@@ -523,6 +719,28 @@ input:focus,textarea:focus,select:focus{
 .product .add-btn:hover{
   box-shadow:0 6px 16px rgba(217,98,2,0.32);
 }
+.card-stepper{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  background:var(--green-soft);
+  border:1.5px solid #a9d5ba;
+  border-radius:11px;
+  padding:4px 6px;
+}
+.card-stepper button{
+  margin:0;
+  padding:6px 12px;
+  border-radius:8px;
+  font-size:15px;
+  line-height:1;
+}
+.card-stepper .step-qty{
+  font-weight:900;
+  color:var(--green-dark);
+  font-size:14px;
+}
 
 .cat-tag{
   display:inline-block;
@@ -583,6 +801,34 @@ input:focus,textarea:focus,select:focus{
   margin-top:10px;
 }
 
+/* TOAST NOTIFICATION */
+#toastBanner{
+  position:fixed;
+  bottom:82px;
+  right:18px;
+  z-index:120;
+  background:#0e4725;
+  color:#fff;
+  padding:11px 16px;
+  border-radius:12px;
+  font-size:13.5px;
+  font-weight:700;
+  box-shadow:0 12px 26px rgba(0,0,0,0.24);
+  border-left:4px solid var(--orange-accent);
+  opacity:0;
+  transform:translateY(14px);
+  pointer-events:none;
+  transition:opacity 0.22s ease,transform 0.22s ease;
+  max-width:340px;
+}
+#toastBanner.show{
+  opacity:1;
+  transform:translateY(0);
+}
+@media (min-width:861px){
+  #toastBanner{bottom:22px}
+}
+
 #billModalBackdrop{
   position:fixed;
   inset:0;
@@ -628,15 +874,15 @@ input:focus,textarea:focus,select:focus{
 .bill-totals .bill-grand{font-size:17px;font-weight:bold;color:#176b3a;border-top:1px solid #bbb;padding-top:8px;margin-top:8px}
 
 @media print{
-  body{background:#fff}
-  .promo-strip,header,nav,#userStatusBar,main,.site-footer,#billModalBackdrop{display:none !important}
+  body{background:#fff;padding-bottom:0}
+  .promo-strip,header,nav,.mobile-bottom-nav,#toastBanner,#userStatusBar,main,.site-footer,#billModalBackdrop{display:none !important}
   #printBillArea{display:block !important;padding:10px}
   .bill-box{max-width:100%;border:none;box-shadow:none;padding:0}
 }
 
 .site-footer{
   margin-top:38px;
-  background:linear-gradient(135deg,#0c4b26 0%,#156736 100%);
+  background:linear-gradient(135deg,#0b4623 0%,#156736 100%);
   color:var(--green-soft);
   padding:18px 20px;
   text-align:center;
@@ -649,7 +895,7 @@ input:focus,textarea:focus,select:focus{
 <body>
 
 <div class="promo-strip">
-  &#127807; Farm-Fresh Groceries &bull; Free Delivery on orders &#8377;500+ &bull; Cash on Delivery Available
+  &#127807; Direct From Farm &amp; Local Store &bull; Free Delivery on orders &#8377;500+ &bull; Cash on Delivery
 </div>
 
 <header>
@@ -682,6 +928,33 @@ input:focus,textarea:focus,select:focus{
 
   <!-- SHOP SECTION -->
   <section id="shop">
+    <!-- STORE & FARM FIELD TRUST SLIDESHOW -->
+    <div class="trust-carousel" aria-label="Store and Farm Field Showcase">
+      <div id="slidesTrack" class="slides-track"></div>
+      <button type="button" class="carousel-arrow prev" aria-label="Previous slide" onclick="prevSlide()">&#8249;</button>
+      <button type="button" class="carousel-arrow next" aria-label="Next slide" onclick="nextSlide()">&#8250;</button>
+      <div id="carouselDots" class="carousel-dots"></div>
+    </div>
+
+    <div class="trust-strip-badges">
+      <div class="trust-mini-card">
+        <span class="trust-mini-icon">&#127806;</span>
+        <span>Khet se Seedha Fresh Harvest</span>
+      </div>
+      <div class="trust-mini-card">
+        <span class="trust-mini-icon">&#127978;</span>
+        <span>Hygienic Local City Stores</span>
+      </div>
+      <div class="trust-mini-card">
+        <span class="trust-mini-icon">&#128205;</span>
+        <span>5 km Fast Local Delivery</span>
+      </div>
+      <div class="trust-mini-card">
+        <span class="trust-mini-icon">&#128181;</span>
+        <span>Pay Cash on Delivery (COD)</span>
+      </div>
+    </div>
+
     <div class="shop-hero">
       <div>
         <h2>Fresh Grocery Products</h2>
@@ -830,6 +1103,17 @@ input:focus,textarea:focus,select:focus{
       <div id="adminSalesStats" class="stats-grid">Loading stats...</div>
     </div>
 
+    <div class="panel" id="adminShowcaseSlidesPanel">
+      <h2>Store &amp; Farm Field Slides (Trust Showcase)</h2>
+      <p class="small">Shop ke upar chalne wale slides ki photo URL aur title/subtitle yahan se update kar sakte hain (khali chhodne par default fresh farm/store visuals chalenge).</p>
+      <input id="slide1ImgInput" placeholder="Slide 1 (Farm Field) Image URL">
+      <input id="slide1TitleInput" placeholder="Slide 1 Title (e.g. Freshly Harvested Farm Produce)">
+      <input id="slide2ImgInput" placeholder="Slide 2 (Greenleaf Store) Image URL">
+      <input id="slide2TitleInput" placeholder="Slide 2 Title (e.g. Clean &amp; Well-Stocked Local Store)">
+      <button type="button" id="saveSlidesBtn" onclick="saveShowcaseSlides()">Save Slides</button>
+      <p id="slidesMsg" class="small"></p>
+    </div>
+
     <div class="panel" id="adminStoreLocationPanel">
       <h2>Multi-City Stores &amp; Delivery Radius (Live Firestore)</h2>
       <p class="small"><b>Use Current GPS</b> dabate hi store ke coordinates aur <b>City</b> apne aap fill ho jayenge. Ya Google Maps link/coordinates paste karke bhi set kar sakte hain.</p>
@@ -898,6 +1182,17 @@ input:focus,textarea:focus,select:focus{
 
 </main>
 
+<!-- MOBILE QUICK NAVIGATION -->
+<div class="mobile-bottom-nav" aria-label="Mobile Navigation">
+  <button type="button" onclick="showShop()"><span>&#127968;</span><span>Shop</span></button>
+  <button type="button" onclick="showCart()"><span>&#128722;</span><span>Cart <span id="mobCartCount" class="mob-badge">0</span></span></button>
+  <button type="button" onclick="showTrackOrder()"><span>&#128230;</span><span>Track</span></button>
+  <button type="button" onclick="currentUser && !currentUser.isAdmin ? showMyOrders() : (currentUser && currentUser.isAdmin ? showAdminPanel() : showCustomerAuth())"><span>&#128100;</span><span>Account</span></button>
+</div>
+
+<!-- TOAST BANNER -->
+<div id="toastBanner" role="status" aria-live="polite"></div>
+
 <!-- ON-SCREEN BILL MODAL -->
 <div id="billModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="billModalTitle" onclick="handleBillBackdropClick(event)">
   <div class="bill-modal-card">
@@ -932,6 +1227,191 @@ const DEFAULT_SVG_LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(`
 </svg>
 `);
 const LOGO_SRC = CUSTOM_LOGO_URL.trim() || DEFAULT_SVG_LOGO;
+
+const FARM_SLIDE_FALLBACK_BG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1b6b3a"/>
+      <stop offset="100%" stop-color="#0d3a1f"/>
+    </linearGradient>
+    <linearGradient id="field" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#288c4b"/>
+      <stop offset="55%" stop-color="#4ba828"/>
+      <stop offset="100%" stop-color="#78be20"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#sky)"/>
+  <circle cx="980" cy="95" r="54" fill="#f59e0b" opacity="0.28"/>
+  <path d="M0 245 Q320 205 640 248 T1200 232 L1200 420 L0 420 Z" fill="url(#field)"/>
+  <path d="M0 295 Q360 265 760 302 T1200 285 L1200 420 L0 420 Z" fill="#1b6938" opacity="0.55"/>
+</svg>
+`);
+
+const STORE_SLIDE_FALLBACK_BG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <defs>
+    <linearGradient id="stbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e4a27"/>
+      <stop offset="65%" stop-color="#18783e"/>
+      <stop offset="100%" stop-color="#9e4d0a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#stbg)"/>
+  <rect x="760" y="70" width="320" height="220" rx="22" fill="#ffffff" opacity="0.1"/>
+  <rect x="790" y="105" width="120" height="75" rx="10" fill="#ffffff" opacity="0.16"/>
+  <rect x="930" y="105" width="120" height="75" rx="10" fill="#ffffff" opacity="0.16"/>
+  <rect x="790" y="198" width="260" height="65" rx="10" fill="#f37a12" opacity="0.22"/>
+</svg>
+`);
+
+const DEFAULT_SLIDES = [
+  {
+    badge: "OUR FARM FIELDS",
+    title: "Khet Se Seedha Fresh Harvest",
+    desc: "Subah-subah tode gaye taze sabzi, fal aur daily essentials — bina kisi purane cold-storage jhanjhat ke.",
+    image: "",
+    fallbackBg: FARM_SLIDE_FALLBACK_BG
+  },
+  {
+    badge: "OUR LOCAL STORES",
+    title: "Saaf-Suthre Store & 5 km Fast Delivery",
+    desc: "Har city ke local Greenleaf store se aapke 5 km radius ke andar jaldi aur bharosemand delivery.",
+    image: "",
+    fallbackBg: STORE_SLIDE_FALLBACK_BG
+  },
+  {
+    badge: "FRESHNESS PROMISE",
+    title: "Quality Check & Cash on Delivery",
+    desc: "Har order pack karne se pehle quality check hota hai aur ₹500+ ke order par free delivery milti hai.",
+    image: "",
+    fallbackBg: FARM_SLIDE_FALLBACK_BG
+  }
+];
+
+let showcaseSlides = DEFAULT_SLIDES.map(s => ({ ...s }));
+let activeSlideIndex = 0;
+let slideTimer = null;
+
+function renderShowcaseSlides() {
+  const track = document.getElementById("slidesTrack");
+  const dots = document.getElementById("carouselDots");
+  if (!track || !dots) return;
+
+  track.innerHTML = showcaseSlides.map(sl => {
+    const bgUrl = sl.image && sl.image.trim() ? sl.image.trim() : sl.fallbackBg;
+    return `
+      <div class="trust-slide" style="background-image:url('${escapeHTML(bgUrl)}');">
+        <div class="slide-content">
+          <span class="slide-pill">${escapeHTML(sl.badge)}</span>
+          <h3>${escapeHTML(sl.title)}</h3>
+          <p>${escapeHTML(sl.desc)}</p>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  dots.innerHTML = showcaseSlides.map((_, idx) => `
+    <button type="button" class="carousel-dot ${idx === activeSlideIndex ? "active" : ""}" aria-label="Slide ${idx + 1}" onclick="goToSlide(${idx})"></button>
+  `).join("");
+
+  track.style.transform = `translateX(-${activeSlideIndex * 100}%)`;
+}
+
+function goToSlide(idx) {
+  const total = showcaseSlides.length;
+  if (!total) return;
+  activeSlideIndex = ((idx % total) + total) % total;
+  renderShowcaseSlides();
+  restartSlideTimer();
+}
+
+function nextSlide() {
+  goToSlide(activeSlideIndex + 1);
+}
+
+function prevSlide() {
+  goToSlide(activeSlideIndex - 1);
+}
+
+function restartSlideTimer() {
+  if (slideTimer) clearInterval(slideTimer);
+  slideTimer = setInterval(() => {
+    const shopSec = document.getElementById("shop");
+    if (shopSec && !shopSec.classList.contains("hidden")) {
+      activeSlideIndex = (activeSlideIndex + 1) % showcaseSlides.length;
+      renderShowcaseSlides();
+    }
+  }, 4800);
+}
+
+function populateSlideForm() {
+  const s1Img = document.getElementById("slide1ImgInput");
+  const s1Title = document.getElementById("slide1TitleInput");
+  const s2Img = document.getElementById("slide2ImgInput");
+  const s2Title = document.getElementById("slide2TitleInput");
+  if (s1Img) s1Img.value = showcaseSlides[0]?.image || "";
+  if (s1Title) s1Title.value = showcaseSlides[0]?.title || "";
+  if (s2Img) s2Img.value = showcaseSlides[1]?.image || "";
+  if (s2Title) s2Title.value = showcaseSlides[1]?.title || "";
+}
+
+async function saveShowcaseSlides() {
+  const msg = document.getElementById("slidesMsg");
+  const s1Img = (document.getElementById("slide1ImgInput")?.value || "").trim();
+  const s1Title = (document.getElementById("slide1TitleInput")?.value || "").trim() || DEFAULT_SLIDES[0].title;
+  const s2Img = (document.getElementById("slide2ImgInput")?.value || "").trim();
+  const s2Title = (document.getElementById("slide2TitleInput")?.value || "").trim() || DEFAULT_SLIDES[1].title;
+
+  showcaseSlides[0] = { ...DEFAULT_SLIDES[0], image: s1Img, title: s1Title };
+  showcaseSlides[1] = { ...DEFAULT_SLIDES[1], image: s2Img, title: s2Title };
+  activeSlideIndex = 0;
+  renderShowcaseSlides();
+
+  if (typeof window.firebaseSaveSlidesConfig === "function") {
+    try {
+      await window.firebaseSaveSlidesConfig({ slide1Img: s1Img, slide1Title: s1Title, slide2Img: s2Img, slide2Title: s2Title });
+      if (msg) msg.innerText = "Slides live update ho gayi hain!";
+      showToast("Store & Farm slides updated!");
+      return;
+    } catch (err) {
+      if (msg) msg.innerText = "Local preview updated (Firestore save note: " + err.message + ")";
+      return;
+    }
+  }
+  if (msg) msg.innerText = "Slides update ho gayi hain!";
+}
+
+window.setSlidesFromFirebase = function(cfg) {
+  if (!cfg) return;
+  if (cfg.slide1Img != null || cfg.slide1Title != null) {
+    showcaseSlides[0] = {
+      ...DEFAULT_SLIDES[0],
+      image: cfg.slide1Img || "",
+      title: cfg.slide1Title || DEFAULT_SLIDES[0].title
+    };
+  }
+  if (cfg.slide2Img != null || cfg.slide2Title != null) {
+    showcaseSlides[1] = {
+      ...DEFAULT_SLIDES[1],
+      image: cfg.slide2Img || "",
+      title: cfg.slide2Title || DEFAULT_SLIDES[1].title
+    };
+  }
+  renderShowcaseSlides();
+};
+
+let toastTimer = null;
+function showToast(message) {
+  const el = document.getElementById("toastBanner");
+  if (!el) return;
+  el.textContent = message;
+  el.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.remove("show");
+  }, 2400);
+}
 
 const FREE_DELIVERY_MIN = 500;
 const DELIVERY_CHARGE = 20;
@@ -1157,11 +1637,11 @@ async function saveStoreLocationSettings() {
   const id = rawId || `store_${slugBase || Date.now()}`;
 
   if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
-    alert("Sahi Latitude (-90 se 90) aur Longitude (-180 se 180) daalein.");
+    showToast("Sahi Latitude aur Longitude daalein.");
     return;
   }
   if (isNaN(radiusKm) || radiusKm <= 0) {
-    alert("Sahi delivery radius (km mein) daalein.");
+    showToast("Sahi delivery radius (km mein) daalein.");
     return;
   }
 
@@ -1173,6 +1653,7 @@ async function saveStoreLocationSettings() {
     await window.firebaseSaveStoreLocation(storeObj);
     upsertLocalStore(storeObj);
     if (msg) msg.innerText = `Store "${name}" (${city || id}) live save/update ho gaya hai!`;
+    showToast("Store location saved!");
   } catch (err) {
     if (msg) msg.innerText = "Save failed: " + err.message;
   } finally {
@@ -1640,7 +2121,7 @@ function handleProductImageFile(input) {
   if (!file) return;
 
   if (!file.type || !file.type.startsWith("image/")) {
-    alert("Kripya sirf valid image file (JPG, PNG, WEBP) chunein.");
+    showToast("Kripya sirf valid image file chunein.");
     input.value = "";
     return;
   }
@@ -1661,7 +2142,7 @@ function handleProductImageFile(input) {
       const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.72);
       const approxBytes = compressedDataUrl.length;
       if (approxBytes > 750000) {
-        alert("Image size thoda bada ho gaya hai. Kripya chhoti photo ya image URL use karein.");
+        showToast("Image size bada hai, chhoti photo ya URL use karein.");
         input.value = "";
         return;
       }
@@ -1854,7 +2335,7 @@ function buildBillHTML(order) {
 function showBillModal(orderId) {
   const order = findOrderById(orderId);
   if (!order) {
-    alert("Bill details nahi mil paye.");
+    showToast("Bill details nahi mil paye.");
     return;
   }
 
@@ -1927,6 +2408,7 @@ function hideAll() {
 function showShop() {
   hideAll();
   document.getElementById("shop").classList.remove("hidden");
+  renderShowcaseSlides();
   renderCategoryBar();
   renderProducts();
 }
@@ -1940,7 +2422,7 @@ function showCart() {
 function showCheckout() {
   sanitizeCartAgainstProducts();
   if (Object.keys(cart).length === 0) {
-    alert("Your cart is empty");
+    showToast("Your cart is empty");
     return;
   }
 
@@ -2118,6 +2600,7 @@ function showAdminPanel() {
   if (!currentUser || !currentUser.isAdmin) return;
   hideAll();
   document.getElementById("adminPanel").classList.remove("hidden");
+  populateSlideForm();
   refreshStoreRadiusLabels();
   renderAdminSalesStats();
   renderAdminProducts();
@@ -2158,17 +2641,19 @@ function syncAuthUI(userProfile) {
 function addToCart(id) {
   const p = products.find(x => String(x.id) === String(id));
   if (!p || Number(p.stock) <= 0) {
-    alert("Product out of stock");
+    showToast("Product out of stock");
     return;
   }
   const qty = Number(cart[id] || 0);
   if (qty >= Number(p.stock)) {
-    alert("Available stock limit reached");
+    showToast("Available stock limit reached");
     return;
   }
   cart[id] = qty + 1;
   saveCart();
   updateCartCount();
+  renderProducts();
+  showToast(`${p.name} cart mein add ho gaya`);
 }
 
 function changeQty(id, change) {
@@ -2180,11 +2665,19 @@ function changeQty(id, change) {
   } else if (qty <= Number(p.stock)) {
     cart[id] = qty;
   } else {
-    alert("Available stock limit reached");
+    showToast("Available stock limit reached");
+    return;
   }
   saveCart();
-  renderCart();
   updateCartCount();
+  const cartSec = document.getElementById("cart");
+  if (cartSec && !cartSec.classList.contains("hidden")) {
+    renderCart();
+  }
+  const shopSec = document.getElementById("shop");
+  if (shopSec && !shopSec.classList.contains("hidden")) {
+    renderProducts();
+  }
 }
 
 function removeItem(id) {
@@ -2192,6 +2685,7 @@ function removeItem(id) {
   saveCart();
   renderCart();
   updateCartCount();
+  renderProducts();
 }
 
 function getSubtotal() {
@@ -2201,6 +2695,8 @@ function getSubtotal() {
 function updateCartCount() {
   const totalQty = Object.values(cart).reduce((a, b) => a + Number(b), 0);
   document.getElementById("cartCount").innerText = totalQty;
+  const mobBadge = document.getElementById("mobCartCount");
+  if (mobBadge) mobBadge.innerText = totalQty;
 }
 
 function selectCategory(cat) {
@@ -2252,6 +2748,7 @@ function renderProducts() {
   document.getElementById("products").innerHTML = filtered.map(p => {
     const stockNum = Number(p.stock || 0);
     const inStock = stockNum > 0;
+    const inCartQty = Number(cart[p.id] || 0);
     const catRaw = p.category || "General";
     const catLabel = escapeHTML(catRaw);
 
@@ -2274,6 +2771,19 @@ function renderProducts() {
         </div>
       `;
 
+    const actionHtml = !inStock
+      ? `<button class="add-btn" disabled>Out of Stock</button>`
+      : (inCartQty > 0
+          ? `
+            <div class="card-stepper">
+              <button type="button" onclick="changeQty('${escapeHTML(p.id)}', -1)">-</button>
+              <span class="step-qty">${inCartQty} in Cart</span>
+              <button type="button" onclick="changeQty('${escapeHTML(p.id)}', 1)">+</button>
+            </div>
+          `
+          : `<button class="add-btn" onclick="addToCart('${escapeHTML(p.id)}')">+ Add to Cart</button>`
+        );
+
     return `
       <div class="product">
         <div>
@@ -2285,9 +2795,7 @@ function renderProducts() {
           <p class="price">${formatPrice(p.price)}</p>
           <p class="stock-text ${stockClass}">${stockLabel}</p>
         </div>
-        <button class="add-btn" onclick="addToCart('${escapeHTML(p.id)}')" ${inStock ? "" : "disabled"}>
-          ${inStock ? "+ Add to Cart" : "Out of Stock"}
-        </button>
+        ${actionHtml}
       </div>
     `;
   }).join("");
@@ -2339,18 +2847,18 @@ async function placeOrder() {
   const msg = document.getElementById("checkoutMessage");
 
   if (!name || !/^[6-9][0-9]{9}$/.test(mobile)) {
-    alert("Enter your name and valid 10-digit mobile number");
+    showToast("Apna naam aur sahi 10-digit mobile number daalein.");
     return;
   }
 
   if (!address && (!latVal || !lngVal)) {
-    alert("Kripya 'Get My Live Location' se location lein ya apna delivery address likhein");
+    showToast("'Get My Live Location' ya delivery address zaroori hai.");
     return;
   }
   const effectiveAddress = address || areaInfo || `GPS Location (${latVal}, ${lngVal})`;
 
   if (Object.keys(cart).length === 0) {
-    alert("Cart is empty");
+    showToast("Cart is empty");
     return;
   }
 
@@ -2367,11 +2875,11 @@ async function placeOrder() {
     matchedStore = check.store;
     const allowedRadius = matchedStore ? Number(matchedStore.radiusKm || 5) : 5;
     if (!check.allowed) {
-      alert(`Delivery sirf ${allowedRadius} km radius ke andar possible hai. Nearest store se aapki location ${distanceKm} km door hai.`);
+      showToast(`Delivery sirf ${allowedRadius} km radius ke andar hoti hai.`);
       return;
     }
   } else if (radiusFlag === "false") {
-    alert("Delivery sirf store radius ke andar possible hai.");
+    showToast("Delivery sirf store radius ke andar possible hai.");
     return;
   }
 
@@ -2416,6 +2924,7 @@ async function placeOrder() {
     await window.loadFirebaseProducts();
 
     msg.innerText = "";
+    showToast("Order placed successfully!");
 
     hideAll();
     document.getElementById("orderSuccess").classList.remove("hidden");
@@ -2485,7 +2994,7 @@ async function cancelCustomerOrder(orderId) {
   if (!order) return;
 
   if (!["Pending", "Accepted"].includes(order.status)) {
-    alert("Yeh order ab cancel nahi kiya ja sakta.");
+    showToast("Yeh order ab cancel nahi kiya ja sakta.");
     return;
   }
 
@@ -2493,10 +3002,10 @@ async function cancelCustomerOrder(orderId) {
 
   try {
     await window.firebaseCancelCustomerOrder(orderId, currentUser.uid);
-    alert("Order cancel ho gaya hai aur stock wapas add kar diya gaya hai.");
+    showToast("Order cancel ho gaya hai aur stock restore ho gaya.");
     await window.loadFirebaseProducts();
   } catch (error) {
-    alert("Order cancel nahi ho paya: " + error.message);
+    showToast("Order cancel nahi ho paya: " + error.message);
   }
 }
 
@@ -2596,7 +3105,7 @@ async function handleTrackOrder() {
       .join("");
     const delCharge = Number(order.deliveryCharge || 0);
     const cancelledText = order.status === "Cancelled" && order.cancelledAt
-      ? `<p class="small" style="color:#b52b2b;"><b>Cancelled At:</b> ${escapeHTML(formatDateTime(order.cancelledAt))}</p>`
+      ? `<p class="small" style="color:#b52b2b;"><b>Cancelled At:</b> ${escapeHTML(formatDateTime(o.cancelledAt))}</p>`
       : "";
 
     resultEl.innerHTML = `
@@ -2636,7 +3145,7 @@ async function saveProduct() {
   const stock = Number(stockRaw);
 
   if (!name || priceRaw === "" || stockRaw === "" || isNaN(price) || isNaN(stock) || price <= 0 || stock < 0) {
-    alert("Enter valid product details");
+    showToast("Enter valid product details");
     return;
   }
 
@@ -2652,6 +3161,7 @@ async function saveProduct() {
     }
 
     message.innerText = "Product saved successfully!";
+    showToast("Product saved!");
     clearForm();
     await window.loadFirebaseProducts();
     renderAdminProducts();
@@ -2710,8 +3220,9 @@ async function deleteProduct(id) {
     renderAdminProducts();
     renderProducts();
     updateCartCount();
+    showToast("Product deleted");
   } catch (error) {
-    alert("Delete failed: " + error.message);
+    showToast("Delete failed: " + error.message);
   }
 }
 
@@ -2820,8 +3331,9 @@ async function updateOrderStatus(id, status) {
     const order = adminOrders.find(o => String(o.id) === String(id));
     if (order) order.status = status;
     renderAdminSalesStats();
+    showToast(`Order ${id}: ${status}`);
   } catch (error) {
-    alert("Failed to update status: " + error.message);
+    showToast("Failed to update status: " + error.message);
   }
 }
 
@@ -2844,6 +3356,8 @@ window.setProductsFromFirebase = function(firebaseProducts) {
 };
 
 applyLogoEverywhere();
+renderShowcaseSlides();
+restartSlideTimer();
 refreshStoreRadiusLabels();
 updateCartCount();
 </script>
@@ -3188,6 +3702,16 @@ onSnapshot(doc(db, "settings", "store"), (snap) => {
 }, (err) => {
   console.warn("Legacy store settings listener error:", err);
 });
+
+const slidesDocRef = doc(db, "settings", "showcaseSlides");
+window.firebaseSaveSlidesConfig = async function(cfg) {
+  await setDoc(slidesDocRef, { ...cfg, updatedAt: Date.now() }, { merge: true });
+};
+onSnapshot(slidesDocRef, (snap) => {
+  if (snap.exists() && window.setSlidesFromFirebase) {
+    window.setSlidesFromFirebase(snap.data());
+  }
+}, () => {});
 
 window.loadFirebaseProducts().catch((err) => console.error("Initial product load error:", err));
 
