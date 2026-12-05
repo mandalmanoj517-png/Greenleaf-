@@ -135,7 +135,6 @@ nav button{
   font-size:13px;
 }
 
-/* MOBILE & TABLET BOTTOM BAR */
 .mobile-bottom-nav{
   display:none;
 }
@@ -258,7 +257,6 @@ input:focus,textarea:focus,select:focus{
   box-shadow:0 0 0 4px rgba(23,122,62,0.14);
 }
 
-/* ACCOUNT PROFILE CARD */
 .profile-summary-grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
@@ -286,7 +284,6 @@ input:focus,textarea:focus,select:focus{
   word-break:break-word;
 }
 
-/* TRUST SLIDESHOW (STORE & FARM FIELD) */
 .trust-carousel{
   position:relative;
   border-radius:22px;
@@ -397,7 +394,6 @@ input:focus,textarea:focus,select:focus{
   background:var(--orange-accent);
 }
 
-/* ADMIN SLIDE BUILDER CARDS */
 .admin-slide-card{
   background:#f7fcf9;
   border:1.5px solid #cae3d4;
@@ -480,6 +476,19 @@ input:focus,textarea:focus,select:focus{
   font-weight:800;
   color:var(--green-dark);
   margin-bottom:6px;
+}
+.city-auto-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:var(--green-soft);
+  border:1px solid #a8d4b9;
+  color:var(--green-dark);
+  padding:5px 11px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:800;
+  margin-top:6px;
 }
 .map-btn-row{
   display:flex;
@@ -857,7 +866,6 @@ input:focus,textarea:focus,select:focus{
   margin-top:10px;
 }
 
-/* TOAST NOTIFICATION */
 #toastBanner{
   position:fixed;
   bottom:82px;
@@ -983,7 +991,6 @@ input:focus,textarea:focus,select:focus{
 
 <main>
 
-  <!-- SHOP SECTION -->
   <section id="shop">
     <div class="trust-carousel" aria-label="Store and Farm Field Showcase">
       <div id="slidesTrack" class="slides-track"></div>
@@ -1028,7 +1035,6 @@ input:focus,textarea:focus,select:focus{
     <div id="products" class="product-grid">Loading Products...</div>
   </section>
 
-  <!-- CART SECTION -->
   <section id="cart" class="hidden">
     <div class="panel">
       <h2>My Shopping Cart</h2>
@@ -1039,7 +1045,6 @@ input:focus,textarea:focus,select:focus{
     </div>
   </section>
 
-  <!-- CUSTOMER ACCOUNT SECTION -->
   <section id="myAccount" class="hidden">
     <div class="panel">
       <h2>My Account &amp; Saved Profile</h2>
@@ -1060,7 +1065,6 @@ input:focus,textarea:focus,select:focus{
     </div>
   </section>
 
-  <!-- CHECKOUT SECTION -->
   <section id="checkout" class="hidden">
     <div class="panel">
       <h2>Delivery Details</h2>
@@ -1072,7 +1076,7 @@ input:focus,textarea:focus,select:focus{
         <div class="radius-banner" id="deliveryRadiusInfo">
           &#128666; Nearest Store Delivery Radius Check Active
         </div>
-        <label class="box-title">Customer Location (GPS / Address)</label>
+        <label class="box-title">Customer Location (GPS Auto-City / Address)</label>
 
         <div class="map-btn-row">
           <button type="button" id="detectLocationBtn" onclick="detectCustomerLocation()">
@@ -1083,16 +1087,21 @@ input:focus,textarea:focus,select:focus{
           </a>
         </div>
 
+        <div id="detectedCityBadge" class="city-auto-badge hidden">
+          &#127961; Detected City: <span id="detectedCityText">—</span>
+        </div>
+
         <div id="pinLocationStatus" class="pin-status-badge ok">
-          &#128205; <b>Get My Live Location</b> dabayein ya neeche apna delivery address likh kar order place karein.
+          &#128205; <b>Get My Live Location</b> dabayein (City apne aap detect hogi) ya neeche apna delivery address likhein.
         </div>
 
         <div class="map-picker-wrap">
           <iframe id="checkoutMapFrame" title="Customer Live Location Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=India&z=5&output=embed"></iframe>
         </div>
 
-        <textarea id="customerAddress" rows="3" placeholder="House / Flat No., Landmark ya poora delivery address likhein" oninput="handleAddressChange()" style="margin-top:10px;"></textarea>
+        <textarea id="customerAddress" rows="3" placeholder="House / Flat No., Landmark, City ya poora delivery address likhein" oninput="handleAddressChange()" style="margin-top:10px;"></textarea>
 
+        <input type="hidden" id="deliveryCity">
         <input type="hidden" id="deliveryLat">
         <input type="hidden" id="deliveryLng">
         <input type="hidden" id="deliveryMapUrl">
@@ -1110,7 +1119,6 @@ input:focus,textarea:focus,select:focus{
     </div>
   </section>
 
-  <!-- ORDER CONFIRMATION SECTION -->
   <section id="orderSuccess" class="hidden">
     <div class="panel">
       <div id="orderSuccessLogo" class="section-brand-row"></div>
@@ -1122,7 +1130,6 @@ input:focus,textarea:focus,select:focus{
     </div>
   </section>
 
-  <!-- CUSTOMER MY ORDERS SECTION -->
   <section id="myOrders" class="hidden">
     <div class="panel">
       <h2>My Orders &amp; Live Status</h2>
@@ -1133,7 +1140,6 @@ input:focus,textarea:focus,select:focus{
     </div>
   </section>
 
-  <!-- PUBLIC / GUEST ORDER TRACKING SECTION -->
   <section id="trackOrder" class="hidden">
     <div class="panel">
       <h2>Track Order Status</h2>
@@ -1145,7 +1151,6 @@ input:focus,textarea:focus,select:focus{
     </div>
   </section>
 
-  <!-- CUSTOMER LOGIN / SIGNUP SECTION -->
   <section id="customerAuth" class="hidden panel">
     <div class="tab-row">
       <button id="tabLoginBtn" onclick="switchCustomerAuthMode('login')">Customer Login</button>
@@ -1160,7 +1165,6 @@ input:focus,textarea:focus,select:focus{
     <p id="customerAuthMsg" class="small"></p>
   </section>
 
-  <!-- ADMIN LOGIN SECTION -->
   <section id="adminLogin" class="hidden panel">
     <h2>Admin Login</h2>
     <p class="small">Firebase Authentication mein bane Admin account se login karein.</p>
@@ -1170,7 +1174,6 @@ input:focus,textarea:focus,select:focus{
     <div id="loginMessage"></div>
   </section>
 
-  <!-- ADMIN PANEL SECTION -->
   <section id="adminPanel" class="hidden">
     <div class="panel">
       <div class="section-brand-row">
@@ -1261,7 +1264,6 @@ input:focus,textarea:focus,select:focus{
 
 </main>
 
-<!-- MOBILE QUICK NAVIGATION -->
 <div class="mobile-bottom-nav" aria-label="Mobile Navigation">
   <button type="button" onclick="showShop()"><span>&#127968;</span><span>Shop</span></button>
   <button type="button" onclick="showCart()"><span>&#128722;</span><span>Cart <span id="mobCartCount" class="mob-badge">0</span></span></button>
@@ -1269,10 +1271,8 @@ input:focus,textarea:focus,select:focus{
   <button type="button" onclick="currentUser && !currentUser.isAdmin ? showMyAccount() : (currentUser && currentUser.isAdmin ? showAdminPanel() : showCustomerAuth())"><span>&#128100;</span><span>Account</span></button>
 </div>
 
-<!-- TOAST BANNER -->
 <div id="toastBanner" role="status" aria-live="polite"></div>
 
-<!-- ON-SCREEN BILL MODAL -->
 <div id="billModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="billModalTitle" onclick="handleBillBackdropClick(event)">
   <div class="bill-modal-card">
     <h3 id="billModalTitle" style="margin:0 0 10px;color:var(--green-dark);">Order Bill / Invoice</h3>
@@ -1284,7 +1284,6 @@ input:focus,textarea:focus,select:focus{
   </div>
 </div>
 
-<!-- PRINTABLE BILL CONTAINER -->
 <div id="printBillArea"></div>
 
 <script>
@@ -1737,42 +1736,91 @@ function renderAdminStoresList() {
   `).join("");
 }
 
-async function fillCityFromCoords(lat, lng, statusEl) {
+// Reverse-geocodes coordinates with fallback so city name is reliably detected
+async function reverseGeocodeCoordinates(lat, lng) {
+  let cityName = "";
+  let localityName = "";
+  let fullAddress = "";
+
   try {
     const resp = await fetch(
-      `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=16&addressdetails=1`
+      `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=18&addressdetails=1`
     );
-    const geo = await resp.json();
-    const addr = geo?.address || {};
-    const cityName = addr.city || addr.town || addr.village || addr.county || addr.state_district || "";
-    const parts = [
-      addr.road || addr.suburb || addr.neighbourhood,
-      cityName,
-      addr.state
-    ].filter(Boolean);
-    const fullAddr = [...new Set(parts)].join(", ");
+    if (resp.ok) {
+      const geo = await resp.json();
+      const addr = geo?.address || {};
+      cityName = addr.city || addr.town || addr.village || addr.municipality || addr.county || addr.state_district || "";
+      localityName = addr.suburb || addr.neighbourhood || addr.residential || addr.road || addr.pedestrian || "";
+      const parts = [
+        addr.road || addr.pedestrian || addr.residential,
+        addr.suburb || addr.neighbourhood,
+        cityName,
+        addr.state_district,
+        addr.state,
+        addr.postcode
+      ].filter(Boolean);
+      fullAddress = [...new Set(parts)].join(", ");
+    }
+  } catch (_) {}
 
-    const cityInp = document.getElementById("storeCityInput");
-    const addrInp = document.getElementById("storeAddressInput");
-    const nameInp = document.getElementById("storeNameInput");
-    const idInp = document.getElementById("storeIdInput");
+  if (!cityName) {
+    try {
+      const bdcResp = await fetch(
+        `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}&localityLanguage=en`
+      );
+      if (bdcResp.ok) {
+        const bdc = await bdcResp.json();
+        cityName = bdc.city || bdc.locality || bdc.principalSubdivision || "";
+        if (!localityName) {
+          localityName = bdc.locality || "";
+        }
+        if (!fullAddress) {
+          fullAddress = [localityName, cityName, bdc.principalSubdivision, bdc.countryName].filter(Boolean).join(", ");
+        }
+      }
+    } catch (_) {}
+  }
 
-    if (cityInp && cityName) cityInp.value = cityName;
-    if (addrInp && fullAddr) addrInp.value = fullAddr;
-    if (nameInp && !nameInp.value.trim() && cityName) {
-      nameInp.value = `Greenleaf ${cityName} Store`;
-    }
-    if (idInp && !idInp.value.trim() && cityName) {
-      idInp.value = "store_" + cityName.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
-    }
+  return { cityName, localityName, fullAddress };
+}
 
-    if (statusEl) {
-      statusEl.innerText = `Location set (${lat}, ${lng})${cityName ? ` — City: ${cityName}` : ""}. Ab 'Save / Update Store' par click karein.`;
+function setDetectedCityUI(cityName) {
+  const badge = document.getElementById("detectedCityBadge");
+  const textEl = document.getElementById("detectedCityText");
+  const hiddenCity = document.getElementById("deliveryCity");
+  if (hiddenCity) hiddenCity.value = cityName || "";
+
+  if (badge && textEl) {
+    if (cityName) {
+      textEl.textContent = cityName;
+      badge.classList.remove("hidden");
+    } else {
+      textEl.textContent = "—";
+      badge.classList.add("hidden");
     }
-  } catch (_) {
-    if (statusEl) {
-      statusEl.innerText = `Coordinates set (${lat}, ${lng}). City naam manually check karke 'Save / Update Store' dabayein.`;
-    }
+  }
+}
+
+async function fillCityFromCoords(lat, lng, statusEl) {
+  const { cityName, fullAddress } = await reverseGeocodeCoordinates(lat, lng);
+  const cityInp = document.getElementById("storeCityInput");
+  const addrInp = document.getElementById("storeAddressInput");
+  const nameInp = document.getElementById("storeNameInput");
+  const idInp = document.getElementById("storeIdInput");
+
+  if (cityInp && cityName) cityInp.value = cityName;
+  if (addrInp && fullAddress) addrInp.value = fullAddress;
+  if (nameInp && !nameInp.value.trim() && cityName) {
+    nameInp.value = `Greenleaf ${cityName} Store`;
+  }
+  if (idInp && !idInp.value.trim() && cityName) {
+    idInp.value = "store_" + cityName.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+  }
+
+  if (statusEl) {
+    statusEl.innerText = cityName
+      ? `Location set (${lat}, ${lng}) — City: ${cityName}. Ab 'Save / Update Store' par click karein.`
+      : `Coordinates set (${lat}, ${lng}). City naam check karke 'Save / Update Store' dabayein.`;
   }
 }
 
@@ -1810,7 +1858,7 @@ function detectStoreCurrentLocation() {
   if (btn) btn.disabled = true;
   if (msg) msg.innerText = "Store ki current GPS location aur city fetch ho rahi hai...";
 
-  acquireBestPosition()
+  acquireBestPosition(100, 12000)
     .then(async (pos) => {
       const lat = Number(pos.coords.latitude.toFixed(6));
       const lng = Number(pos.coords.longitude.toFixed(6));
@@ -1885,8 +1933,9 @@ function upsertLocalStore(cfg) {
   refreshStoreRadiusLabels();
   const curLat = document.getElementById("deliveryLat")?.value.trim();
   const curLng = document.getElementById("deliveryLng")?.value.trim();
+  const curCity = document.getElementById("deliveryCity")?.value.trim();
   if (curLat && curLng) {
-    evaluateDeliveryRadius(curLat, curLng, `Location (${curLat}, ${curLng})`);
+    evaluateDeliveryRadius(curLat, curLng, curCity || `Location (${curLat}, ${curLng})`);
   }
 }
 
@@ -1896,8 +1945,9 @@ window.setStoresFromFirebase = function(firebaseStores) {
     refreshStoreRadiusLabels();
     const curLat = document.getElementById("deliveryLat")?.value.trim();
     const curLng = document.getElementById("deliveryLng")?.value.trim();
+    const curCity = document.getElementById("deliveryCity")?.value.trim();
     if (curLat && curLng) {
-      evaluateDeliveryRadius(curLat, curLng, `Location (${curLat}, ${curLng})`);
+      evaluateDeliveryRadius(curLat, curLng, curCity || `Location (${curLat}, ${curLng})`);
     }
   }
 };
@@ -1996,16 +2046,20 @@ function evaluateDeliveryRadius(lat, lng, sourceLabel = "Location") {
 async function geocodeQueryToRadius(queryStr, sourceLabel = "Address") {
   if (!queryStr) return { checked: false, allowed: true, distanceKm: null };
   try {
-    const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=in&limit=1&q=${encodeURIComponent(queryStr)}`;
+    const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&countrycodes=in&addressdetails=1&limit=1&q=${encodeURIComponent(queryStr)}`;
     const resp = await fetch(url);
     const results = await resp.json();
     if (Array.isArray(results) && results.length > 0) {
       const foundLat = Number(results[0].lat).toFixed(6);
       const foundLng = Number(results[0].lon).toFixed(6);
+      const addr = results[0].address || {};
+      const cityName = addr.city || addr.town || addr.village || addr.municipality || addr.county || "";
+      if (cityName) setDetectedCityUI(cityName);
+
       document.getElementById("deliveryLat").value = foundLat;
       document.getElementById("deliveryLng").value = foundLng;
       syncCheckoutMapPreview();
-      return evaluateDeliveryRadius(foundLat, foundLng, `${sourceLabel} (${foundLat}, ${foundLng})`);
+      return evaluateDeliveryRadius(foundLat, foundLng, cityName ? `${sourceLabel} (${cityName})` : sourceLabel);
     }
   } catch (_) {}
   return evaluateDeliveryRadius(null, null, sourceLabel);
@@ -2038,7 +2092,7 @@ function getOrderGoogleMapsUrl(order) {
   if (order.locationLat != null && order.locationLng != null && order.locationLat !== "" && order.locationLng !== "") {
     return buildGoogleMapsCoordsUrl(order.locationLat, order.locationLng);
   }
-  const combined = [order.address, order.areaInfo].filter(Boolean).join(", ");
+  const combined = [order.address, order.city, order.areaInfo].filter(Boolean).join(", ");
   if (combined) {
     return buildGoogleMapsSearchUrl(combined);
   }
@@ -2055,6 +2109,7 @@ function renderOrderMapLinkHTML(order, label = "Track / Open in Google Maps") {
 
 function syncCheckoutMapPreview() {
   const addr = (document.getElementById("customerAddress")?.value || "").trim();
+  const city = (document.getElementById("deliveryCity")?.value || "").trim();
   const lat = (document.getElementById("deliveryLat")?.value || "").trim();
   const lng = (document.getElementById("deliveryLng")?.value || "").trim();
   const areaInfo = (document.getElementById("deliveryAreaInfo")?.value || "").trim();
@@ -2067,8 +2122,8 @@ function syncCheckoutMapPreview() {
     gmapUrl = buildGoogleMapsCoordsUrl(lat, lng);
     embedQuery = `${lat},${lng}`;
     zoom = 16;
-  } else if (addr || areaInfo) {
-    const queryStr = [addr, areaInfo].filter(Boolean).join(", ");
+  } else if (addr || city || areaInfo) {
+    const queryStr = [addr, city, areaInfo].filter(Boolean).join(", ");
     gmapUrl = buildGoogleMapsSearchUrl(queryStr);
     embedQuery = queryStr;
     zoom = 15;
@@ -2096,48 +2151,84 @@ function handleAddressChange() {
   if (!addrEl) return;
   const addrVal = addrEl.value.trim();
 
+  const latEl = document.getElementById("deliveryLat");
+  const lngEl = document.getElementById("deliveryLng");
+  if (latEl) latEl.value = "";
+  if (lngEl) lngEl.value = "";
+  setDetectedCityUI("");
+  evaluateDeliveryRadius(null, null, "Address");
+
   syncCheckoutMapPreview();
 
   if (addressAutoLocateTimer) clearTimeout(addressAutoLocateTimer);
   if (addrVal.length >= 6) {
     addressAutoLocateTimer = setTimeout(async () => {
-      const curLat = document.getElementById("deliveryLat")?.value.trim();
-      const curLng = document.getElementById("deliveryLng")?.value.trim();
-      if (!curLat || !curLng) {
-        await geocodeQueryToRadius(`${addrVal}, India`, "Address");
-      }
+      await geocodeQueryToRadius(`${addrVal}, India`, "Address");
     }, 800);
   }
 }
 
-function acquireBestPosition() {
+function acquireBestPosition(desiredAccuracyMeters = 120, maxWaitMs = 12000) {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) {
       reject({ code: 0, message: "Browser geolocation support nahi karta." });
       return;
     }
 
-    navigator.geolocation.getCurrentPosition(
-      (pos) => resolve(pos),
+    let bestPos = null;
+    let settled = false;
+    let watchId = null;
+
+    const cleanup = () => {
+      if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+      clearTimeout(timer);
+    };
+
+    const finishResolve = (pos) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      resolve(pos);
+    };
+
+    const finishReject = (err) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      reject(err);
+    };
+
+    const timer = setTimeout(() => {
+      if (bestPos) {
+        finishResolve(bestPos);
+      } else {
+        finishReject({ code: 3, message: "Timeout expired" });
+      }
+    }, maxWaitMs);
+
+    watchId = navigator.geolocation.watchPosition(
+      (pos) => {
+        const acc = Number(pos?.coords?.accuracy ?? Infinity);
+        if (!bestPos || acc < Number(bestPos?.coords?.accuracy ?? Infinity)) {
+          bestPos = pos;
+        }
+        if (acc <= desiredAccuracyMeters) {
+          finishResolve(pos);
+        }
+      },
       (err) => {
         if (err && err.code === 1) {
-          reject(err);
+          finishReject(err);
           return;
         }
-        navigator.geolocation.getCurrentPosition(
-          (pos2) => resolve(pos2),
-          (err2) => reject(err2 || err),
-          {
-            enableHighAccuracy: err && err.code === 3 ? false : true,
-            timeout: 15000,
-            maximumAge: 120000
-          }
-        );
+        if (bestPos) {
+          finishResolve(bestPos);
+        }
       },
       {
-        enableHighAccuracy: false,
-        timeout: 12000,
-        maximumAge: 60000
+        enableHighAccuracy: true,
+        timeout: maxWaitMs,
+        maximumAge: 10000
       }
     );
   });
@@ -2167,9 +2258,9 @@ function detectCustomerLocation() {
   }
 
   if (btn) btn.disabled = true;
-  setPinStatusMessage("&#128205; Aapki location fetch ho rahi hai...", "");
+  setPinStatusMessage("&#128205; GPS location aur city name fetch ho raha hai...", "");
 
-  acquireBestPosition()
+  acquireBestPosition(120, 12000)
     .then(async (pos) => {
       const lat = Number(pos.coords.latitude).toFixed(6);
       const lng = Number(pos.coords.longitude).toFixed(6);
@@ -2178,49 +2269,49 @@ function detectCustomerLocation() {
       if (latEl) latEl.value = lat;
       if (lngEl) lngEl.value = lng;
 
-      let placeLabel = `Live Location (${lat}, ${lng})`;
-      let resolvedAddress = "";
+      const { cityName, localityName, fullAddress } = await reverseGeocodeCoordinates(lat, lng);
+      setDetectedCityUI(cityName);
 
-      try {
-        const resp = await fetch(
-          `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`
-        );
-        const geo = await resp.json();
-        if (geo?.address) {
-          const parts = [
-            geo.address.road || geo.address.pedestrian || geo.address.residential,
-            geo.address.suburb || geo.address.neighbourhood,
-            geo.address.city || geo.address.town || geo.address.village || geo.address.county,
-            geo.address.state_district,
-            geo.address.state
-          ].filter(Boolean);
-          const uniqueParts = [...new Set(parts)];
-          if (uniqueParts.length > 0) {
-            resolvedAddress = uniqueParts.join(", ");
-            if (areaHidden) areaHidden.value = resolvedAddress;
-            placeLabel = geo.address.suburb || geo.address.neighbourhood || geo.address.city || geo.address.town || geo.address.village || placeLabel;
-          }
-        }
-      } catch (_) {}
-
-      if (addrEl && !addrEl.value.trim() && resolvedAddress) {
-        addrEl.value = resolvedAddress;
+      const composedArea = fullAddress || [localityName, cityName].filter(Boolean).join(", ");
+      if (areaHidden && composedArea) {
+        areaHidden.value = composedArea;
       }
+
+      if (addrEl) {
+        const currentAddr = addrEl.value.trim();
+        if (!currentAddr && composedArea) {
+          addrEl.value = composedArea;
+        } else if (cityName && currentAddr && !currentAddr.toLowerCase().includes(cityName.toLowerCase())) {
+          addrEl.value = `${currentAddr}, ${cityName}`;
+        }
+      }
+
+      const placeLabel = cityName
+        ? (localityName && localityName.toLowerCase() !== cityName.toLowerCase()
+            ? `${localityName}, ${cityName}`
+            : cityName)
+        : `Location (${lat}, ${lng})`;
 
       syncCheckoutMapPreview();
       const radiusCheck = evaluateDeliveryRadius(lat, lng, placeLabel);
       const nearestStore = radiusCheck.store;
-      const storeLabel = nearestStore ? (nearestStore.city ? `${nearestStore.name} (${nearestStore.city})` : nearestStore.name) : "Store";
+      const storeLabel = nearestStore
+        ? (nearestStore.city ? `${nearestStore.name} (${nearestStore.city})` : nearestStore.name)
+        : "Store";
+
+      const accNote = acc > 0 ? ` &bull; Accuracy: ~${acc}m` : "";
+      const coarseNote = acc > 300
+        ? `<br><span class="small">Is device par GPS accuracy rough (~${acc}m) hai—kripya house/landmark aur city (${escapeHTML(cityName || "check")}) sahi se verify karein.</span>`
+        : "";
 
       if (radiusCheck.allowed) {
-        const accNote = acc > 0 ? ` &bull; Accuracy: ~${acc}m` : "";
         setPinStatusMessage(
-          `&#9989; <b>${escapeHTML(placeLabel)}</b> &bull; Nearest: <b>${escapeHTML(storeLabel)}</b> (<b>${radiusCheck.distanceKm} km</b> door, ${nearestStore?.radiusKm || 5} km ke andar)${accNote}.`,
-          "ok"
+          `&#9989; <b>${escapeHTML(placeLabel)}</b> &bull; Nearest: <b>${escapeHTML(storeLabel)}</b> (<b>${radiusCheck.distanceKm} km</b> door, ${nearestStore?.radiusKm || 5} km ke andar)${accNote}.${coarseNote}`,
+          acc > 300 ? "warn" : "ok"
         );
       } else {
         setPinStatusMessage(
-          `&#10060; <b>${escapeHTML(placeLabel)}</b> — nearest <b>${escapeHTML(storeLabel)}</b> se <b>${radiusCheck.distanceKm} km</b> door hai. Delivery sirf <b>${nearestStore?.radiusKm || 5} km</b> radius ke andar hoti hai.`,
+          `&#10060; <b>${escapeHTML(placeLabel)}</b> — nearest <b>${escapeHTML(storeLabel)}</b> se <b>${radiusCheck.distanceKm} km</b> door hai. Delivery sirf <b>${nearestStore?.radiusKm || 5} km</b> radius ke andar hoti hai.${coarseNote}`,
           "err"
         );
       }
@@ -2456,7 +2547,7 @@ function buildBillHTML(order) {
       <p class="small" style="margin:4px 0;"><b>Status:</b> ${escapeHTML(order.status)}</p>
       ${storePart}
       <p class="small" style="margin:4px 0;"><b>Customer:</b> ${escapeHTML(order.name || "")} (${escapeHTML(order.mobile || "")})</p>
-      <p class="small" style="margin:4px 0;"><b>Address:</b> ${escapeHTML(order.address || "")}</p>
+      <p class="small" style="margin:4px 0;"><b>Address:</b> ${escapeHTML(order.address || "")}${order.city ? ` (${escapeHTML(order.city)})` : ""}</p>
 
       <table class="bill-table">
         <thead>
@@ -2651,7 +2742,6 @@ async function saveAccountProfile() {
     currentUser.mobile = mobile;
     currentUser.address = address;
 
-    // Also keep checkout inputs in sync
     document.getElementById("customerName").value = name;
     if (mobile) document.getElementById("customerMobile").value = mobile;
     if (address) document.getElementById("customerAddress").value = address;
@@ -3082,6 +3172,7 @@ async function placeOrder() {
   const name = document.getElementById("customerName").value.trim();
   const mobile = document.getElementById("customerMobile").value.trim();
   const address = document.getElementById("customerAddress").value.trim();
+  const city = (document.getElementById("deliveryCity")?.value || "").trim();
   const latVal = document.getElementById("deliveryLat").value.trim();
   const lngVal = document.getElementById("deliveryLng").value.trim();
   const areaInfo = document.getElementById("deliveryAreaInfo").value.trim();
@@ -3113,7 +3204,7 @@ async function placeOrder() {
   let matchedStore = null;
 
   if (locationLat != null && locationLng != null && !isNaN(locationLat) && !isNaN(locationLng)) {
-    const check = evaluateDeliveryRadius(locationLat, locationLng, "Delivery Location");
+    const check = evaluateDeliveryRadius(locationLat, locationLng, city || "Delivery Location");
     distanceKm = check.distanceKm;
     matchedStore = check.store;
     const allowedRadius = matchedStore ? Number(matchedStore.radiusKm || 5) : 5;
@@ -3134,6 +3225,7 @@ async function placeOrder() {
       name,
       mobile,
       address: effectiveAddress,
+      city,
       pincode: "",
       areaInfo,
       locationLat,
@@ -3142,7 +3234,7 @@ async function placeOrder() {
       withinRadius: distanceKm != null && matchedStore ? distanceKm <= Number(matchedStore.radiusKm || 5) : true,
       storeId: matchedStore?.id || null,
       storeName: matchedStore?.name || null,
-      storeCity: matchedStore?.city || null,
+      storeCity: matchedStore?.city || city || null,
       mapUrl,
       userId: currentUser && !currentUser.isAdmin ? currentUser.uid : null,
       userEmail: currentUser && !currentUser.isAdmin ? currentUser.email : null,
@@ -3184,6 +3276,7 @@ async function placeOrder() {
     document.getElementById("orderConfirmation").innerHTML = `
       <h3>Order placed successfully!</h3>
       <p>Order ID: <b>${escapeHTML(order.id)}</b> <span class="small">(Tracking ke liye ise note kar lein)</span></p>
+      ${order.city ? `<p><b>City:</b> ${escapeHTML(order.city)}</p>` : ""}
       ${order.storeName ? `<p><b>Store:</b> ${escapeHTML(order.storeName)}${order.storeCity ? ` (${escapeHTML(order.storeCity)})` : ""}</p>` : ""}
       <p><b>Delivery Address:</b> ${escapeHTML(order.address)}${order.distanceKm != null ? ` <span class="small">(${escapeHTML(order.distanceKm)} km)</span>` : ""}</p>
       ${renderOrderMapLinkHTML(order, "Open Delivery Location in Google Maps")}
@@ -3280,6 +3373,7 @@ function renderCustomerOrdersList() {
       <div class="panel" style="background:#f9fcf9;">
         <h3>Order ID: ${escapeHTML(o.id)}</h3>
         <p class="small">Date: ${escapeHTML(o.date || "")}</p>
+        ${o.city ? `<p class="small">City: <b>${escapeHTML(o.city)}</b></p>` : ""}
         ${o.storeName ? `<p class="small">Store: <b>${escapeHTML(o.storeName)}</b>${o.storeCity ? ` (${escapeHTML(o.storeCity)})` : ""}</p>` : ""}
         ${renderStatusStepper(o.status)}
         <p><b>Current Status:</b> <span class="badge ${o.status === "Cancelled" ? "cancelled" : o.status === "Delivered" ? "delivered" : ""}">${escapeHTML(o.status)}</span></p>
@@ -3356,6 +3450,7 @@ async function handleTrackOrder() {
       <div class="panel" style="background:#f9fcf9;">
         <h3>Order ID: ${escapeHTML(order.id)}</h3>
         <p class="small">Date: ${escapeHTML(order.date || "")}</p>
+        ${order.city ? `<p class="small">City: <b>${escapeHTML(order.city)}</b></p>` : ""}
         ${order.storeName ? `<p class="small">Store: <b>${escapeHTML(order.storeName)}</b>${order.storeCity ? ` (${escapeHTML(order.storeCity)})` : ""}</p>` : ""}
         ${renderStatusStepper(order.status)}
         <p><b>Status:</b> <span class="badge ${order.status === "Cancelled" ? "cancelled" : order.status === "Delivered" ? "delivered" : ""}">${escapeHTML(order.status)}</span></p>
@@ -3548,6 +3643,7 @@ function renderAdminOrders() {
     return `
       <div class="panel">
         <h3>Order: ${escapeHTML(o.id)}</h3>
+        ${o.city ? `<p><b>City:</b> ${escapeHTML(o.city)}</p>` : ""}
         ${o.storeName ? `<p><b>Store:</b> ${escapeHTML(o.storeName)}${o.storeCity ? ` (${escapeHTML(o.storeCity)})` : ""}</p>` : ""}
         <p>Customer: ${escapeHTML(o.name)} ${o.userEmail ? `(${escapeHTML(o.userEmail)})` : "(Guest)"}</p>
         <p>Mobile: ${escapeHTML(o.mobile)}</p>
@@ -3705,6 +3801,7 @@ window.firebaseCreateOrder = async function({
   name,
   mobile,
   address,
+  city,
   pincode,
   areaInfo,
   locationLat,
@@ -3758,13 +3855,14 @@ window.firebaseCreateOrder = async function({
 
     const deliveryCharge = calculateDeliveryCharge(subtotal);
     const total = subtotal + deliveryCharge;
-    const resolvedMapUrl = mapUrl || buildGoogleMapsSearchUrl([address, areaInfo].filter(Boolean).join(", "));
+    const resolvedMapUrl = mapUrl || buildGoogleMapsSearchUrl([address, city, areaInfo].filter(Boolean).join(", "));
 
     const orderData = {
       id: orderId,
       name,
       mobile,
       address,
+      city: city || "",
       pincode: "",
       areaInfo: areaInfo || "",
       locationLat: locationLat ?? null,
@@ -3773,7 +3871,7 @@ window.firebaseCreateOrder = async function({
       withinRadius: withinRadius ?? true,
       storeId: storeId || null,
       storeName: storeName || null,
-      storeCity: storeCity || null,
+      storeCity: storeCity || city || null,
       mapUrl: resolvedMapUrl,
       userId: userId || null,
       userEmail: userEmail || null,
