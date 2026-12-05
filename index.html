@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Greenleaf Grocery — Freshness at Your Doorstep</title>
-<link id="siteFavicon" rel="icon" type="image/svg+xml" href="">
+<link id="siteFavicon" rel="icon" type="image/png" href="file_00000000a87c8211a6afe7bd259f84a2.png">
 
 <style>
 :root{
@@ -904,8 +904,8 @@ input:focus,textarea:focus,select:focus{
 <div id="printBillArea"></div>
 
 <script>
-// Apna custom logo URL/file set karna ho to yahan dein; khali chhodne par built-in Greenleaf SVG logo chalega
-const CUSTOM_LOGO_URL = "";
+// Aapki logo image file yahan set hai; agar load na ho to SVG fallback chalega
+const CUSTOM_LOGO_URL = "file_00000000a87c8211a6afe7bd259f84a2.png";
 const DEFAULT_SVG_LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" width="240" height="84">
   <defs>
@@ -1158,7 +1158,7 @@ function getOrderGoogleMapsUrl(order) {
   if (order.locationLat != null && order.locationLng != null && order.locationLat !== "" && order.locationLng !== "") {
     return buildGoogleMapsCoordsUrl(order.locationLat, order.locationLng);
   }
-  const combined = [order.address, order.areaInfo, order.pincode].filter(Boolean).join(", ");
+  const combined = [order.address, order.areaInfo].filter(Boolean).join(", ");
   if (combined) {
     return buildGoogleMapsSearchUrl(combined);
   }
@@ -1174,7 +1174,6 @@ function renderOrderMapLinkHTML(order, label = "Track / Open in Google Maps") {
 }
 
 function syncCheckoutMapPreview() {
-  const pin = (document.getElementById("customerPincode")?.value || "").trim();
   const addr = (document.getElementById("customerAddress")?.value || "").trim();
   const lat = (document.getElementById("deliveryLat")?.value || "").trim();
   const lng = (document.getElementById("deliveryLng")?.value || "").trim();
@@ -1188,11 +1187,11 @@ function syncCheckoutMapPreview() {
     gmapUrl = buildGoogleMapsCoordsUrl(lat, lng);
     embedQuery = `${lat},${lng}`;
     zoom = 16;
-  } else if (addr || pin || areaInfo) {
-    const queryStr = [addr, areaInfo, pin].filter(Boolean).join(", ");
+  } else if (addr || areaInfo) {
+    const queryStr = [addr, areaInfo].filter(Boolean).join(", ");
     gmapUrl = buildGoogleMapsSearchUrl(queryStr);
     embedQuery = queryStr;
-    zoom = pin ? 14 : 15;
+    zoom = 15;
   }
 
   const linkEl = document.getElementById("checkoutGmapLink");
@@ -1347,11 +1346,20 @@ function detectCustomerLocation() {
           `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&zoom=18&addressdetails=1`
         );
         const geo = await resp.json();
-        if (geo?.display_name) {
-          resolvedAddress = geo.display_name;
-          if (areaHidden) areaHidden.value = geo.display_name;
-          const shortArea = geo.address?.suburb || geo.address?.neighbourhood || geo.address?.city || geo.address?.town || geo.address?.county;
-          if (shortArea) placeLabel = shortArea;
+        if (geo?.address) {
+          const parts = [
+            geo.address.road || geo.address.pedestrian || geo.address.residential,
+            geo.address.suburb || geo.address.neighbourhood,
+            geo.address.city || geo.address.town || geo.address.village || geo.address.county,
+            geo.address.state_district,
+            geo.address.state
+          ].filter(Boolean);
+          const uniqueParts = [...new Set(parts)];
+          if (uniqueParts.length > 0) {
+            resolvedAddress = uniqueParts.join(", ");
+            if (areaHidden) areaHidden.value = resolvedAddress;
+            placeLabel = geo.address.suburb || geo.address.neighbourhood || geo.address.city || geo.address.town || geo.address.village || placeLabel;
+          }
         }
       } catch (_) {}
 
@@ -1394,7 +1402,7 @@ function detectCustomerLocation() {
 }
 
 function renderLogoImg(className = "site-logo") {
-  return `<img src="${escapeHTML(LOGO_SRC)}" alt="Greenleaf Grocery Logo" class="${escapeHTML(className)}" onerror="this.style.display='none'">`;
+  return `<img src="${escapeHTML(LOGO_SRC)}" alt="Greenleaf Grocery Logo" class="${escapeHTML(className)}" onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src=DEFAULT_SVG_LOGO;}else{this.style.display='none';}">`;
 }
 
 function applyLogoEverywhere() {
@@ -1613,7 +1621,6 @@ function buildBillHTML(order) {
     ? `<p><span>Cancelled At:</span> <span>${escapeHTML(formatDateTime(order.cancelledAt))}</span></p>`
     : "";
 
-  const pinPart = order.pincode ? ` &mdash; Pin: <b>${escapeHTML(order.pincode)}</b>` : "";
   const gpsPart = (order.locationLat != null && order.locationLng != null && order.locationLat !== "" && order.locationLng !== "")
     ? `<p class="small" style="margin:4px 0;"><b>GPS:</b> ${escapeHTML(order.locationLat)}, ${escapeHTML(order.locationLng)}</p>`
     : "";
@@ -1629,7 +1636,7 @@ function buildBillHTML(order) {
       <p class="small" style="margin:4px 0;"><b>Date:</b> ${escapeHTML(order.date || formatDateTime(order.createdAt))}</p>
       <p class="small" style="margin:4px 0;"><b>Status:</b> ${escapeHTML(order.status)}</p>
       <p class="small" style="margin:4px 0;"><b>Customer:</b> ${escapeHTML(order.name || "")} (${escapeHTML(order.mobile || "")})</p>
-      <p class="small" style="margin:4px 0;"><b>Address:</b> ${escapeHTML(order.address || "")}${pinPart}</p>
+      <p class="small" style="margin:4px 0;"><b>Address:</b> ${escapeHTML(order.address || "")}</p>
       ${gpsPart}
 
       <table class="bill-table">
@@ -1767,9 +1774,6 @@ function showCheckout() {
     }
     if (currentUser.address && !document.getElementById("customerAddress").value) {
       document.getElementById("customerAddress").value = currentUser.address;
-    }
-    if (currentUser.pincode && !document.getElementById("customerPincode").value) {
-      document.getElementById("customerPincode").value = currentUser.pincode;
     }
   } else {
     document.getElementById("checkoutLoginHint").innerText =
@@ -2150,7 +2154,7 @@ function renderCart() {
 async function placeOrder() {
   const name = document.getElementById("customerName").value.trim();
   const mobile = document.getElementById("customerMobile").value.trim();
-  const pincode = document.getElementById("customerPincode").value.trim();
+  const pincode = "";
   const address = document.getElementById("customerAddress").value.trim();
   const latVal = document.getElementById("deliveryLat").value.trim();
   const lngVal = document.getElementById("deliveryLng").value.trim();
@@ -2215,11 +2219,11 @@ async function placeOrder() {
 
     if (currentUser && !currentUser.isAdmin && window.firebaseSaveCustomerAddress) {
       try {
-        await window.firebaseSaveCustomerAddress(currentUser.uid, { name, mobile, address: effectiveAddress, pincode });
+        await window.firebaseSaveCustomerAddress(currentUser.uid, { name, mobile, address: effectiveAddress, pincode: "" });
         currentUser.name = name;
         currentUser.mobile = mobile;
         currentUser.address = effectiveAddress;
-        currentUser.pincode = pincode;
+        currentUser.pincode = "";
       } catch (e) {
         console.warn("Could not save address:", e);
       }
@@ -2247,7 +2251,7 @@ async function placeOrder() {
     document.getElementById("orderConfirmation").innerHTML = `
       <h3>Order placed successfully!</h3>
       <p>Order ID: <b>${escapeHTML(order.id)}</b> <span class="small">(Tracking ke liye ise note kar lein)</span></p>
-      <p><b>Delivery Address:</b> ${escapeHTML(order.address)}${order.pincode ? ` &mdash; <b>Pin:</b> ${escapeHTML(order.pincode)}` : ""}${order.distanceKm != null ? ` <span class="small">(${escapeHTML(order.distanceKm)} km)</span>` : ""}</p>
+      <p><b>Delivery Address:</b> ${escapeHTML(order.address)}${order.distanceKm != null ? ` <span class="small">(${escapeHTML(order.distanceKm)} km)</span>` : ""}</p>
       ${renderOrderMapLinkHTML(order, "Open Delivery Location in Google Maps")}
       <p>Subtotal: ${formatPrice(order.subtotal ?? order.total)}</p>
       <p>Delivery Charge: <b>${deliveryText}</b></p>
@@ -2339,7 +2343,6 @@ function renderCustomerOrdersList() {
     const cancelledText = o.status === "Cancelled" && o.cancelledAt
       ? `<p class="small" style="color:#b52b2b;"><b>Cancelled At:</b> ${escapeHTML(formatDateTime(o.cancelledAt))}</p>`
       : "";
-    const pinPart = o.pincode ? ` (Pin: <b>${escapeHTML(o.pincode)}</b>)` : "";
 
     return `
       <div class="panel" style="background:#f9fcf9;">
@@ -2348,7 +2351,7 @@ function renderCustomerOrdersList() {
         ${renderStatusStepper(o.status)}
         <p><b>Current Status:</b> <span class="badge ${o.status === "Cancelled" ? "cancelled" : o.status === "Delivered" ? "delivered" : ""}">${escapeHTML(o.status)}</span></p>
         ${cancelledText}
-        <p><b>Delivery Address:</b> ${escapeHTML(o.address)}${pinPart}</p>
+        <p><b>Delivery Address:</b> ${escapeHTML(o.address)}</p>
         ${renderOrderMapLinkHTML(o, "Track Location on Google Maps")}
         <ul>${itemsHtml}</ul>
         <p><b>Delivery Charge:</b> ${delCharge === 0 ? "FREE" : formatPrice(delCharge)}</p>
@@ -2416,7 +2419,6 @@ async function handleTrackOrder() {
     const cancelledText = order.status === "Cancelled" && order.cancelledAt
       ? `<p class="small" style="color:#b52b2b;"><b>Cancelled At:</b> ${escapeHTML(formatDateTime(order.cancelledAt))}</p>`
       : "";
-    const pinPart = order.pincode ? ` (Pin: <b>${escapeHTML(order.pincode)}</b>)` : "";
 
     resultEl.innerHTML = `
       <div class="panel" style="background:#f9fcf9;">
@@ -2425,7 +2427,7 @@ async function handleTrackOrder() {
         ${renderStatusStepper(order.status)}
         <p><b>Status:</b> <span class="badge ${order.status === "Cancelled" ? "cancelled" : order.status === "Delivered" ? "delivered" : ""}">${escapeHTML(order.status)}</span></p>
         ${cancelledText}
-        <p><b>Delivery Address:</b> ${escapeHTML(order.address || "")}${pinPart}</p>
+        <p><b>Delivery Address:</b> ${escapeHTML(order.address || "")}</p>
         ${renderOrderMapLinkHTML(order, "Track Delivery Location on Google Maps")}
         <p><b>Delivery Charge:</b> ${delCharge === 0 ? "FREE" : formatPrice(delCharge)}</p>
         <p><b>Total:</b> ${formatPrice(order.total)} (${escapeHTML(order.payment || "Cash on Delivery")})</p>
@@ -2609,14 +2611,13 @@ function renderAdminOrders() {
     const cancelledText = o.status === "Cancelled" && o.cancelledAt
       ? `<p class="small" style="color:#b52b2b;"><b>Cancelled At:</b> ${escapeHTML(formatDateTime(o.cancelledAt))}</p>`
       : "";
-    const pinPart = o.pincode ? ` (Pin: <b>${escapeHTML(o.pincode)}</b>)` : "";
 
     return `
       <div class="panel">
         <h3>Order: ${escapeHTML(o.id)}</h3>
         <p>Customer: ${escapeHTML(o.name)} ${o.userEmail ? `(${escapeHTML(o.userEmail)})` : "(Guest)"}</p>
         <p>Mobile: ${escapeHTML(o.mobile)}</p>
-        <p>Address: ${escapeHTML(o.address)}${pinPart}${o.distanceKm != null ? ` &mdash; <b>Distance:</b> ${escapeHTML(o.distanceKm)} km` : ""}</p>
+        <p>Address: ${escapeHTML(o.address)}${o.distanceKm != null ? ` &mdash; <b>Distance:</b> ${escapeHTML(o.distanceKm)} km` : ""}</p>
         ${renderOrderMapLinkHTML(o, "Navigate Delivery in Google Maps")}
         <p>Products:<br>${itemText}</p>
         <p>Delivery Charge: ${delCharge === 0 ? "FREE" : formatPrice(delCharge)}</p>
@@ -2701,7 +2702,7 @@ async function getUserRoleProfile(user) {
     name: data.name || "",
     mobile: data.mobile || "",
     address: data.address || "",
-    pincode: data.pincode || "",
+    pincode: "",
     role,
     isAdmin: role === "admin"
   };
@@ -2814,14 +2815,14 @@ window.firebaseCreateOrder = async function({
 
     const deliveryCharge = calculateDeliveryCharge(subtotal);
     const total = subtotal + deliveryCharge;
-    const resolvedMapUrl = mapUrl || buildGoogleMapsSearchUrl([address, areaInfo, pincode].filter(Boolean).join(", "));
+    const resolvedMapUrl = mapUrl || buildGoogleMapsSearchUrl([address, areaInfo].filter(Boolean).join(", "));
 
     const orderData = {
       id: orderId,
       name,
       mobile,
       address,
-      pincode: pincode || "",
+      pincode: "",
       areaInfo: areaInfo || "",
       locationLat: locationLat ?? null,
       locationLng: locationLng ?? null,
