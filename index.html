@@ -1370,8 +1370,9 @@ function renderShowcaseSlides() {
     const bgUrl = sl.image && sl.image.trim()
       ? sl.image.trim()
       : (sl.fallbackBg || (idx % 2 === 0 ? FARM_SLIDE_FALLBACK_BG : STORE_SLIDE_FALLBACK_BG));
+    const safeCssUrl = bgUrl.replace(/["'\\()]/g, "\\$&");
     return `
-      <div class="trust-slide" style="background-image:url('${escapeHTML(bgUrl)}');">
+      <div class="trust-slide" style="background-image:url('${safeCssUrl}');">
         <div class="slide-content">
           <span class="slide-pill">${escapeHTML(sl.badge || "FRESHNESS PROMISE")}</span>
           <h3>${escapeHTML(sl.title || "Greenleaf Fresh")}</h3>
@@ -1759,21 +1760,20 @@ function detectStoreCurrentLocation() {
   }
   if (btn) btn.disabled = true;
   if (msg) msg.innerText = "Store ki current GPS location aur city fetch ho rahi hai...";
-  navigator.geolocation.getCurrentPosition(
-    async (pos) => {
+
+  acquireBestPosition()
+    .then(async (pos) => {
       const lat = Number(pos.coords.latitude.toFixed(6));
       const lng = Number(pos.coords.longitude.toFixed(6));
       document.getElementById("storeLatInput").value = lat;
       document.getElementById("storeLngInput").value = lng;
       await fillCityFromCoords(lat, lng, msg);
       if (btn) btn.disabled = false;
-    },
-    (err) => {
+    })
+    .catch((err) => {
       if (btn) btn.disabled = false;
-      if (msg) msg.innerText = "GPS location nahi mil saki: " + err.message;
-    },
-    { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
-  );
+      if (msg) msg.innerText = "GPS location nahi mil saki: " + (err?.message || "Permission ya GPS check karein.");
+    });
 }
 
 async function saveStoreLocationSettings() {
@@ -2061,77 +2061,37 @@ function handleAddressChange() {
   }
 }
 
-function acquireBestPosition(timeoutMs = 12000) {
+function acquireBestPosition() {
   return new Promise((resolve, reject) => {
     if (!navigator.geolocation) {
-      reject(new Error("Geolocation is not supported by this browser."));
+      reject({ code: 0, message: "Browser geolocation support nahi karta." });
       return;
     }
 
-    let bestPos = null;
-    let settled = false;
-    let watchId = null;
-
-    const finish = (pos, err) => {
-      if (settled) return;
-      settled = true;
-      clearTimeout(timer);
-      if (watchId !== null && navigator.geolocation.clearWatch) {
-        navigator.geolocation.clearWatch(watchId);
-      }
-      if (pos) resolve(pos);
-      else reject(err || new Error("Unable to fetch location."));
-    };
-
-    const timer = setTimeout(() => {
-      if (bestPos) {
-        finish(bestPos, null);
-      } else {
-        navigator.geolocation.getCurrentPosition(
-          (p) => finish(p, null),
-          (e) => finish(null, e),
-          { enableHighAccuracy: false, timeout: 6000, maximumAge: 0 }
-        );
-      }
-    }, timeoutMs);
-
+    // Step 1: Fast network/Wi-Fi location (works indoors & across Android/iOS quickly)
     navigator.geolocation.getCurrentPosition(
-      (p) => {
-        const acc = Number(p.coords.accuracy || 999999);
-        if (!bestPos || acc < Number(bestPos.coords.accuracy || 999999)) {
-          bestPos = p;
+      (fastPos) => {
+        if (fastPos.coords.accuracy <= 150) {
+          resolve(fastPos);
+          return;
         }
-        if (acc <= 100) {
-          finish(bestPos, null);
-        }
+        // Try refining with high accuracy for 4s, fall back to fastPos if slow
+        navigator.geolocation.getCurrentPosition(
+          (accuratePos) => resolve(accuratePos),
+          () => resolve(fastPos),
+          { enableHighAccuracy: true, timeout: 4000, maximumAge: 10000 }
+        );
       },
-      () => {},
-      { enableHighAccuracy: true, timeout: 5500, maximumAge: 0 }
+      () => {
+        // Step 2: Retry directly with high accuracy
+        navigator.geolocation.getCurrentPosition(
+          (pos) => resolve(pos),
+          (finalErr) => reject(finalErr),
+          { enableHighAccuracy: true, timeout: 8000, maximumAge: 30000 }
+        );
+      },
+      { enableHighAccuracy: false, timeout: 5000, maximumAge: 30000 }
     );
-
-    if (navigator.geolocation.watchPosition) {
-      watchId = navigator.geolocation.watchPosition(
-        (pos) => {
-          const acc = Number(pos.coords.accuracy || 999999);
-          if (!bestPos || acc < Number(bestPos.coords.accuracy || 999999)) {
-            bestPos = pos;
-          }
-          if (acc <= 100) {
-            finish(bestPos, null);
-          }
-        },
-        () => {
-          if (!bestPos) {
-            navigator.geolocation.getCurrentPosition(
-              (p) => finish(p, null),
-              (e2) => finish(null, e2),
-              { enableHighAccuracy: false, timeout: 5000, maximumAge: 0 }
-            );
-          }
-        },
-        { enableHighAccuracy: true, timeout: timeoutMs, maximumAge: 0 }
-      );
-    }
   });
 }
 
@@ -2152,15 +2112,16 @@ function detectCustomerLocation() {
 
   if (!window.isSecureContext && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
     setPinStatusMessage(
-      "&#9888;&#65039; Browser location ke liye <b>HTTPS</b> ya <b>localhost</b> chahiye. Aap neeche address likh kar order place kar sakte hain.",
-      "warn"
+      "&#10060; Website <b>HTTPS</b> par nahi hai. Mobile browser sirf HTTPS link par hi GPS allow karta hai.",
+      "err"
     );
+    return;
   }
 
   if (btn) btn.disabled = true;
   setPinStatusMessage("&#128205; Aapki live location fetch ho rahi hai...", "");
 
-  acquireBestPosition(9000)
+  acquireBestPosition()
     .then(async (pos) => {
       const lat = Number(pos.coords.latitude).toFixed(6);
       const lng = Number(pos.coords.longitude).toFixed(6);
@@ -2222,12 +2183,17 @@ function detectCustomerLocation() {
       if (btn) btn.disabled = false;
       if (err && err.code === 1) {
         setPinStatusMessage(
-          "Location permission block/denied hai. Site settings mein Location allow karein ya neeche apna address likh kar order place karein.",
+          "&#10060; <b>Permission Denied:</b> Browser address bar ke lock/settings icon par click karke Location 'Allow' karein, ya neeche address likhein.",
+          "err"
+        );
+      } else if (err && err.code === 2) {
+        setPinStatusMessage(
+          "&#9888;&#65039; Phone ka <b>GPS / Location Service OFF</b> hai ya signal nahi mil raha. Phone ki Location ON karke dobara try karein.",
           "warn"
         );
       } else {
         setPinStatusMessage(
-          "Live GPS signal nahi mil paya. Ek baar aur <b>Get My Live Location</b> try karein ya neeche address likh kar order place karein.",
+          "&#9888;&#65039; Location timeout ho gaya. Chhat/khidki ke paas jakar <b>Get My Live Location</b> dobara dabayein ya neeche address likhein.",
           "warn"
         );
       }
@@ -2591,16 +2557,16 @@ function showCheckout() {
   const existingLat = document.getElementById("deliveryLat")?.value.trim();
   const existingLng = document.getElementById("deliveryLng")?.value.trim();
   if (!existingLat || !existingLng) {
-    setTimeout(() => {
-      const checkoutSec = document.getElementById("checkout");
-      if (checkoutSec && !checkoutSec.classList.contains("hidden")) {
-        const curLat = document.getElementById("deliveryLat")?.value.trim();
-        const curLng = document.getElementById("deliveryLng")?.value.trim();
-        if (!curLat || !curLng) {
-          detectCustomerLocation();
-        }
-      }
-    }, 250);
+    // Only auto-trigger GPS if permission was already granted (prevents silent block on iOS Safari)
+    if (navigator.permissions && navigator.permissions.query) {
+      navigator.permissions.query({ name: "geolocation" })
+        .then((res) => {
+          if (res.state === "granted") {
+            detectCustomerLocation();
+          }
+        })
+        .catch(() => {});
+    }
   }
 }
 
@@ -3243,7 +3209,7 @@ async function handleTrackOrder() {
       .join("");
     const delCharge = Number(order.deliveryCharge || 0);
     const cancelledText = order.status === "Cancelled" && order.cancelledAt
-      ? `<p class="small" style="color:#b52b2b;"><b>Cancelled At:</b> ${escapeHTML(formatDateTime(o.cancelledAt))}</p>`
+      ? `<p class="small" style="color:#b52b2b;"><b>Cancelled At:</b> ${escapeHTML(formatDateTime(order.cancelledAt))}</p>`
       : "";
 
     resultEl.innerHTML = `
