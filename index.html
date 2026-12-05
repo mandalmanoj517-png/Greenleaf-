@@ -37,7 +37,6 @@ body{
   line-height:1.45;
 }
 
-/* TOP PROMO STRIP */
 .promo-strip{
   background:linear-gradient(90deg,#0c4423 0%,var(--green-main) 52%,var(--orange-accent) 100%);
   color:#fff;
@@ -48,7 +47,6 @@ body{
   letter-spacing:0.3px;
 }
 
-/* HEADER WITH LOGO */
 header{
   background:linear-gradient(135deg,#0c4b26 0%,var(--green-main) 58%,#218d4a 100%);
   color:#fff;
@@ -112,7 +110,6 @@ header{
   box-shadow:0 4px 12px rgba(0,0,0,0.14);
 }
 
-/* STICKY PILL NAVIGATION */
 nav{
   background:rgba(255,255,255,0.94);
   backdrop-filter:blur(12px);
@@ -167,9 +164,6 @@ button:disabled{
 button.secondary{
   background:linear-gradient(135deg,#2b6585 0%,#1d4860 100%);
 }
-button.accent{
-  background:linear-gradient(135deg,var(--orange-accent) 0%,var(--orange-deep) 100%);
-}
 button.ghost-pill{
   background:#fff;
   color:var(--green-dark);
@@ -210,7 +204,6 @@ input:focus,textarea:focus,select:focus{
   box-shadow:0 0 0 4px rgba(23,122,62,0.14);
 }
 
-/* DELIVERY RADIUS & LIVE LOCATION BOX */
 .radius-banner{
   background:#eaf8f0;
   border:1px solid #b5dcc4;
@@ -260,7 +253,6 @@ input:focus,textarea:focus,select:focus{
   text-decoration:none;
   font-size:13px;
   font-weight:700;
-  transition:background 0.15s ease,border-color 0.15s ease;
 }
 .gmap-link-btn:hover{
   background:var(--green-soft);
@@ -351,7 +343,6 @@ input:focus,textarea:focus,select:focus{
   background:#fff;
 }
 
-/* SHOP HERO & TOOLBAR */
 .shop-hero{
   background:linear-gradient(125deg,#ffffff 0%,#e8f7ee 62%,var(--orange-soft) 100%);
   border:1px solid var(--border-soft);
@@ -428,7 +419,6 @@ input:focus,textarea:focus,select:focus{
 }
 .hidden{display:none}
 
-/* PRODUCT GRID & CARDS */
 .product-grid{
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
@@ -576,7 +566,6 @@ input:focus,textarea:focus,select:focus{
 .section-brand-row{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .inline-logo{height:42px;width:auto;max-width:125px;object-fit:contain;background:#fff;padding:4px 8px;border-radius:8px;border:1px solid #dcebe2}
 
-/* ADMIN SALES STATS GRID */
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-top:10px}
 .stat-card{background:#f4faf6;border:1px solid #cde4d5;border-radius:12px;padding:14px;text-align:center}
 .stat-card.warn{background:#fff8eb;border-color:#f3d19e}
@@ -586,7 +575,14 @@ input:focus,textarea:focus,select:focus{
 .stat-card.danger-card .stat-value{color:#b52b2b}
 .stat-label{font-size:12px;color:#555;font-weight:700;text-transform:uppercase}
 
-/* ON-SCREEN BILL MODAL + PRINTABLE BILL STYLES */
+.store-card-item{
+  background:#f7fcf9;
+  border:1px solid #cde4d5;
+  border-radius:12px;
+  padding:12px 14px;
+  margin-top:10px;
+}
+
 #billModalBackdrop{
   position:fixed;
   inset:0;
@@ -598,9 +594,7 @@ input:focus,textarea:focus,select:focus{
   z-index:100;
   overflow-y:auto;
 }
-#billModalBackdrop.open{
-  display:flex;
-}
+#billModalBackdrop.open{display:flex}
 .bill-modal-card{
   width:100%;
   max-width:560px;
@@ -667,7 +661,7 @@ input:focus,textarea:focus,select:focus{
         <p>Freshness at your doorstep &#128666; Free delivery on orders &#8377;500 and above</p>
       </div>
     </div>
-    <div class="header-pill">&#9989; Live Stock &amp; Real-Time Tracking</div>
+    <div class="header-pill">&#9989; Multi-City Stores &bull; 5 km Radius</div>
   </div>
 </header>
 
@@ -726,7 +720,7 @@ input:focus,textarea:focus,select:focus{
 
       <div class="delivery-map-box">
         <div class="radius-banner" id="deliveryRadiusInfo">
-          &#128666; Delivery Radius: <b>5 km</b> from Greenleaf Grocery Store
+          &#128666; Nearest Store Delivery Radius Check Active
         </div>
         <label class="box-title">Direct Customer GPS Location</label>
 
@@ -740,7 +734,7 @@ input:focus,textarea:focus,select:focus{
         </div>
 
         <div id="pinLocationStatus" class="pin-status-badge ok">
-          &#128205; <b>Get My Live Location</b> par click karein — aapki live location, map aur store se distance seedha update ho jayegi.
+          &#128205; <b>Get My Live Location</b> par click karein — aapke sabse paas wale city store se distance apne aap check ho jayega.
         </div>
 
         <div class="map-picker-wrap">
@@ -749,13 +743,14 @@ input:focus,textarea:focus,select:focus{
 
         <textarea id="customerAddress" rows="3" placeholder="House / Flat No., Landmark ya poora delivery address likhein" oninput="handleAddressChange()" style="margin-top:10px;"></textarea>
 
-        <input type="hidden" id="customerPincode" value="">
         <input type="hidden" id="deliveryLat">
         <input type="hidden" id="deliveryLng">
         <input type="hidden" id="deliveryMapUrl">
         <input type="hidden" id="deliveryAreaInfo">
         <input type="hidden" id="deliveryDistanceKm">
         <input type="hidden" id="deliveryWithinRadius" value="unknown">
+        <input type="hidden" id="matchedStoreId">
+        <input type="hidden" id="matchedStoreName">
       </div>
 
       <p><b>Payment Method: Cash on Delivery (COD)</b></p>
@@ -836,18 +831,29 @@ input:focus,textarea:focus,select:focus{
     </div>
 
     <div class="panel" id="adminStoreLocationPanel">
-      <h2>Store Location &amp; Delivery Radius (Live Firestore)</h2>
-      <p class="small">Yahan save karne par HTML code badle bina store ki location aur delivery radius live update ho jayegi.</p>
+      <h2>Multi-City Stores &amp; Delivery Radius (Live Firestore)</h2>
+      <p class="small">Alag-alag cities ke liye naya store add karein ya existing store ki location aur radius (e.g. 5 km) update karein.</p>
+
+      <input id="storeIdInput" placeholder="Store ID (optional, e.g. store_ranchi or store_patna)">
+      <input id="storeNameInput" placeholder="Store Name (e.g. Greenleaf City Center)">
+      <input id="storeCityInput" placeholder="City Name (e.g. Ranchi, Asansol, Patna)">
       <input id="storeLatInput" type="number" step="any" placeholder="Store Latitude (e.g. 23.6839)">
       <input id="storeLngInput" type="number" step="any" placeholder="Store Longitude (e.g. 86.9547)">
-      <input id="storeRadiusInput" type="number" min="0.5" step="0.5" placeholder="Delivery Radius in km (e.g. 5)">
+      <input id="storeRadiusInput" type="number" min="0.5" step="0.5" placeholder="Delivery Radius in km (e.g. 5)" value="5">
       <input id="storeAddressInput" placeholder="Store Address / Landmark (optional)">
+      <select id="storeActiveInput">
+        <option value="true">Active (Accepting Orders)</option>
+        <option value="false">Inactive (Paused)</option>
+      </select>
+
       <div class="map-btn-row">
-        <button type="button" id="detectStoreGpsBtn" class="secondary" onclick="detectStoreCurrentLocation()">&#128205; Use Current GPS as Store</button>
-        <button type="button" id="saveStoreLocationBtn" onclick="saveStoreLocationSettings()">Save Store Location</button>
+        <button type="button" id="detectStoreGpsBtn" class="secondary" onclick="detectStoreCurrentLocation()">&#128205; Use Current GPS</button>
+        <button type="button" id="saveStoreLocationBtn" onclick="saveStoreLocationSettings()">Save / Update Store</button>
+        <button type="button" class="ghost-pill" onclick="clearStoreForm()">New Store Form</button>
       </div>
       <p id="storeLocationMsg" class="small"></p>
       <div id="activeStoreLocationSummary" class="delivery-note"></div>
+      <div id="adminStoresList"></div>
     </div>
 
     <div class="panel">
@@ -904,7 +910,6 @@ input:focus,textarea:focus,select:focus{
 <div id="printBillArea"></div>
 
 <script>
-// Aapki logo image file yahan set hai; agar load na ho to SVG fallback chalega
 const CUSTOM_LOGO_URL = "file_00000000a87c8211a6afe7bd259f84a2.png";
 const DEFAULT_SVG_LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 84" width="240" height="84">
@@ -926,33 +931,111 @@ const LOGO_SRC = CUSTOM_LOGO_URL.trim() || DEFAULT_SVG_LOGO;
 
 const FREE_DELIVERY_MIN = 500;
 const DELIVERY_CHARGE = 20;
-let DELIVERY_RADIUS_KM = 5;
-let STORE_LAT = 23.6839;
-let STORE_LNG = 86.9547;
-let STORE_ADDRESS = "";
+
+let stores = [
+  {
+    id: "default_store",
+    name: "Greenleaf Main Store",
+    city: "Local City",
+    lat: 23.6839,
+    lng: 86.9547,
+    radiusKm: 5,
+    address: "",
+    active: true
+  }
+];
+
+function getActiveStores() {
+  return stores.filter(s => s.active !== false && s.lat != null && s.lng != null && !isNaN(Number(s.lat)) && !isNaN(Number(s.lng)));
+}
+
+function findNearestStore(lat, lng) {
+  const active = getActiveStores();
+  if (!active.length || lat == null || lng == null || isNaN(Number(lat)) || isNaN(Number(lng))) {
+    return null;
+  }
+  let best = null;
+  for (const s of active) {
+    const dist = calculateDistanceKm(Number(s.lat), Number(s.lng), Number(lat), Number(lng));
+    const radius = Number(s.radiusKm || 5);
+    const within = dist <= radius;
+    if (!best) {
+      best = { store: s, distanceKm: dist, radiusKm: radius, withinRadius: within };
+    } else {
+      // Prioritize a store within its radius; if multiple, pick closest
+      if (within && !best.withinRadius) {
+        best = { store: s, distanceKm: dist, radiusKm: radius, withinRadius: within };
+      } else if (within === best.withinRadius && dist < best.distanceKm) {
+        best = { store: s, distanceKm: dist, radiusKm: radius, withinRadius: within };
+      }
+    }
+  }
+  return best;
+}
 
 function refreshStoreRadiusLabels() {
   const banner = document.getElementById("deliveryRadiusInfo");
+  const active = getActiveStores();
   if (banner) {
-    const addrText = STORE_ADDRESS ? ` (${escapeHTML(STORE_ADDRESS)})` : "";
-    banner.innerHTML = `&#128666; Delivery Radius: <b>${escapeHTML(DELIVERY_RADIUS_KM)} km</b> from Greenleaf Grocery Store${addrText}`;
+    if (active.length === 1) {
+      const s = active[0];
+      const cityPart = s.city ? ` (${escapeHTML(s.city)})` : "";
+      banner.innerHTML = `&#128666; Store: <b>${escapeHTML(s.name)}</b>${cityPart} &bull; Radius: <b>${escapeHTML(s.radiusKm || 5)} km</b>`;
+    } else if (active.length > 1) {
+      banner.innerHTML = `&#128666; <b>${active.length} City Stores Active</b> &bull; Nearest Store ka <b>5 km</b> radius apne aap check hoga`;
+    }
   }
   const summaryEl = document.getElementById("activeStoreLocationSummary");
   if (summaryEl) {
-    summaryEl.innerHTML = `Active Store Coordinates: <b>${escapeHTML(STORE_LAT)}, ${escapeHTML(STORE_LNG)}</b> &bull; Radius: <b>${escapeHTML(DELIVERY_RADIUS_KM)} km</b>${STORE_ADDRESS ? ` &bull; Address: <b>${escapeHTML(STORE_ADDRESS)}</b>` : ""}`;
+    summaryEl.innerHTML = `Total Configured Stores: <b>${stores.length}</b> &bull; Active Stores: <b>${active.length}</b>`;
   }
+  renderAdminStoresList();
 }
 
-function populateStoreLocationForm() {
-  const latInp = document.getElementById("storeLatInput");
-  const lngInp = document.getElementById("storeLngInput");
-  const radInp = document.getElementById("storeRadiusInput");
-  const addrInp = document.getElementById("storeAddressInput");
-  if (latInp) latInp.value = STORE_LAT;
-  if (lngInp) lngInp.value = STORE_LNG;
-  if (radInp) radInp.value = DELIVERY_RADIUS_KM;
-  if (addrInp) addrInp.value = STORE_ADDRESS || "";
-  refreshStoreRadiusLabels();
+function editStoreInForm(storeId) {
+  const s = stores.find(x => String(x.id) === String(storeId));
+  if (!s) return;
+  document.getElementById("storeIdInput").value = s.id;
+  document.getElementById("storeNameInput").value = s.name || "";
+  document.getElementById("storeCityInput").value = s.city || "";
+  document.getElementById("storeLatInput").value = s.lat ?? "";
+  document.getElementById("storeLngInput").value = s.lng ?? "";
+  document.getElementById("storeRadiusInput").value = s.radiusKm ?? 5;
+  document.getElementById("storeAddressInput").value = s.address || "";
+  document.getElementById("storeActiveInput").value = s.active === false ? "false" : "true";
+  document.getElementById("storeLocationMsg").innerText = `Editing store: ${s.name} (${s.city || s.id})`;
+}
+
+function clearStoreForm() {
+  document.getElementById("storeIdInput").value = "";
+  document.getElementById("storeNameInput").value = "";
+  document.getElementById("storeCityInput").value = "";
+  document.getElementById("storeLatInput").value = "";
+  document.getElementById("storeLngInput").value = "";
+  document.getElementById("storeRadiusInput").value = "5";
+  document.getElementById("storeAddressInput").value = "";
+  document.getElementById("storeActiveInput").value = "true";
+  document.getElementById("storeLocationMsg").innerText = "Naye city store ki details bharein.";
+}
+
+function renderAdminStoresList() {
+  const listEl = document.getElementById("adminStoresList");
+  if (!listEl) return;
+  if (!stores.length) {
+    listEl.innerHTML = `<p class="small">Koi store configured nahi hai.</p>`;
+    return;
+  }
+  listEl.innerHTML = stores.map(s => `
+    <div class="store-card-item">
+      <b>${escapeHTML(s.name || s.id)}</b> ${s.city ? `<span class="cat-tag">${escapeHTML(s.city)}</span>` : ""}
+      <span class="badge ${s.active === false ? "cancelled" : ""}" style="margin-left:6px;">${s.active === false ? "Inactive" : "Active"}</span>
+      <p class="small" style="margin:6px 0;">
+        Coordinates: <b>${escapeHTML(s.lat)}, ${escapeHTML(s.lng)}</b> &bull; Radius: <b>${escapeHTML(s.radiusKm || 5)} km</b>
+        ${s.address ? `<br>Address: ${escapeHTML(s.address)}` : ""}
+      </p>
+      <button type="button" class="secondary" onclick="editStoreInForm('${escapeHTML(s.id)}')">Edit Store</button>
+    </div>
+  `).join("");
 }
 
 function detectStoreCurrentLocation() {
@@ -971,11 +1054,9 @@ function detectStoreCurrentLocation() {
     (pos) => {
       const lat = Number(pos.coords.latitude.toFixed(6));
       const lng = Number(pos.coords.longitude.toFixed(6));
-      const latInp = document.getElementById("storeLatInput");
-      const lngInp = document.getElementById("storeLngInput");
-      if (latInp) latInp.value = lat;
-      if (lngInp) lngInp.value = lng;
-      if (msg) msg.innerText = `GPS coordinates set (${lat}, ${lng}). Ab 'Save Store Location' par click karein.`;
+      document.getElementById("storeLatInput").value = lat;
+      document.getElementById("storeLngInput").value = lng;
+      if (msg) msg.innerText = `GPS coordinates set (${lat}, ${lng}). Ab 'Save / Update Store' par click karein.`;
       if (btn) btn.disabled = false;
     },
     (err) => {
@@ -997,10 +1078,18 @@ async function saveStoreLocationSettings() {
     if (msg) msg.innerText = "Firebase abhi load ho raha hai, 2 second baad dobara click karein.";
     return;
   }
+
+  const rawId = (document.getElementById("storeIdInput").value || "").trim();
+  const name = (document.getElementById("storeNameInput").value || "").trim() || "Greenleaf Store";
+  const city = (document.getElementById("storeCityInput").value || "").trim();
   const lat = Number(document.getElementById("storeLatInput").value);
   const lng = Number(document.getElementById("storeLngInput").value);
   const radiusKm = Number(document.getElementById("storeRadiusInput").value);
   const address = (document.getElementById("storeAddressInput").value || "").trim();
+  const active = document.getElementById("storeActiveInput").value === "true";
+
+  const slugBase = (city || name || "store").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+  const id = rawId || `store_${slugBase || Date.now()}`;
 
   if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
     alert("Sahi Latitude (-90 se 90) aur Longitude (-180 se 180) daalein.");
@@ -1012,12 +1101,13 @@ async function saveStoreLocationSettings() {
   }
 
   if (btn) btn.disabled = true;
-  if (msg) msg.innerText = "Store location save ho rahi hai...";
+  if (msg) msg.innerText = "Store save ho raha hai...";
 
   try {
-    await window.firebaseSaveStoreLocation({ lat, lng, radiusKm, address });
-    window.setStoreLocationFromFirebase({ lat, lng, radiusKm, address });
-    if (msg) msg.innerText = "Store location live update ho gayi hai!";
+    const storeObj = { id, name, city, lat, lng, radiusKm, address, active };
+    await window.firebaseSaveStoreLocation(storeObj);
+    upsertLocalStore(storeObj);
+    if (msg) msg.innerText = `Store "${name}" (${city || id}) live save/update ho gaya hai!`;
   } catch (err) {
     if (msg) msg.innerText = "Save failed: " + err.message;
   } finally {
@@ -1025,15 +1115,13 @@ async function saveStoreLocationSettings() {
   }
 }
 
-window.setStoreLocationFromFirebase = function(cfg) {
-  if (!cfg) return;
-  if (cfg.lat != null && !isNaN(Number(cfg.lat))) STORE_LAT = Number(cfg.lat);
-  if (cfg.lng != null && !isNaN(Number(cfg.lng))) STORE_LNG = Number(cfg.lng);
-  if (cfg.radiusKm != null && !isNaN(Number(cfg.radiusKm)) && Number(cfg.radiusKm) > 0) {
-    DELIVERY_RADIUS_KM = Number(cfg.radiusKm);
-  }
-  if (typeof cfg.address === "string") {
-    STORE_ADDRESS = cfg.address.trim();
+function upsertLocalStore(cfg) {
+  if (!cfg || !cfg.id) return;
+  const idx = stores.findIndex(s => String(s.id) === String(cfg.id));
+  if (idx >= 0) {
+    stores[idx] = { ...stores[idx], ...cfg };
+  } else {
+    stores.push(cfg);
   }
   refreshStoreRadiusLabels();
   const curLat = document.getElementById("deliveryLat")?.value.trim();
@@ -1041,6 +1129,32 @@ window.setStoreLocationFromFirebase = function(cfg) {
   if (curLat && curLng) {
     evaluateDeliveryRadius(curLat, curLng, `Location (${curLat}, ${curLng})`);
   }
+}
+
+window.setStoresFromFirebase = function(firebaseStores) {
+  if (Array.isArray(firebaseStores) && firebaseStores.length > 0) {
+    stores = firebaseStores;
+    refreshStoreRadiusLabels();
+    const curLat = document.getElementById("deliveryLat")?.value.trim();
+    const curLng = document.getElementById("deliveryLng")?.value.trim();
+    if (curLat && curLng) {
+      evaluateDeliveryRadius(curLat, curLng, `Location (${curLat}, ${curLng})`);
+    }
+  }
+};
+
+window.setStoreLocationFromFirebase = function(cfg) {
+  if (!cfg) return;
+  upsertLocalStore({
+    id: cfg.id || "default_store",
+    name: cfg.name || "Greenleaf Main Store",
+    city: cfg.city || "",
+    lat: cfg.lat,
+    lng: cfg.lng,
+    radiusKm: cfg.radiusKm || 5,
+    address: cfg.address || "",
+    active: cfg.active !== false
+  });
 };
 
 let products = [];
@@ -1060,7 +1174,6 @@ let customerAuthMode = "login";
 let unsubscribeCustomerOrders = null;
 let unsubscribeAdminOrders = null;
 
-// HAVERSINE DISTANCE & RADIUS HELPERS
 function calculateDistanceKm(lat1, lon1, lat2, lon2) {
   const toRad = (deg) => (deg * Math.PI) / 180;
   const R = 6371;
@@ -1079,35 +1192,46 @@ function calculateDistanceKm(lat1, lon1, lat2, lon2) {
 function evaluateDeliveryRadius(lat, lng, sourceLabel = "Location") {
   const distEl = document.getElementById("deliveryDistanceKm");
   const flagEl = document.getElementById("deliveryWithinRadius");
+  const storeIdEl = document.getElementById("matchedStoreId");
+  const storeNameEl = document.getElementById("matchedStoreName");
   const placeBtn = document.getElementById("placeOrderBtn");
 
   if (lat === "" || lng === "" || lat == null || lng == null || isNaN(Number(lat)) || isNaN(Number(lng))) {
     if (distEl) distEl.value = "";
     if (flagEl) flagEl.value = "unknown";
+    if (storeIdEl) storeIdEl.value = "";
+    if (storeNameEl) storeNameEl.value = "";
     if (placeBtn) placeBtn.disabled = false;
-    return { checked: false, allowed: true, distanceKm: null };
+    return { checked: false, allowed: true, distanceKm: null, store: null };
   }
 
-  const distanceKm = calculateDistanceKm(STORE_LAT, STORE_LNG, Number(lat), Number(lng));
-  const allowed = distanceKm <= DELIVERY_RADIUS_KM;
+  const nearest = findNearestStore(Number(lat), Number(lng));
+  if (!nearest) {
+    if (placeBtn) placeBtn.disabled = false;
+    return { checked: false, allowed: true, distanceKm: null, store: null };
+  }
 
+  const { store, distanceKm, radiusKm, withinRadius } = nearest;
   if (distEl) distEl.value = String(distanceKm);
-  if (flagEl) flagEl.value = allowed ? "true" : "false";
-  if (placeBtn) placeBtn.disabled = !allowed;
+  if (flagEl) flagEl.value = withinRadius ? "true" : "false";
+  if (storeIdEl) storeIdEl.value = store.id || "";
+  if (storeNameEl) storeNameEl.value = store.name || "";
+  if (placeBtn) placeBtn.disabled = !withinRadius;
 
-  if (allowed) {
+  const storeTitle = store.city ? `${store.name} (${store.city})` : store.name;
+  if (withinRadius) {
     setPinStatusMessage(
-      `&#9989; <b>${escapeHTML(sourceLabel)}</b> store se <b>${distanceKm} km</b> door hai (${DELIVERY_RADIUS_KM} km radius ke andar — Delivery Available).`,
+      `&#9989; <b>${escapeHTML(sourceLabel)}</b> — <b>${escapeHTML(storeTitle)}</b> se <b>${distanceKm} km</b> door hai (${radiusKm} km radius ke andar — Order Accept Hoga).`,
       "ok"
     );
   } else {
     setPinStatusMessage(
-      `&#10060; <b>${escapeHTML(sourceLabel)}</b> store se <b>${distanceKm} km</b> door hai. Hum sirf <b>${DELIVERY_RADIUS_KM} km</b> radius ke andar delivery karte hain.`,
+      `&#10060; <b>${escapeHTML(sourceLabel)}</b> — sabse paas <b>${escapeHTML(storeTitle)}</b> se <b>${distanceKm} km</b> door hai. Hum sirf <b>${radiusKm} km</b> radius ke andar delivery karte hain.`,
       "err"
     );
   }
 
-  return { checked: true, allowed, distanceKm };
+  return { checked: true, allowed: withinRadius, distanceKm, store };
 }
 
 async function geocodeQueryToRadius(queryStr, sourceLabel = "Address") {
@@ -1119,10 +1243,8 @@ async function geocodeQueryToRadius(queryStr, sourceLabel = "Address") {
     if (Array.isArray(results) && results.length > 0) {
       const foundLat = Number(results[0].lat).toFixed(6);
       const foundLng = Number(results[0].lon).toFixed(6);
-      const latEl = document.getElementById("deliveryLat");
-      const lngEl = document.getElementById("deliveryLng");
-      if (latEl) latEl.value = foundLat;
-      if (lngEl) lngEl.value = foundLng;
+      document.getElementById("deliveryLat").value = foundLat;
+      document.getElementById("deliveryLng").value = foundLng;
       syncCheckoutMapPreview();
       return evaluateDeliveryRadius(foundLat, foundLng, `${sourceLabel} (${foundLat}, ${foundLng})`);
     }
@@ -1130,7 +1252,6 @@ async function geocodeQueryToRadius(queryStr, sourceLabel = "Address") {
   return evaluateDeliveryRadius(null, null, sourceLabel);
 }
 
-// GPS & GOOGLE MAPS DELIVERY HELPERS
 function setPinStatusMessage(msg, type = "") {
   const el = document.getElementById("pinLocationStatus");
   if (!el) return;
@@ -1321,7 +1442,7 @@ function detectCustomerLocation() {
 
   if (!window.isSecureContext && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
     setPinStatusMessage(
-      "&#9888;&#65039; Browser location ke liye <b>HTTPS</b> ya <b>localhost</b> chahiye (abhi insecure/local context hai). Aap neeche address likh kar order place kar sakte hain.",
+      "&#9888;&#65039; Browser location ke liye <b>HTTPS</b> ya <b>localhost</b> chahiye. Aap neeche address likh kar order place kar sakte hain.",
       "warn"
     );
   }
@@ -1369,16 +1490,18 @@ function detectCustomerLocation() {
 
       syncCheckoutMapPreview();
       const radiusCheck = evaluateDeliveryRadius(lat, lng, placeLabel);
+      const nearestStore = radiusCheck.store;
+      const storeLabel = nearestStore ? (nearestStore.city ? `${nearestStore.name} (${nearestStore.city})` : nearestStore.name) : "Store";
 
       if (radiusCheck.allowed) {
         const accNote = acc > 0 ? ` &bull; Accuracy: ~${acc}m` : "";
         setPinStatusMessage(
-          `&#9989; <b>${escapeHTML(placeLabel)}</b> (${lat}, ${lng}) &bull; Store se <b>${radiusCheck.distanceKm} km</b> door (${DELIVERY_RADIUS_KM} km ke andar)${accNote}.`,
+          `&#9989; <b>${escapeHTML(placeLabel)}</b> &bull; Nearest: <b>${escapeHTML(storeLabel)}</b> (<b>${radiusCheck.distanceKm} km</b> door, ${nearestStore?.radiusKm || 5} km ke andar)${accNote}.`,
           "ok"
         );
       } else {
         setPinStatusMessage(
-          `&#10060; <b>${escapeHTML(placeLabel)}</b> (${lat}, ${lng}) store se <b>${radiusCheck.distanceKm} km</b> door hai. Delivery sirf <b>${DELIVERY_RADIUS_KM} km</b> ke andar hoti hai.`,
+          `&#10060; <b>${escapeHTML(placeLabel)}</b> — nearest <b>${escapeHTML(storeLabel)}</b> se <b>${radiusCheck.distanceKm} km</b> door hai. Delivery sirf <b>${nearestStore?.radiusKm || 5} km</b> radius ke andar hoti hai.`,
           "err"
         );
       }
@@ -1389,12 +1512,12 @@ function detectCustomerLocation() {
       if (btn) btn.disabled = false;
       if (err && err.code === 1) {
         setPinStatusMessage(
-          "Location permission block/denied hai. Site settings mein Location allow karein ya neeche apna address likh kar order karein.",
+          "Location permission block/denied hai. Site settings mein Location allow karein ya neeche apna address likh kar order place karein.",
           "warn"
         );
       } else {
         setPinStatusMessage(
-          "Live GPS signal nahi mil paya. Ek baar aur <b>Get My Live Location</b> try karein ya neeche address likh kar order karein.",
+          "Live GPS signal nahi mil paya. Ek baar aur <b>Get My Live Location</b> try karein ya neeche address likh kar order place karein.",
           "warn"
         );
       }
@@ -1473,7 +1596,7 @@ function handleProductImageFile(input) {
       const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.72);
       const approxBytes = compressedDataUrl.length;
       if (approxBytes > 750000) {
-        alert("Image size thoda bada ho gaya hai (Firestore 1MB limit ke kareeb). Kripya chhoti photo ya image URL use karein.");
+        alert("Image size thoda bada ho gaya hai. Kripya chhoti photo ya image URL use karein.");
         input.value = "";
         return;
       }
@@ -1540,7 +1663,6 @@ function renderSummaryHTML(subtotal) {
   `;
 }
 
-// ADMIN SALES STATS
 function renderAdminSalesStats() {
   const container = document.getElementById("adminSalesStats");
   if (!container) return;
@@ -1584,7 +1706,6 @@ function renderAdminSalesStats() {
   `;
 }
 
-// BILL SHOW + PRINT LOGIC
 function findOrderById(orderId) {
   const idStr = String(orderId);
   if (lastPlacedOrder && String(lastPlacedOrder.id) === idStr) return lastPlacedOrder;
@@ -1621,8 +1742,8 @@ function buildBillHTML(order) {
     ? `<p><span>Cancelled At:</span> <span>${escapeHTML(formatDateTime(order.cancelledAt))}</span></p>`
     : "";
 
-  const gpsPart = (order.locationLat != null && order.locationLng != null && order.locationLat !== "" && order.locationLng !== "")
-    ? `<p class="small" style="margin:4px 0;"><b>GPS:</b> ${escapeHTML(order.locationLat)}, ${escapeHTML(order.locationLng)}</p>`
+  const storePart = order.storeName
+    ? `<p class="small" style="margin:4px 0;"><b>Fulfilled By Store:</b> ${escapeHTML(order.storeName)}${order.storeCity ? ` (${escapeHTML(order.storeCity)})` : ""}</p>`
     : "";
 
   return `
@@ -1635,9 +1756,9 @@ function buildBillHTML(order) {
       <p class="small" style="margin:4px 0;"><b>Order ID:</b> ${escapeHTML(order.id)}</p>
       <p class="small" style="margin:4px 0;"><b>Date:</b> ${escapeHTML(order.date || formatDateTime(order.createdAt))}</p>
       <p class="small" style="margin:4px 0;"><b>Status:</b> ${escapeHTML(order.status)}</p>
+      ${storePart}
       <p class="small" style="margin:4px 0;"><b>Customer:</b> ${escapeHTML(order.name || "")} (${escapeHTML(order.mobile || "")})</p>
       <p class="small" style="margin:4px 0;"><b>Address:</b> ${escapeHTML(order.address || "")}</p>
-      ${gpsPart}
 
       <table class="bill-table">
         <thead>
@@ -1762,6 +1883,7 @@ function showCheckout() {
   document.getElementById("checkout").classList.remove("hidden");
   document.getElementById("checkoutMessage").innerText = "";
   document.getElementById("checkoutSummary").innerHTML = renderSummaryHTML(getSubtotal());
+  refreshStoreRadiusLabels();
 
   if (currentUser && !currentUser.isAdmin) {
     document.getElementById("checkoutLoginHint").innerText =
@@ -1815,7 +1937,6 @@ function showMyOrders() {
   startCustomerOrdersLive();
 }
 
-// CUSTOMER AUTH UI
 function showCustomerAuth() {
   hideAll();
   switchCustomerAuthMode("login");
@@ -1871,7 +1992,6 @@ async function submitCustomerAuth() {
   }
 }
 
-// ADMIN AUTH UI
 function showAdminLogin() {
   hideAll();
   document.getElementById("adminLogin").classList.remove("hidden");
@@ -1933,7 +2053,7 @@ function showAdminPanel() {
   if (!currentUser || !currentUser.isAdmin) return;
   hideAll();
   document.getElementById("adminPanel").classList.remove("hidden");
-  populateStoreLocationForm();
+  refreshStoreRadiusLabels();
   renderAdminSalesStats();
   renderAdminProducts();
   startAdminOrdersLive();
@@ -1970,20 +2090,17 @@ function syncAuthUI(userProfile) {
   }
 }
 
-// CART LOGIC
 function addToCart(id) {
   const p = products.find(x => String(x.id) === String(id));
   if (!p || Number(p.stock) <= 0) {
     alert("Product out of stock");
     return;
   }
-
   const qty = Number(cart[id] || 0);
   if (qty >= Number(p.stock)) {
     alert("Available stock limit reached");
     return;
   }
-
   cart[id] = qty + 1;
   saveCart();
   updateCartCount();
@@ -1992,7 +2109,6 @@ function addToCart(id) {
 function changeQty(id, change) {
   const p = products.find(x => String(x.id) === String(id));
   if (!p) return;
-
   const qty = Number(cart[id] || 0) + change;
   if (qty <= 0) {
     delete cart[id];
@@ -2001,7 +2117,6 @@ function changeQty(id, change) {
   } else {
     alert("Available stock limit reached");
   }
-
   saveCart();
   renderCart();
   updateCartCount();
@@ -2023,7 +2138,6 @@ function updateCartCount() {
   document.getElementById("cartCount").innerText = totalQty;
 }
 
-// CATEGORY FILTER, STOCK FILTER & RENDER PRODUCTS
 function selectCategory(cat) {
   selectedCategory = cat;
   renderCategoryBar();
@@ -2045,7 +2159,6 @@ function renderCategoryBar() {
   if (!categories.includes(selectedCategory)) {
     selectedCategory = "All";
   }
-
   bar.innerHTML = categories.map(cat => {
     const active = selectedCategory === cat;
     return `
@@ -2115,7 +2228,6 @@ function renderProducts() {
   }).join("");
 }
 
-// RENDER CART
 function renderCart() {
   sanitizeCartAgainstProducts();
   const cartProducts = products.filter(p => Number(cart[p.id] || 0) > 0);
@@ -2150,11 +2262,9 @@ function renderCart() {
   document.getElementById("cartSummary").innerHTML = renderSummaryHTML(subtotal);
 }
 
-// PLACE ORDER
 async function placeOrder() {
   const name = document.getElementById("customerName").value.trim();
   const mobile = document.getElementById("customerMobile").value.trim();
-  const pincode = "";
   const address = document.getElementById("customerAddress").value.trim();
   const latVal = document.getElementById("deliveryLat").value.trim();
   const lngVal = document.getElementById("deliveryLng").value.trim();
@@ -2184,16 +2294,19 @@ async function placeOrder() {
   let locationLat = latVal ? Number(latVal) : null;
   let locationLng = lngVal ? Number(lngVal) : null;
   let distanceKm = distRaw ? Number(distRaw) : null;
+  let matchedStore = null;
 
   if (locationLat != null && locationLng != null && !isNaN(locationLat) && !isNaN(locationLng)) {
     const check = evaluateDeliveryRadius(locationLat, locationLng, "Delivery Location");
     distanceKm = check.distanceKm;
+    matchedStore = check.store;
+    const allowedRadius = matchedStore ? Number(matchedStore.radiusKm || 5) : 5;
     if (!check.allowed) {
-      alert(`Delivery sirf ${DELIVERY_RADIUS_KM} km radius ke andar possible hai. Aapki location ${distanceKm} km door hai.`);
+      alert(`Delivery sirf ${allowedRadius} km radius ke andar possible hai. Nearest store se aapki location ${distanceKm} km door hai.`);
       return;
     }
   } else if (radiusFlag === "false") {
-    alert(`Delivery sirf ${DELIVERY_RADIUS_KM} km radius ke andar possible hai.`);
+    alert("Delivery sirf store radius ke andar possible hai.");
     return;
   }
 
@@ -2205,12 +2318,15 @@ async function placeOrder() {
       name,
       mobile,
       address: effectiveAddress,
-      pincode,
+      pincode: "",
       areaInfo,
       locationLat,
       locationLng,
       distanceKm,
-      withinRadius: distanceKm != null ? distanceKm <= DELIVERY_RADIUS_KM : true,
+      withinRadius: distanceKm != null && matchedStore ? distanceKm <= Number(matchedStore.radiusKm || 5) : true,
+      storeId: matchedStore?.id || null,
+      storeName: matchedStore?.name || null,
+      storeCity: matchedStore?.city || null,
       mapUrl,
       userId: currentUser && !currentUser.isAdmin ? currentUser.uid : null,
       userEmail: currentUser && !currentUser.isAdmin ? currentUser.email : null,
@@ -2223,7 +2339,6 @@ async function placeOrder() {
         currentUser.name = name;
         currentUser.mobile = mobile;
         currentUser.address = effectiveAddress;
-        currentUser.pincode = "";
       } catch (e) {
         console.warn("Could not save address:", e);
       }
@@ -2251,6 +2366,7 @@ async function placeOrder() {
     document.getElementById("orderConfirmation").innerHTML = `
       <h3>Order placed successfully!</h3>
       <p>Order ID: <b>${escapeHTML(order.id)}</b> <span class="small">(Tracking ke liye ise note kar lein)</span></p>
+      ${order.storeName ? `<p><b>Store:</b> ${escapeHTML(order.storeName)}${order.storeCity ? ` (${escapeHTML(order.storeCity)})` : ""}</p>` : ""}
       <p><b>Delivery Address:</b> ${escapeHTML(order.address)}${order.distanceKm != null ? ` <span class="small">(${escapeHTML(order.distanceKm)} km)</span>` : ""}</p>
       ${renderOrderMapLinkHTML(order, "Open Delivery Location in Google Maps")}
       <p>Subtotal: ${formatPrice(order.subtotal ?? order.total)}</p>
@@ -2266,7 +2382,6 @@ async function placeOrder() {
   }
 }
 
-// STATUS PROGRESS BAR HELPER
 function renderStatusStepper(status) {
   if (status === "Cancelled") {
     return `<div class="tracker-steps"><span class="tracker-step cancelled">Order Cancelled</span></div>`;
@@ -2283,7 +2398,6 @@ function renderStatusStepper(status) {
   `;
 }
 
-// ORDER STATUS FILTER & CUSTOMER MY ORDERS
 function selectOrderStatusFilter(status) {
   selectedOrderStatusFilter = status;
   renderOrderStatusFilterBar();
@@ -2348,6 +2462,7 @@ function renderCustomerOrdersList() {
       <div class="panel" style="background:#f9fcf9;">
         <h3>Order ID: ${escapeHTML(o.id)}</h3>
         <p class="small">Date: ${escapeHTML(o.date || "")}</p>
+        ${o.storeName ? `<p class="small">Store: <b>${escapeHTML(o.storeName)}</b>${o.storeCity ? ` (${escapeHTML(o.storeCity)})` : ""}</p>` : ""}
         ${renderStatusStepper(o.status)}
         <p><b>Current Status:</b> <span class="badge ${o.status === "Cancelled" ? "cancelled" : o.status === "Delivered" ? "delivered" : ""}">${escapeHTML(o.status)}</span></p>
         ${cancelledText}
@@ -2391,7 +2506,6 @@ async function refreshCustomerOrders() {
   startCustomerOrdersLive();
 }
 
-// PUBLIC ORDER TRACKING
 async function handleTrackOrder() {
   const orderId = document.getElementById("trackOrderId").value.trim();
   const mobile = document.getElementById("trackMobile").value.trim();
@@ -2424,6 +2538,7 @@ async function handleTrackOrder() {
       <div class="panel" style="background:#f9fcf9;">
         <h3>Order ID: ${escapeHTML(order.id)}</h3>
         <p class="small">Date: ${escapeHTML(order.date || "")}</p>
+        ${order.storeName ? `<p class="small">Store: <b>${escapeHTML(order.storeName)}</b>${order.storeCity ? ` (${escapeHTML(order.storeCity)})` : ""}</p>` : ""}
         ${renderStatusStepper(order.status)}
         <p><b>Status:</b> <span class="badge ${order.status === "Cancelled" ? "cancelled" : order.status === "Delivered" ? "delivered" : ""}">${escapeHTML(order.status)}</span></p>
         ${cancelledText}
@@ -2441,7 +2556,6 @@ async function handleTrackOrder() {
   }
 }
 
-// ADMIN PRODUCTS CRUD
 async function saveProduct() {
   if (!currentUser || !currentUser.isAdmin) return;
 
@@ -2567,7 +2681,6 @@ function renderAdminProducts() {
   `).join("");
 }
 
-// ADMIN ORDERS
 function startAdminOrdersLive() {
   if (!currentUser || !currentUser.isAdmin) return;
   document.getElementById("adminOrders").innerText = "Loading orders...";
@@ -2615,6 +2728,7 @@ function renderAdminOrders() {
     return `
       <div class="panel">
         <h3>Order: ${escapeHTML(o.id)}</h3>
+        ${o.storeName ? `<p><b>Store:</b> ${escapeHTML(o.storeName)}${o.storeCity ? ` (${escapeHTML(o.storeCity)})` : ""}</p>` : ""}
         <p>Customer: ${escapeHTML(o.name)} ${o.userEmail ? `(${escapeHTML(o.userEmail)})` : "(Guest)"}</p>
         <p>Mobile: ${escapeHTML(o.mobile)}</p>
         <p>Address: ${escapeHTML(o.address)}${o.distanceKm != null ? ` &mdash; <b>Distance:</b> ${escapeHTML(o.distanceKm)} km` : ""}</p>
@@ -2733,7 +2847,6 @@ window.firebaseSaveCustomerAddress = async function(uid, { name, mobile, address
   await updateDoc(doc(db, "users", String(uid)), { name, mobile, address, pincode: pincode || "" });
 };
 
-// PRODUCTS CRUD + REAL-TIME LISTENER
 window.loadFirebaseProducts = async function() {
   const snap = await getDocs(collection(db, "products"));
   const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
@@ -2760,7 +2873,6 @@ window.firebaseDeleteProduct = async function(id) {
   await deleteDoc(doc(db, "products", String(id)));
 };
 
-// CREATE ORDER WITH ATOMIC STOCK DEDUCTION & DELIVERY CHARGE
 window.firebaseCreateOrder = async function({
   name,
   mobile,
@@ -2771,6 +2883,9 @@ window.firebaseCreateOrder = async function({
   locationLng,
   distanceKm,
   withinRadius,
+  storeId,
+  storeName,
+  storeCity,
   mapUrl,
   userId,
   userEmail,
@@ -2828,6 +2943,9 @@ window.firebaseCreateOrder = async function({
       locationLng: locationLng ?? null,
       distanceKm: distanceKm ?? null,
       withinRadius: withinRadius ?? true,
+      storeId: storeId || null,
+      storeName: storeName || null,
+      storeCity: storeCity || null,
       mapUrl: resolvedMapUrl,
       userId: userId || null,
       userEmail: userEmail || null,
@@ -2846,7 +2964,6 @@ window.firebaseCreateOrder = async function({
   });
 };
 
-// CUSTOMER MY ORDERS (LIVE)
 window.firebaseSubscribeCustomerOrders = function(uid, onData, onError) {
   const q = query(collection(db, "orders"), where("userId", "==", uid));
   return onSnapshot(
@@ -2863,7 +2980,6 @@ window.firebaseSubscribeCustomerOrders = function(uid, onData, onError) {
   );
 };
 
-// CANCEL CUSTOMER ORDER & RESTORE STOCK
 window.firebaseCancelCustomerOrder = async function(orderId, uid) {
   const orderRef = doc(db, "orders", String(orderId));
 
@@ -2905,7 +3021,6 @@ window.firebaseCancelCustomerOrder = async function(orderId, uid) {
   });
 };
 
-// PUBLIC ORDER TRACKING
 window.firebaseGetOrderForTracking = async function(orderId, mobile) {
   const snap = await getDoc(doc(db, "orders", orderId.trim()));
   if (!snap.exists()) return null;
@@ -2914,7 +3029,6 @@ window.firebaseGetOrderForTracking = async function(orderId, mobile) {
   return { id: snap.id, ...data };
 };
 
-// ADMIN ORDERS (LIVE)
 window.firebaseSubscribeAllOrders = function(onData, onError) {
   return onSnapshot(
     collection(db, "orders"),
@@ -2978,28 +3092,39 @@ window.firebaseUpdateOrderStatus = async function(orderId, status) {
   });
 };
 
-// STORE LOCATION SETTINGS (Firestore: settings/store)
-const storeSettingsRef = doc(db, "settings", "store");
-
-window.firebaseSaveStoreLocation = async function({ lat, lng, radiusKm, address }) {
-  await setDoc(storeSettingsRef, {
+// MULTI-STORE SETTINGS (Firestore: stores/{storeId} + legacy fallback settings/store)
+window.firebaseSaveStoreLocation = async function({ id, name, city, lat, lng, radiusKm, address, active }) {
+  const storeId = String(id || "default_store").trim();
+  await setDoc(doc(db, "stores", storeId), {
+    id: storeId,
+    name: name || "Greenleaf Store",
+    city: city || "",
     lat: Number(lat),
     lng: Number(lng),
     radiusKm: Number(radiusKm),
     address: address || "",
+    active: active !== false,
     updatedAt: Date.now()
   }, { merge: true });
 };
 
-onSnapshot(storeSettingsRef, (snap) => {
+onSnapshot(collection(db, "stores"), (snap) => {
+  const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  if (list.length > 0 && window.setStoresFromFirebase) {
+    window.setStoresFromFirebase(list);
+  }
+}, (err) => {
+  console.warn("Stores listener error:", err);
+});
+
+onSnapshot(doc(db, "settings", "store"), (snap) => {
   if (snap.exists() && window.setStoreLocationFromFirebase) {
     window.setStoreLocationFromFirebase(snap.data());
   }
 }, (err) => {
-  console.warn("Store settings listener error:", err);
+  console.warn("Legacy store settings listener error:", err);
 });
 
-// AUTH STATE LISTENER
 window.loadFirebaseProducts().catch((err) => console.error("Initial product load error:", err));
 
 onAuthStateChanged(auth, async (user) => {
@@ -3013,7 +3138,7 @@ onAuthStateChanged(auth, async (user) => {
 </script>
 
 <footer class="site-footer">
-  <b>Greenleaf Grocery</b> &bull; Freshness at Your Doorstep &bull; 5 km Delivery Radius &bull; Cash on Delivery
+  <b>Greenleaf Grocery</b> &bull; Freshness at Your Doorstep &bull; Multi-City Store Radius Delivery &bull; Cash on Delivery
 </footer>
 
 </body>
