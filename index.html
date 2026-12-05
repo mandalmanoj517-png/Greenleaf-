@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Greenleaf Grocery — Freshness at Your Doorstep</title>
+<title>Greenleaf Grocery — Fresh From the Farm, Fast to Your Door</title>
 <link id="siteFavicon" rel="icon" type="image/png" href="file_00000000a87c8211a6afe7bd259f84a2.png">
 
 <style>
@@ -367,6 +367,34 @@ input:focus,textarea:focus,select:focus{
 .carousel-dot.active{
   width:24px;
   background:var(--orange-accent);
+}
+
+/* ADMIN SLIDE BUILDER CARDS */
+.admin-slide-card{
+  background:#f7fcf9;
+  border:1.5px solid #cae3d4;
+  border-radius:14px;
+  padding:14px;
+  margin-top:12px;
+  max-width:480px;
+}
+.admin-slide-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:8px;
+}
+.slide-thumb-preview{
+  display:block;
+  width:100%;
+  max-width:260px;
+  height:110px;
+  object-fit:cover;
+  border-radius:10px;
+  border:1.5px solid #c6dacd;
+  margin-top:8px;
+  background:#e8f6ed;
 }
 
 .trust-strip-badges{
@@ -895,7 +923,7 @@ input:focus,textarea:focus,select:focus{
 <body>
 
 <div class="promo-strip">
-  &#127807; Direct From Farm &amp; Local Store &bull; Free Delivery on orders &#8377;500+ &bull; Cash on Delivery
+  &#127807; Harvested at Dawn, Delivered to Your Door &bull; Free Delivery on Orders &#8377;500+ &bull; Cash on Delivery
 </div>
 
 <header>
@@ -904,7 +932,7 @@ input:focus,textarea:focus,select:focus{
       <div class="site-logo-wrap" id="headerLogoWrap"></div>
       <div class="header-copy">
         <h1>Greenleaf Grocery</h1>
-        <p>Freshness at your doorstep &#128666; Free delivery on orders &#8377;500 and above</p>
+        <p>Fresh From the Farm, Fast to Your Door &#128666; Everyday Freshness You Can Trust</p>
       </div>
     </div>
     <div class="header-pill">&#9989; Multi-City Stores &bull; 5 km Radius</div>
@@ -939,15 +967,15 @@ input:focus,textarea:focus,select:focus{
     <div class="trust-strip-badges">
       <div class="trust-mini-card">
         <span class="trust-mini-icon">&#127806;</span>
-        <span>Khet se Seedha Fresh Harvest</span>
+        <span>Picked Fresh From Local Fields</span>
       </div>
       <div class="trust-mini-card">
         <span class="trust-mini-icon">&#127978;</span>
-        <span>Hygienic Local City Stores</span>
+        <span>Clean Neighborhood City Stores</span>
       </div>
       <div class="trust-mini-card">
         <span class="trust-mini-icon">&#128205;</span>
-        <span>5 km Fast Local Delivery</span>
+        <span>Quick 5 km Local Delivery</span>
       </div>
       <div class="trust-mini-card">
         <span class="trust-mini-icon">&#128181;</span>
@@ -958,7 +986,7 @@ input:focus,textarea:focus,select:focus{
     <div class="shop-hero">
       <div>
         <h2>Fresh Grocery Products</h2>
-        <p>Daily essentials, fresh produce aur pantry items seedha aapke ghar tak.</p>
+        <p>Daily essentials, crisp farm produce, and pantry staples delivered fresh to your doorstep.</p>
       </div>
       <div class="hero-tag">&#128176; &#8377;20 Delivery &bull; FREE above &#8377;500</div>
     </div>
@@ -1104,13 +1132,15 @@ input:focus,textarea:focus,select:focus{
     </div>
 
     <div class="panel" id="adminShowcaseSlidesPanel">
-      <h2>Store &amp; Farm Field Slides (Trust Showcase)</h2>
-      <p class="small">Shop ke upar chalne wale slides ki photo URL aur title/subtitle yahan se update kar sakte hain (khali chhodne par default fresh farm/store visuals chalenge).</p>
-      <input id="slide1ImgInput" placeholder="Slide 1 (Farm Field) Image URL">
-      <input id="slide1TitleInput" placeholder="Slide 1 Title (e.g. Freshly Harvested Farm Produce)">
-      <input id="slide2ImgInput" placeholder="Slide 2 (Greenleaf Store) Image URL">
-      <input id="slide2TitleInput" placeholder="Slide 2 Title (e.g. Clean &amp; Well-Stocked Local Store)">
-      <button type="button" id="saveSlidesBtn" onclick="saveShowcaseSlides()">Save Slides</button>
+      <h2>Store &amp; Farm Field Slides (Dynamic)</h2>
+      <p class="small">Jitni chahein utni slides add ya delete karein, aur har slide ke liye <b>phone/PC se photo upload</b> ya <b>Image URL</b> dono use kar sakte hain.</p>
+
+      <div class="map-btn-row" style="margin-bottom:8px;">
+        <button type="button" class="secondary" onclick="addNewShowcaseSlide()">+ Add New Slide</button>
+        <button type="button" id="saveSlidesBtn" onclick="saveShowcaseSlides()">Save All Slides</button>
+      </div>
+
+      <div id="adminSlidesBuilderList"></div>
       <p id="slidesMsg" class="small"></p>
     </div>
 
@@ -1268,22 +1298,22 @@ const STORE_SLIDE_FALLBACK_BG = "data:image/svg+xml;utf8," + encodeURIComponent(
 const DEFAULT_SLIDES = [
   {
     badge: "OUR FARM FIELDS",
-    title: "Khet Se Seedha Fresh Harvest",
-    desc: "Subah-subah tode gaye taze sabzi, fal aur daily essentials — bina kisi purane cold-storage jhanjhat ke.",
+    title: "Picked Fresh From Local Fields",
+    desc: "Harvested at dawn so your kitchen gets crisp vegetables, fruits, and daily essentials without stale cold storage.",
     image: "",
     fallbackBg: FARM_SLIDE_FALLBACK_BG
   },
   {
-    badge: "OUR LOCAL STORES",
-    title: "Saaf-Suthre Store & 5 km Fast Delivery",
-    desc: "Har city ke local Greenleaf store se aapke 5 km radius ke andar jaldi aur bharosemand delivery.",
+    badge: "OUR NEIGHBORHOOD STORES",
+    title: "Clean Stores & Quick 5 km Delivery",
+    desc: "Every local Greenleaf store keeps fresh stock ready and delivers within your 5 km neighborhood radius.",
     image: "",
     fallbackBg: STORE_SLIDE_FALLBACK_BG
   },
   {
-    badge: "FRESHNESS PROMISE",
-    title: "Quality Check & Cash on Delivery",
-    desc: "Har order pack karne se pehle quality check hota hai aur ₹500+ ke order par free delivery milti hai.",
+    badge: "EVERYDAY FRESHNESS",
+    title: "Pure Freshness, Fair Prices",
+    desc: "Carefully packed orders, Cash on Delivery, and FREE delivery on orders of ₹500 and above.",
     image: "",
     fallbackBg: FARM_SLIDE_FALLBACK_BG
   }
@@ -1293,19 +1323,59 @@ let showcaseSlides = DEFAULT_SLIDES.map(s => ({ ...s }));
 let activeSlideIndex = 0;
 let slideTimer = null;
 
+function compressImageFileToDataUrl(file, maxWidth = 900, quality = 0.72) {
+  return new Promise((resolve, reject) => {
+    if (!file || !file.type || !file.type.startsWith("image/")) {
+      reject(new Error("Please select a valid image file (JPG, PNG, WEBP)."));
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL("image/jpeg", quality);
+        if (dataUrl.length > 850000) {
+          reject(new Error("Compressed photo is still large; please choose a smaller photo or paste an image URL."));
+          return;
+        }
+        resolve(dataUrl);
+      };
+      img.onerror = () => reject(new Error("Could not load image."));
+      img.src = ev.target.result;
+    };
+    reader.onerror = () => reject(new Error("Failed to read file."));
+    reader.readAsDataURL(file);
+  });
+}
+
 function renderShowcaseSlides() {
   const track = document.getElementById("slidesTrack");
   const dots = document.getElementById("carouselDots");
   if (!track || !dots) return;
 
-  track.innerHTML = showcaseSlides.map(sl => {
-    const bgUrl = sl.image && sl.image.trim() ? sl.image.trim() : sl.fallbackBg;
+  if (!showcaseSlides.length) {
+    showcaseSlides = DEFAULT_SLIDES.map(s => ({ ...s }));
+  }
+  if (activeSlideIndex >= showcaseSlides.length) {
+    activeSlideIndex = 0;
+  }
+
+  track.innerHTML = showcaseSlides.map((sl, idx) => {
+    const bgUrl = sl.image && sl.image.trim()
+      ? sl.image.trim()
+      : (sl.fallbackBg || (idx % 2 === 0 ? FARM_SLIDE_FALLBACK_BG : STORE_SLIDE_FALLBACK_BG));
     return `
       <div class="trust-slide" style="background-image:url('${escapeHTML(bgUrl)}');">
         <div class="slide-content">
-          <span class="slide-pill">${escapeHTML(sl.badge)}</span>
-          <h3>${escapeHTML(sl.title)}</h3>
-          <p>${escapeHTML(sl.desc)}</p>
+          <span class="slide-pill">${escapeHTML(sl.badge || "FRESHNESS PROMISE")}</span>
+          <h3>${escapeHTML(sl.title || "Greenleaf Fresh")}</h3>
+          <p>${escapeHTML(sl.desc || "Fresh From the Farm, Fast to Your Door.")}</p>
         </div>
       </div>
     `;
@@ -1338,67 +1408,161 @@ function restartSlideTimer() {
   if (slideTimer) clearInterval(slideTimer);
   slideTimer = setInterval(() => {
     const shopSec = document.getElementById("shop");
-    if (shopSec && !shopSec.classList.contains("hidden")) {
+    if (shopSec && !shopSec.classList.contains("hidden") && showcaseSlides.length > 1) {
       activeSlideIndex = (activeSlideIndex + 1) % showcaseSlides.length;
       renderShowcaseSlides();
     }
   }, 4800);
 }
 
-function populateSlideForm() {
-  const s1Img = document.getElementById("slide1ImgInput");
-  const s1Title = document.getElementById("slide1TitleInput");
-  const s2Img = document.getElementById("slide2ImgInput");
-  const s2Title = document.getElementById("slide2TitleInput");
-  if (s1Img) s1Img.value = showcaseSlides[0]?.image || "";
-  if (s1Title) s1Title.value = showcaseSlides[0]?.title || "";
-  if (s2Img) s2Img.value = showcaseSlides[1]?.image || "";
-  if (s2Title) s2Title.value = showcaseSlides[1]?.title || "";
+function renderAdminSlidesBuilder() {
+  const listEl = document.getElementById("adminSlidesBuilderList");
+  if (!listEl) return;
+
+  listEl.innerHTML = showcaseSlides.map((sl, idx) => {
+    const isDataUrl = String(sl.image || "").startsWith("data:image/");
+    const previewSrc = sl.image && sl.image.trim()
+      ? sl.image.trim()
+      : (sl.fallbackBg || (idx % 2 === 0 ? FARM_SLIDE_FALLBACK_BG : STORE_SLIDE_FALLBACK_BG));
+
+    return `
+      <div class="admin-slide-card">
+        <div class="admin-slide-head">
+          <b>Slide #${idx + 1}</b>
+          ${showcaseSlides.length > 1
+            ? `<button type="button" class="danger" style="padding:6px 11px;font-size:12px;margin:0;" onclick="removeShowcaseSlide(${idx})">Remove</button>`
+            : `<span class="small">Min 1 slide</span>`
+          }
+        </div>
+
+        <label class="small" style="font-weight:700;">Upload Photo (Phone / PC)</label>
+        <input type="file" accept="image/*" onchange="handleSlideImageUpload(${idx}, this)">
+
+        <label class="small" style="font-weight:700;">Or Image URL</label>
+        <input type="text" placeholder="https://... (optional if photo uploaded)" value="${isDataUrl ? "" : escapeHTML(sl.image || "")}" oninput="updateSlideField(${idx}, 'image', this.value)">
+
+        <img class="slide-thumb-preview" src="${escapeHTML(previewSrc)}" alt="Slide ${idx + 1} Preview" onerror="this.style.display='none'">
+
+        <input type="text" placeholder="Badge (e.g. OUR FARM FIELDS)" value="${escapeHTML(sl.badge || "")}" oninput="updateSlideField(${idx}, 'badge', this.value)">
+        <input type="text" placeholder="Slide Title" value="${escapeHTML(sl.title || "")}" oninput="updateSlideField(${idx}, 'title', this.value)">
+        <textarea rows="2" placeholder="Short description for customers..." oninput="updateSlideField(${idx}, 'desc', this.value)">${escapeHTML(sl.desc || "")}</textarea>
+      </div>
+    `;
+  }).join("");
+}
+
+function updateSlideField(idx, field, val) {
+  if (!showcaseSlides[idx]) return;
+  showcaseSlides[idx][field] = val;
+  if (field === "image") {
+    renderShowcaseSlides();
+  }
+}
+
+async function handleSlideImageUpload(idx, input) {
+  const file = input.files && input.files[0];
+  if (!file || !showcaseSlides[idx]) return;
+  const msg = document.getElementById("slidesMsg");
+  try {
+    const dataUrl = await compressImageFileToDataUrl(file, 900, 0.72);
+    showcaseSlides[idx].image = dataUrl;
+    renderAdminSlidesBuilder();
+    renderShowcaseSlides();
+    if (msg) msg.innerText = `Slide #${idx + 1} photo ready (~${Math.round(dataUrl.length / 1024)} KB). Click "Save All Slides" to publish.`;
+    showToast(`Slide #${idx + 1} photo attached`);
+  } catch (err) {
+    showToast(err.message);
+    input.value = "";
+  }
+}
+
+function addNewShowcaseSlide() {
+  const nextNum = showcaseSlides.length + 1;
+  showcaseSlides.push({
+    badge: nextNum % 2 === 1 ? "FRESH HARVEST" : "STORE QUALITY",
+    title: `Freshness Highlight #${nextNum}`,
+    desc: "Fresh From the Farm, Fast to Your Door — quality checked every day.",
+    image: "",
+    fallbackBg: nextNum % 2 === 1 ? FARM_SLIDE_FALLBACK_BG : STORE_SLIDE_FALLBACK_BG
+  });
+  renderAdminSlidesBuilder();
+  renderShowcaseSlides();
+  showToast(`Slide #${nextNum} added`);
+}
+
+function removeShowcaseSlide(idx) {
+  if (showcaseSlides.length <= 1) {
+    showToast("At least 1 slide is required.");
+    return;
+  }
+  showcaseSlides.splice(idx, 1);
+  if (activeSlideIndex >= showcaseSlides.length) {
+    activeSlideIndex = 0;
+  }
+  renderAdminSlidesBuilder();
+  renderShowcaseSlides();
+  showToast("Slide removed");
 }
 
 async function saveShowcaseSlides() {
   const msg = document.getElementById("slidesMsg");
-  const s1Img = (document.getElementById("slide1ImgInput")?.value || "").trim();
-  const s1Title = (document.getElementById("slide1TitleInput")?.value || "").trim() || DEFAULT_SLIDES[0].title;
-  const s2Img = (document.getElementById("slide2ImgInput")?.value || "").trim();
-  const s2Title = (document.getElementById("slide2TitleInput")?.value || "").trim() || DEFAULT_SLIDES[1].title;
+  const btn = document.getElementById("saveSlidesBtn");
+  const cleanSlides = showcaseSlides.map((sl, idx) => ({
+    badge: (sl.badge || "FRESHNESS PROMISE").trim(),
+    title: (sl.title || `Freshness Slide #${idx + 1}`).trim(),
+    desc: (sl.desc || "Fresh From the Farm, Fast to Your Door.").trim(),
+    image: (sl.image || "").trim()
+  }));
 
-  showcaseSlides[0] = { ...DEFAULT_SLIDES[0], image: s1Img, title: s1Title };
-  showcaseSlides[1] = { ...DEFAULT_SLIDES[1], image: s2Img, title: s2Title };
+  showcaseSlides = cleanSlides.map((sl, idx) => ({
+    ...sl,
+    fallbackBg: idx % 2 === 0 ? FARM_SLIDE_FALLBACK_BG : STORE_SLIDE_FALLBACK_BG
+  }));
   activeSlideIndex = 0;
   renderShowcaseSlides();
 
   if (typeof window.firebaseSaveSlidesConfig === "function") {
+    if (btn) btn.disabled = true;
     try {
-      await window.firebaseSaveSlidesConfig({ slide1Img: s1Img, slide1Title: s1Title, slide2Img: s2Img, slide2Title: s2Title });
-      if (msg) msg.innerText = "Slides live update ho gayi hain!";
-      showToast("Store & Farm slides updated!");
-      return;
+      await window.firebaseSaveSlidesConfig({ slides: cleanSlides });
+      if (msg) msg.innerText = `All ${cleanSlides.length} slides saved live to Firestore!`;
+      showToast(`${cleanSlides.length} slides saved!`);
     } catch (err) {
-      if (msg) msg.innerText = "Local preview updated (Firestore save note: " + err.message + ")";
-      return;
+      if (msg) msg.innerText = "Save note: " + err.message;
+      showToast("Could not sync slides: " + err.message);
+    } finally {
+      if (btn) btn.disabled = false;
     }
+  } else {
+    if (msg) msg.innerText = `Updated ${cleanSlides.length} slides locally.`;
   }
-  if (msg) msg.innerText = "Slides update ho gayi hain!";
 }
 
 window.setSlidesFromFirebase = function(cfg) {
   if (!cfg) return;
-  if (cfg.slide1Img != null || cfg.slide1Title != null) {
-    showcaseSlides[0] = {
-      ...DEFAULT_SLIDES[0],
-      image: cfg.slide1Img || "",
-      title: cfg.slide1Title || DEFAULT_SLIDES[0].title
-    };
+  if (Array.isArray(cfg.slides) && cfg.slides.length > 0) {
+    showcaseSlides = cfg.slides.map((sl, idx) => ({
+      badge: sl.badge || "FRESHNESS PROMISE",
+      title: sl.title || `Slide #${idx + 1}`,
+      desc: sl.desc || "Fresh From the Farm, Fast to Your Door.",
+      image: sl.image || "",
+      fallbackBg: idx % 2 === 0 ? FARM_SLIDE_FALLBACK_BG : STORE_SLIDE_FALLBACK_BG
+    }));
+  } else {
+    const next = DEFAULT_SLIDES.map(s => ({ ...s }));
+    if (cfg.slide1Img != null || cfg.slide1Title != null) {
+      next[0] = { ...next[0], image: cfg.slide1Img || "", title: cfg.slide1Title || next[0].title };
+    }
+    if (cfg.slide2Img != null || cfg.slide2Title != null) {
+      next[1] = { ...next[1], image: cfg.slide2Img || "", title: cfg.slide2Title || next[1].title };
+    }
+    showcaseSlides = next;
   }
-  if (cfg.slide2Img != null || cfg.slide2Title != null) {
-    showcaseSlides[1] = {
-      ...DEFAULT_SLIDES[1],
-      image: cfg.slide2Img || "",
-      title: cfg.slide2Title || DEFAULT_SLIDES[1].title
-    };
-  }
+  activeSlideIndex = 0;
   renderShowcaseSlides();
+  if (currentUser && currentUser.isAdmin) {
+    renderAdminSlidesBuilder();
+  }
 };
 
 let toastTimer = null;
@@ -2116,46 +2280,20 @@ function syncImagePreviewFromInput() {
 
 let uploadedProductImageData = "";
 
-function handleProductImageFile(input) {
+async function handleProductImageFile(input) {
   const file = input.files && input.files[0];
   if (!file) return;
-
-  if (!file.type || !file.type.startsWith("image/")) {
-    showToast("Kripya sirf valid image file chunein.");
+  try {
+    const compressedDataUrl = await compressImageFileToDataUrl(file, 600, 0.72);
+    uploadedProductImageData = compressedDataUrl;
+    document.getElementById("productImage").value = "";
+    document.getElementById("productImage").placeholder = `Uploaded photo ready (~${Math.round(compressedDataUrl.length / 1024)} KB) — ya naya URL daalein`;
+    setImagePreview(compressedDataUrl);
+    document.getElementById("productMessage").innerText = "Image compressed & ready! Ab 'Save Product' par click karein.";
+  } catch (err) {
+    showToast(err.message);
     input.value = "";
-    return;
   }
-
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    const img = new Image();
-    img.onload = function() {
-      const maxWidth = 600;
-      const scale = img.width > maxWidth ? maxWidth / img.width : 1;
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.round(img.width * scale);
-      canvas.height = Math.round(img.height * scale);
-
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-      const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.72);
-      const approxBytes = compressedDataUrl.length;
-      if (approxBytes > 750000) {
-        showToast("Image size bada hai, chhoti photo ya URL use karein.");
-        input.value = "";
-        return;
-      }
-
-      uploadedProductImageData = compressedDataUrl;
-      document.getElementById("productImage").value = "";
-      document.getElementById("productImage").placeholder = `Uploaded photo ready (~${Math.round(approxBytes / 1024)} KB) — ya naya URL daalein`;
-      setImagePreview(compressedDataUrl);
-      document.getElementById("productMessage").innerText = "Image compressed & ready! Ab 'Save Product' par click karein.";
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
 }
 
 function getEffectiveProductImage() {
@@ -2600,7 +2738,7 @@ function showAdminPanel() {
   if (!currentUser || !currentUser.isAdmin) return;
   hideAll();
   document.getElementById("adminPanel").classList.remove("hidden");
-  populateSlideForm();
+  renderAdminSlidesBuilder();
   refreshStoreRadiusLabels();
   renderAdminSalesStats();
   renderAdminProducts();
@@ -3726,7 +3864,7 @@ onAuthStateChanged(auth, async (user) => {
 </script>
 
 <footer class="site-footer">
-  <b>Greenleaf Grocery</b> &bull; Freshness at Your Doorstep &bull; Multi-City Store Radius Delivery &bull; Cash on Delivery
+  <b>Greenleaf Grocery</b> &bull; Fresh From the Farm, Fast to Your Door &bull; Multi-City Store Radius Delivery &bull; Cash on Delivery
 </footer>
 
 </body>
