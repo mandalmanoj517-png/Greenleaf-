@@ -678,7 +678,7 @@ input:focus,textarea:focus,select:focus{
   box-shadow:var(--shadow-sm);
   border:1px solid var(--border-soft);
 }
-.hidden{display:none}
+.hidden{display:none !important}
 
 .product-grid{
   display:grid;
@@ -866,6 +866,46 @@ input:focus,textarea:focus,select:focus{
   margin-top:10px;
 }
 
+.staff-grid-2{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:18px;
+  align-items:start;
+}
+.data-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13.5px;
+  margin-top:8px;
+}
+.data-table th,.data-table td{
+  padding:9px 10px;
+  border-bottom:1px solid var(--border-soft);
+  text-align:left;
+}
+.data-table th{
+  background:#f4faf6;
+  color:var(--green-dark);
+  font-size:12px;
+  text-transform:uppercase;
+}
+.role-tag-manager{
+  background:#e0f2fe;
+  color:#0369a1;
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:800;
+}
+.role-tag-delivery{
+  background:#fef3c7;
+  color:#b45309;
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:11.5px;
+  font-weight:800;
+}
+
 #toastBanner{
   position:fixed;
   bottom:82px;
@@ -983,7 +1023,9 @@ input:focus,textarea:focus,select:focus{
   <button id="myAccountBtn" class="hidden" onclick="showMyAccount()">My Account</button>
   <button id="myOrdersBtn" class="hidden" onclick="showMyOrders()">My Orders</button>
   <button onclick="showTrackOrder()">Track Order</button>
+  <button id="staffPortalBtn" class="hidden" onclick="showStaffPortal()">Staff Portal</button>
   <button id="customerLoginBtn" class="secondary" onclick="showCustomerAuth()">Customer Login</button>
+  <button id="staffLoginBtn" class="ghost-pill" onclick="showStaffLogin()">Staff Login</button>
   <button id="adminLoginBtn" onclick="showAdminLogin()">Admin Login</button>
   <button id="adminPanelBtn" class="hidden" onclick="showAdminPanel()">Admin Dashboard</button>
   <button id="logoutBtn" class="danger hidden" onclick="logoutUser()">Logout</button>
@@ -1165,6 +1207,80 @@ input:focus,textarea:focus,select:focus{
     <p id="customerAuthMsg" class="small"></p>
   </section>
 
+  <!-- SEPARATE STAFF LOGIN (MANAGER & DELIVERY STAFF) -->
+  <section id="staffLogin" class="hidden panel">
+    <h2>Staff Login (Manager &amp; Delivery Staff)</h2>
+    <p class="small">Apna Role chunein aur di gayi Staff User ID &amp; Password se login karein.</p>
+    <select id="staffLoginRole">
+      <option value="manager">Manager</option>
+      <option value="delivery">Delivery Staff</option>
+    </select>
+    <input id="staffLoginId" placeholder="Staff User ID (e.g. mgr1 ya del1)">
+    <input id="staffLoginPassword" type="password" placeholder="Staff Password">
+    <button id="staffLoginSubmitBtn" onclick="loginStaffAccount()">Login as Staff</button>
+    <div id="staffLoginMessage"></div>
+    <div class="delivery-note" style="margin-top:12px;">
+      <b>Starter Demo IDs:</b><br>
+      &bull; Manager: ID <code>mgr1</code> / Pass <code>mgr123</code><br>
+      &bull; Delivery Staff: ID <code>del1</code> / Pass <code>del123</code><br>
+      <span class="small">(Nayi IDs Admin ya Manager se banai ja sakti hain.)</span>
+    </div>
+  </section>
+
+  <!-- MANAGER & DELIVERY STAFF PORTAL -->
+  <section id="staffPortal" class="hidden">
+    <div class="panel">
+      <h2 id="staffPortalHeading">Staff Portal</h2>
+      <div id="staffPortalRoleBanner" class="delivery-note"></div>
+      <p id="staffPortalMsg" class="small"></p>
+
+      <!-- MANAGER CAN CREATE & DELETE DELIVERY STAFF IDs -->
+      <div id="managerDeliveryStaffBox" class="hidden" style="margin:16px 0;padding:16px;background:#f7fcf9;border:1.5px solid #cae3d4;border-radius:14px;">
+        <h3 style="margin:0 0 6px;">Manager: Delivery Staff IDs Banayein aur Delete Karein</h3>
+        <p class="small" style="margin:0 0 10px;">Yahan se Manager naye <b>Delivery Staff</b> ki login ID bana aur delete kar sakta hai.</p>
+        <div class="staff-grid-2">
+          <div>
+            <input id="mgrNewDelName" placeholder="Delivery Staff Name (e.g. Suresh Yadav)">
+            <input id="mgrNewDelId" placeholder="Delivery User ID (e.g. del2)">
+            <input id="mgrNewDelPass" type="text" placeholder="Password (min 4 chars)">
+            <button type="button" onclick="createDeliveryStaffByManager()">+ Create Delivery Staff ID</button>
+            <p id="mgrDelStaffMsg" class="small"></p>
+          </div>
+          <div id="managerDeliveryStaffList"></div>
+        </div>
+      </div>
+
+      <!-- MANAGER PRODUCT FORM -->
+      <div id="staffProductFormBox">
+        <h3 style="margin:14px 0 6px;">Add / Edit Product (Manager)</h3>
+        <input id="staffProdName" placeholder="Product name">
+        <select id="staffProdCategory">
+          <option value="General">General</option>
+          <option value="Fruits">Fruits</option>
+          <option value="Vegetables">Vegetables</option>
+          <option value="Dairy">Dairy</option>
+          <option value="Pantry">Pantry</option>
+          <option value="Beverages">Beverages</option>
+        </select>
+        <input id="staffProdPrice" type="number" min="0" step="0.01" placeholder="Product Price &#8377;">
+        <input id="staffProdStock" type="number" min="0" step="1" placeholder="Stock quantity">
+        <input id="staffProdImage" placeholder="Product Image URL (optional)">
+        <button id="staffSaveProdBtn" onclick="saveProductFromStaffPortal()">Save Product</button>
+        <button type="button" class="secondary" onclick="clearStaffProductForm()">Clear</button>
+      </div>
+
+      <!-- DELIVERY STAFF CUSTOMER LOCATIONS & ORDERS -->
+      <div id="deliveryOrdersBox" class="hidden" style="margin-top:16px;">
+        <h3 style="margin:12px 0 8px;">Customer Delivery Locations &amp; Orders</h3>
+        <p class="small">Har order ka customer location address aur Google Maps navigation link neeche diya gaya hai.</p>
+        <div id="deliveryStaffOrdersList">Loading delivery orders...</div>
+      </div>
+
+      <h3 style="margin:18px 0 8px;">Products &amp; Stock List</h3>
+      <div id="staffProductsList">Loading products...</div>
+    </div>
+  </section>
+
   <section id="adminLogin" class="hidden panel">
     <h2>Admin Login</h2>
     <p class="small">Firebase Authentication mein bane Admin account se login karein.</p>
@@ -1181,6 +1297,32 @@ input:focus,textarea:focus,select:focus{
         <h2 style="margin:0;">Sales &amp; Store Overview (Live)</h2>
       </div>
       <div id="adminSalesStats" class="stats-grid">Loading stats...</div>
+    </div>
+
+    <!-- ADMIN STAFF ACCOUNT CREATOR & DELETER -->
+    <div class="panel" id="adminStaffAccountsPanel">
+      <h2>Manage Manager &amp; Delivery Staff IDs</h2>
+      <p class="small">Yahan se Admin <b>Manager</b> aur <b>Delivery Staff</b> ki nayi login ID bana sakta hai aur kisi bhi staff ID ko delete kar sakta hai.</p>
+
+      <div class="staff-grid-2">
+        <div>
+          <h3 style="margin:6px 0;">Create New Staff ID</h3>
+          <select id="newStaffRole">
+            <option value="manager">Manager</option>
+            <option value="delivery">Delivery Staff</option>
+          </select>
+          <input id="newStaffName" placeholder="Staff Full Name (e.g. Amit Kumar)">
+          <input id="newStaffUserId" placeholder="Login User ID (e.g. mgr2 ya del2)">
+          <input id="newStaffPassword" type="text" placeholder="Password (min 4 chars)">
+          <button type="button" id="createStaffIdBtn" onclick="createStaffAccountByAdmin()">+ Create Staff ID</button>
+          <p id="staffAccountAdminMsg" class="small"></p>
+        </div>
+
+        <div>
+          <h3 style="margin:6px 0;">Active Staff IDs</h3>
+          <div id="adminStaffAccountsList">Loading staff accounts...</div>
+        </div>
+      </div>
     </div>
 
     <div class="panel" id="adminShowcaseSlidesPanel">
@@ -1268,7 +1410,7 @@ input:focus,textarea:focus,select:focus{
   <button type="button" onclick="showShop()"><span>&#127968;</span><span>Shop</span></button>
   <button type="button" onclick="showCart()"><span>&#128722;</span><span>Cart <span id="mobCartCount" class="mob-badge">0</span></span></button>
   <button type="button" onclick="showTrackOrder()"><span>&#128230;</span><span>Track</span></button>
-  <button type="button" onclick="currentUser && !currentUser.isAdmin ? showMyAccount() : (currentUser && currentUser.isAdmin ? showAdminPanel() : showCustomerAuth())"><span>&#128100;</span><span>Account</span></button>
+  <button type="button" onclick="currentUser && currentUser.isStaff ? showStaffPortal() : (currentUser && !currentUser.isAdmin ? showMyAccount() : (currentUser && currentUser.isAdmin ? showAdminPanel() : showStaffLogin()))"><span>&#128100;</span><span>Account</span></button>
 </div>
 
 <div id="toastBanner" role="status" aria-live="polite"></div>
@@ -1305,6 +1447,615 @@ const DEFAULT_SVG_LOGO = "data:image/svg+xml;utf8," + encodeURIComponent(`
 </svg>
 `);
 const LOGO_SRC = CUSTOM_LOGO_URL.trim() || DEFAULT_SVG_LOGO;
+
+/* =========================================================
+   STAFF ACCOUNTS (MANAGER & DELIVERY STAFF) + PORTAL
+   ========================================================= */
+const STAFF_STORAGE_KEY = "glg_staff_accounts_v1";
+const STAFF_SESSION_KEY = "glg_staff_session_v1";
+
+const DEFAULT_STAFF_ACCOUNTS = [
+  { userId: "mgr1", name: "Store Manager", role: "manager", password: "mgr123" },
+  { userId: "del1", name: "Delivery Executive 1", role: "delivery", password: "del123" }
+];
+
+let staffAccounts = loadStaffAccountsLocal();
+let staffEditingProductId = null;
+let deliveryStaffOrders = [];
+let unsubscribeDeliveryOrders = null;
+
+function loadStaffAccountsLocal() {
+  try {
+    const raw = localStorage.getItem(STAFF_STORAGE_KEY);
+    if (!raw) {
+      localStorage.setItem(STAFF_STORAGE_KEY, JSON.stringify(DEFAULT_STAFF_ACCOUNTS));
+      return structuredClone(DEFAULT_STAFF_ACCOUNTS);
+    }
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) && parsed.length ? parsed : structuredClone(DEFAULT_STAFF_ACCOUNTS);
+  } catch (_) {
+    return structuredClone(DEFAULT_STAFF_ACCOUNTS);
+  }
+}
+
+function saveStaffAccountsLocal(list) {
+  staffAccounts = list;
+  localStorage.setItem(STAFF_STORAGE_KEY, JSON.stringify(list));
+}
+
+function getSavedStaffSession() {
+  try {
+    const raw = localStorage.getItem(STAFF_SESSION_KEY);
+    if (!raw) return null;
+    const s = JSON.parse(raw);
+    if (!s || !s.userId || !s.role) return null;
+    return {
+      uid: "staff_" + s.userId,
+      userId: s.userId,
+      name: s.name || s.userId,
+      email: `${s.userId} (${s.role === "manager" ? "Manager" : "Delivery Staff"})`,
+      role: s.role,
+      isStaff: true,
+      isAdmin: false
+    };
+  } catch (_) {
+    return null;
+  }
+}
+
+function setSavedStaffSession(staffObj) {
+  if (staffObj) {
+    localStorage.setItem(STAFF_SESSION_KEY, JSON.stringify({
+      userId: staffObj.userId,
+      name: staffObj.name,
+      role: staffObj.role
+    }));
+  } else {
+    localStorage.removeItem(STAFF_SESSION_KEY);
+  }
+}
+
+window.setStaffAccountsFromFirebase = function(list) {
+  if (Array.isArray(list)) {
+    saveStaffAccountsLocal(list);
+    if (currentUser && currentUser.isAdmin) {
+      renderAdminStaffAccountsList();
+    }
+    if (currentUser && currentUser.isStaff && currentUser.role === "manager") {
+      renderManagerDeliveryStaffList();
+    }
+  }
+};
+
+function showStaffLogin() {
+  hideAll();
+  document.getElementById("staffLogin").classList.remove("hidden");
+  document.getElementById("staffLoginMessage").innerHTML = "";
+}
+
+function loginStaffAccount() {
+  const role = document.getElementById("staffLoginRole").value;
+  const userId = (document.getElementById("staffLoginId").value || "").trim().toLowerCase();
+  const password = document.getElementById("staffLoginPassword").value;
+  const msgEl = document.getElementById("staffLoginMessage");
+
+  if (!userId || !password) {
+    msgEl.innerHTML = `<div class="error-box">Kripya User ID aur Password daalein.</div>`;
+    return;
+  }
+
+  const matched = staffAccounts.find(
+    (s) => String(s.role) === role && String(s.userId).toLowerCase() === userId && String(s.password) === password
+  );
+
+  if (!matched) {
+    msgEl.innerHTML = `<div class="error-box">Galat Role, Staff User ID, ya Password. Kripya dobara check karein.</div>`;
+    return;
+  }
+
+  const profile = {
+    uid: "staff_" + matched.userId,
+    userId: matched.userId,
+    name: matched.name,
+    email: `${matched.userId} (${matched.role === "manager" ? "Manager" : "Delivery Staff"})`,
+    role: matched.role,
+    isStaff: true,
+    isAdmin: false
+  };
+
+  setSavedStaffSession(profile);
+  document.getElementById("staffLoginPassword").value = "";
+  syncAuthUI(profile);
+  showStaffPortal();
+  showToast(`Welcome ${matched.name} (${matched.role === "manager" ? "Manager" : "Delivery Staff"})`);
+}
+
+function showStaffPortal() {
+  if (!currentUser || !currentUser.isStaff) {
+    showStaffLogin();
+    return;
+  }
+  hideAll();
+  document.getElementById("staffPortal").classList.remove("hidden");
+  renderStaffPortal();
+}
+
+function renderStaffPortal() {
+  if (!currentUser || !currentUser.isStaff) return;
+  const isManager = currentUser.role === "manager";
+  const isDelivery = currentUser.role === "delivery";
+
+  const heading = document.getElementById("staffPortalHeading");
+  const banner = document.getElementById("staffPortalRoleBanner");
+  const formBox = document.getElementById("staffProductFormBox");
+  const mgrDelBox = document.getElementById("managerDeliveryStaffBox");
+  const delOrdersBox = document.getElementById("deliveryOrdersBox");
+
+  heading.innerText = isManager ? "Manager Portal" : "Delivery Staff Portal";
+  banner.innerHTML = isManager
+    ? `Logged in as <b>Manager</b> (${escapeHTML(currentUser.name)} / <code>${escapeHTML(currentUser.userId)}</code>): Aap <b>Delivery Staff ki ID</b> bana/delete kar sakte hain aur <b>Products Add/Edit/Delete</b> kar sakte hain.`
+    : `Logged in as <b>Delivery Staff</b> (${escapeHTML(currentUser.name)} / <code>${escapeHTML(currentUser.userId)}</code>): Aap <b>Customer Location</b> dekh kar delivery kar sakte hain, delivery status update kar sakte hain, aur stock dispatch mark kar sakte hain.`;
+
+  mgrDelBox.classList.toggle("hidden", !isManager);
+  formBox.classList.toggle("hidden", !isManager);
+  delOrdersBox.classList.toggle("hidden", !isDelivery);
+
+  if (isManager) {
+    renderManagerDeliveryStaffList();
+  }
+  if (isDelivery) {
+    startDeliveryOrdersLive();
+    renderDeliveryStaffOrders();
+  }
+  renderStaffProductsList();
+}
+
+function renderManagerDeliveryStaffList() {
+  const el = document.getElementById("managerDeliveryStaffList");
+  if (!el) return;
+  const delList = staffAccounts.filter((s) => String(s.role) === "delivery");
+
+  if (!delList.length) {
+    el.innerHTML = `<p class="small">Abhi koi Delivery Staff ID nahi bani hai.</p>`;
+    return;
+  }
+
+  el.innerHTML = `
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>User ID</th>
+            <th>Password</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${delList.map((s) => `
+            <tr>
+              <td><b>${escapeHTML(s.name)}</b></td>
+              <td><code>${escapeHTML(s.userId)}</code></td>
+              <td><code>${escapeHTML(s.password)}</code></td>
+              <td>
+                <button type="button" class="danger" style="padding:5px 10px;font-size:12px;margin:0;" onclick="deleteDeliveryStaffByManager('${escapeHTML(s.userId)}')">Delete</button>
+              </td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+async function createDeliveryStaffByManager() {
+  if (!currentUser || !currentUser.isStaff || currentUser.role !== "manager") return;
+
+  const name = (document.getElementById("mgrNewDelName").value || "").trim();
+  const userId = (document.getElementById("mgrNewDelId").value || "").trim().toLowerCase();
+  const password = (document.getElementById("mgrNewDelPass").value || "").trim();
+  const msg = document.getElementById("mgrDelStaffMsg");
+
+  if (!name) {
+    msg.innerText = "Kripya delivery staff ka naam daalein.";
+    return;
+  }
+  if (!/^[a-z0-9_-]{3,20}$/.test(userId)) {
+    msg.innerText = "User ID mein sirf small letters, numbers, '-' ya '_' (3-20 chars) rakhein.";
+    return;
+  }
+  if (password.length < 4) {
+    msg.innerText = "Password kam se kam 4 characters ka hona chahiye.";
+    return;
+  }
+  if (staffAccounts.some((s) => String(s.userId).toLowerCase() === userId)) {
+    msg.innerText = `"${userId}" ID pehle se maujood hai. Koi aur User ID chunein.`;
+    return;
+  }
+
+  const newDel = { userId, name, role: "delivery", password };
+  saveStaffAccountsLocal([...staffAccounts, newDel]);
+  renderManagerDeliveryStaffList();
+  if (currentUser && currentUser.isAdmin) renderAdminStaffAccountsList();
+
+  try {
+    if (typeof window.firebaseSaveStaffAccount === "function") {
+      await window.firebaseSaveStaffAccount(newDel);
+    }
+    document.getElementById("mgrNewDelName").value = "";
+    document.getElementById("mgrNewDelId").value = "";
+    document.getElementById("mgrNewDelPass").value = "";
+    msg.innerText = `Delivery Staff ID "${userId}" ban gayi hai!`;
+    showToast(`Delivery ID "${userId}" created`);
+  } catch (err) {
+    msg.innerText = `Saved locally; cloud sync note: ${err.message}`;
+  }
+}
+
+async function deleteDeliveryStaffByManager(userId) {
+  if (!currentUser || !currentUser.isStaff || currentUser.role !== "manager") return;
+  const cleanId = String(userId).trim().toLowerCase();
+  const target = staffAccounts.find((s) => String(s.userId).toLowerCase() === cleanId && s.role === "delivery");
+  if (!target) return;
+
+  if (!confirm(`Kya aap Delivery Staff "${target.name}" (${target.userId}) ki ID delete karna chahte hain?`)) {
+    return;
+  }
+
+  saveStaffAccountsLocal(staffAccounts.filter((s) => String(s.userId).toLowerCase() !== cleanId));
+  renderManagerDeliveryStaffList();
+
+  const savedSess = getSavedStaffSession();
+  if (savedSess && String(savedSess.userId).toLowerCase() === cleanId) {
+    setSavedStaffSession(null);
+  }
+
+  try {
+    if (typeof window.firebaseDeleteStaffAccount === "function") {
+      await window.firebaseDeleteStaffAccount(cleanId);
+    }
+    document.getElementById("mgrDelStaffMsg").innerText = `Delivery Staff ID "${cleanId}" delete kar di gayi hai.`;
+    showToast(`Delivery ID "${cleanId}" deleted`);
+  } catch (err) {
+    document.getElementById("mgrDelStaffMsg").innerText = `Deleted locally; cloud sync note: ${err.message}`;
+  }
+}
+
+function startDeliveryOrdersLive() {
+  if (!currentUser || !currentUser.isStaff || currentUser.role !== "delivery") return;
+  if (typeof unsubscribeDeliveryOrders === "function") {
+    unsubscribeDeliveryOrders();
+    unsubscribeDeliveryOrders = null;
+  }
+  if (typeof window.firebaseSubscribeAllOrders === "function") {
+    unsubscribeDeliveryOrders = window.firebaseSubscribeAllOrders(
+      (list) => {
+        deliveryStaffOrders = list;
+        renderDeliveryStaffOrders();
+      },
+      (err) => {
+        const el = document.getElementById("deliveryStaffOrdersList");
+        if (el) el.innerText = "Orders load nahi ho paye: " + err.message;
+      }
+    );
+  }
+}
+
+function renderDeliveryStaffOrders() {
+  const el = document.getElementById("deliveryStaffOrdersList");
+  if (!el || !currentUser || !currentUser.isStaff || currentUser.role !== "delivery") return;
+
+  const activeList = deliveryStaffOrders.filter((o) => o.status !== "Cancelled");
+  if (!activeList.length) {
+    el.innerHTML = `<p class="small">Abhi koi active delivery order nahi hai.</p>`;
+    return;
+  }
+
+  el.innerHTML = activeList.map((o) => {
+    const itemsText = (o.items || []).map((i) => `${escapeHTML(i.name)} &times; ${Number(i.qty)}`).join(", ");
+    const nextStatus = o.status === "Delivered" ? null : (o.status === "Out for Delivery" ? "Delivered" : "Out for Delivery");
+    const statusBtnHtml = nextStatus
+      ? `<button type="button" onclick="updateDeliveryOrderStatusByStaff('${escapeHTML(o.id)}', '${nextStatus}')">Mark ${nextStatus}</button>`
+      : "";
+
+    return `
+      <div class="panel" style="background:#f9fcf9;">
+        <b>Order: ${escapeHTML(o.id)}</b> &mdash; <span class="badge ${o.status === "Delivered" ? "delivered" : ""}">${escapeHTML(o.status)}</span>
+        <p class="small" style="margin:6px 0;"><b>Customer:</b> ${escapeHTML(o.name)} &bull; <b>Mobile:</b> ${escapeHTML(o.mobile)}</p>
+        <p style="margin:6px 0;"><b>Customer Location / Address:</b> ${escapeHTML(o.address || "")}${o.city ? ` (${escapeHTML(o.city)})` : ""}${o.distanceKm != null ? ` &mdash; <b>${escapeHTML(o.distanceKm)} km</b>` : ""}</p>
+        ${renderOrderMapLinkHTML(o, "Open Customer Location in Google Maps")}
+        <p class="small" style="margin:6px 0;"><b>Items:</b> ${itemsText}</p>
+        <p class="small" style="margin:6px 0;"><b>COD Amount:</b> ${formatPrice(o.total)}</p>
+        ${statusBtnHtml}
+      </div>
+    `;
+  }).join("");
+}
+
+async function updateDeliveryOrderStatusByStaff(orderId, status) {
+  if (!currentUser || !currentUser.isStaff || currentUser.role !== "delivery") return;
+  try {
+    await window.firebaseUpdateOrderStatus(orderId, status);
+    showToast(`Order ${orderId} marked as ${status}`);
+  } catch (err) {
+    showToast("Status update failed: " + err.message);
+  }
+}
+
+function clearStaffProductForm() {
+  staffEditingProductId = null;
+  document.getElementById("staffProdName").value = "";
+  document.getElementById("staffProdCategory").value = "General";
+  document.getElementById("staffProdPrice").value = "";
+  document.getElementById("staffProdStock").value = "";
+  document.getElementById("staffProdImage").value = "";
+  document.getElementById("staffSaveProdBtn").innerText = "Save Product";
+  document.getElementById("staffPortalMsg").innerText = "";
+}
+
+function startStaffEditProduct(id) {
+  if (!currentUser || !currentUser.isStaff || currentUser.role !== "manager") return;
+  const p = products.find((x) => String(x.id) === String(id));
+  if (!p) return;
+
+  staffEditingProductId = p.id;
+  document.getElementById("staffProdName").value = p.name || "";
+  const catSel = document.getElementById("staffProdCategory");
+  const catVal = p.category || "General";
+  if (![...catSel.options].some((o) => o.value === catVal)) {
+    const opt = document.createElement("option");
+    opt.value = catVal;
+    opt.textContent = catVal;
+    catSel.appendChild(opt);
+  }
+  catSel.value = catVal;
+  document.getElementById("staffProdPrice").value = p.price ?? "";
+  document.getElementById("staffProdStock").value = p.stock ?? 0;
+  document.getElementById("staffProdImage").value = (p.image && !String(p.image).startsWith("data:image/")) ? p.image : "";
+  document.getElementById("staffSaveProdBtn").innerText = "Update Product";
+  document.getElementById("staffPortalMsg").innerText = `Editing: ${p.name}`;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+async function saveProductFromStaffPortal() {
+  if (!currentUser || !currentUser.isStaff || currentUser.role !== "manager") return;
+
+  const name = (document.getElementById("staffProdName").value || "").trim();
+  const category = (document.getElementById("staffProdCategory").value || "General").trim();
+  const price = Number(document.getElementById("staffProdPrice").value);
+  const stock = Number(document.getElementById("staffProdStock").value);
+  const image = (document.getElementById("staffProdImage").value || "").trim();
+  const msg = document.getElementById("staffPortalMsg");
+  const btn = document.getElementById("staffSaveProdBtn");
+
+  if (!name || isNaN(price) || isNaN(stock) || price <= 0 || stock < 0) {
+    showToast("Sahi product name, price aur stock daalein.");
+    return;
+  }
+
+  btn.disabled = true;
+  msg.innerText = "Saving product...";
+
+  try {
+    const payload = { name, category, price, stock, image, active: true };
+    if (staffEditingProductId !== null) {
+      await window.firebaseSaveProduct(staffEditingProductId, payload);
+      showToast("Product updated!");
+    } else {
+      await window.firebaseAddProduct(payload);
+      showToast("Product added!");
+    }
+    clearStaffProductForm();
+    if (window.loadFirebaseProducts) await window.loadFirebaseProducts();
+    renderStaffProductsList();
+  } catch (err) {
+    msg.innerText = "Error: " + err.message;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function deleteProductFromStaffPortal(id) {
+  if (!currentUser || !currentUser.isStaff || currentUser.role !== "manager") return;
+  if (!confirm("Kya aap is product ko delete karna chahte hain?")) return;
+
+  try {
+    await window.firebaseDeleteProduct(id);
+    if (String(staffEditingProductId) === String(id)) clearStaffProductForm();
+    delete cart[id];
+    saveCart();
+    if (window.loadFirebaseProducts) await window.loadFirebaseProducts();
+    renderStaffProductsList();
+    renderProducts();
+    updateCartCount();
+    showToast("Product deleted");
+  } catch (err) {
+    showToast("Delete failed: " + err.message);
+  }
+}
+
+async function dispatchOneStockByDelivery(id) {
+  if (!currentUser || !currentUser.isStaff || currentUser.role !== "delivery") return;
+  const p = products.find((x) => String(x.id) === String(id));
+  if (!p) return;
+  const curStock = Number(p.stock || 0);
+  if (curStock <= 0) {
+    showToast("Stock khatam hai (0 left).");
+    return;
+  }
+
+  try {
+    const nextStock = curStock - 1;
+    await window.firebaseSaveProduct(p.id, {
+      name: p.name,
+      category: p.category || "General",
+      price: Number(p.price),
+      stock: nextStock,
+      image: p.image || "",
+      active: p.active !== false
+    });
+    p.stock = nextStock;
+    renderStaffProductsList();
+    renderProducts();
+    showToast(`1 unit dispatched (${p.name}) — Remaining: ${nextStock}`);
+  } catch (err) {
+    showToast("Stock update failed: " + err.message);
+  }
+}
+
+function renderStaffProductsList() {
+  const el = document.getElementById("staffProductsList");
+  if (!el || !currentUser || !currentUser.isStaff) return;
+
+  if (!products.length) {
+    el.innerHTML = `<p class="small">Abhi koi product available nahi hai.</p>`;
+    return;
+  }
+
+  const isManager = currentUser.role === "manager";
+  const isDelivery = currentUser.role === "delivery";
+
+  el.innerHTML = products.map((p) => {
+    const st = Number(p.stock || 0);
+    const actionsHtml = isManager
+      ? `<button type="button" onclick="startStaffEditProduct('${escapeHTML(p.id)}')">Edit</button>
+         <button type="button" class="danger" onclick="deleteProductFromStaffPortal('${escapeHTML(p.id)}')">Delete</button>`
+      : (isDelivery
+          ? `<button type="button" ${st <= 0 ? "disabled" : ""} onclick="dispatchOneStockByDelivery('${escapeHTML(p.id)}')">Mark 1 Dispatched (-1 Stock)</button>`
+          : "");
+
+    return `
+      <div class="panel" style="background:#f9fcf9;">
+        <b>${escapeHTML(p.name)}</b> <span class="cat-tag">${escapeHTML(p.category || "General")}</span> &mdash; ${formatPrice(p.price)} &mdash; <b>Stock: ${st}</b>
+        <br style="margin-bottom:6px;">
+        ${actionsHtml}
+      </div>
+    `;
+  }).join("");
+}
+
+function renderAdminStaffAccountsList() {
+  const listEl = document.getElementById("adminStaffAccountsList");
+  if (!listEl) return;
+
+  if (!staffAccounts.length) {
+    listEl.innerHTML = `<p class="small">Abhi koi Manager ya Delivery Staff ID nahi bani hai.</p>`;
+    return;
+  }
+
+  const rows = staffAccounts.map((s) => {
+    const roleBadge = s.role === "manager"
+      ? `<span class="role-tag-manager">Manager</span>`
+      : `<span class="role-tag-delivery">Delivery Staff</span>`;
+    return `
+      <tr>
+        <td><b>${escapeHTML(s.name)}</b></td>
+        <td><code>${escapeHTML(s.userId)}</code></td>
+        <td>${roleBadge}</td>
+        <td><code>${escapeHTML(s.password)}</code></td>
+        <td>
+          <button type="button" class="danger" style="padding:5px 10px;font-size:12px;margin:0;" onclick="deleteStaffAccountByAdmin('${escapeHTML(s.userId)}')">Delete</button>
+        </td>
+      </tr>
+    `;
+  }).join("");
+
+  listEl.innerHTML = `
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>User ID</th>
+            <th>Role</th>
+            <th>Password</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+async function createStaffAccountByAdmin() {
+  if (!currentUser || !currentUser.isAdmin) return;
+
+  const role = document.getElementById("newStaffRole").value;
+  const name = (document.getElementById("newStaffName").value || "").trim();
+  const userId = (document.getElementById("newStaffUserId").value || "").trim().toLowerCase();
+  const password = (document.getElementById("newStaffPassword").value || "").trim();
+  const msg = document.getElementById("staffAccountAdminMsg");
+  const btn = document.getElementById("createStaffIdBtn");
+
+  if (!name) {
+    msg.innerText = "Kripya staff ka poora naam daalein.";
+    return;
+  }
+  if (!/^[a-z0-9_-]{3,20}$/.test(userId)) {
+    msg.innerText = "User ID mein sirf small letters, numbers, '-' ya '_' (3-20 chars) rakhein.";
+    return;
+  }
+  if (password.length < 4) {
+    msg.innerText = "Password kam se kam 4 characters ka hona chahiye.";
+    return;
+  }
+  if (staffAccounts.some((s) => String(s.userId).toLowerCase() === userId)) {
+    msg.innerText = `"${userId}" ID pehle se maujood hai. Koi aur User ID chunein.`;
+    return;
+  }
+
+  const newAccount = { userId, name, role, password };
+  const updated = [...staffAccounts, newAccount];
+  saveStaffAccountsLocal(updated);
+  renderAdminStaffAccountsList();
+
+  btn.disabled = true;
+  try {
+    if (typeof window.firebaseSaveStaffAccount === "function") {
+      await window.firebaseSaveStaffAccount(newAccount);
+    }
+    document.getElementById("newStaffName").value = "";
+    document.getElementById("newStaffUserId").value = "";
+    document.getElementById("newStaffPassword").value = "";
+    msg.innerText = `${role === "manager" ? "Manager" : "Delivery Staff"} ID "${userId}" ban gayi hai!`;
+    showToast(`Staff ID "${userId}" created`);
+  } catch (err) {
+    msg.innerText = `Saved locally; cloud sync note: ${err.message}`;
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+async function deleteStaffAccountByAdmin(userId) {
+  if (!currentUser || !currentUser.isAdmin) return;
+  const cleanId = String(userId).trim().toLowerCase();
+  const target = staffAccounts.find((s) => String(s.userId).toLowerCase() === cleanId);
+  if (!target) return;
+
+  if (!confirm(`Kya aap "${target.name}" (${target.userId} - ${target.role}) ki ID delete karna chahte hain?`)) {
+    return;
+  }
+
+  const updated = staffAccounts.filter((s) => String(s.userId).toLowerCase() !== cleanId);
+  saveStaffAccountsLocal(updated);
+  renderAdminStaffAccountsList();
+
+  const savedSess = getSavedStaffSession();
+  if (savedSess && String(savedSess.userId).toLowerCase() === cleanId) {
+    setSavedStaffSession(null);
+  }
+
+  try {
+    if (typeof window.firebaseDeleteStaffAccount === "function") {
+      await window.firebaseDeleteStaffAccount(cleanId);
+    }
+    document.getElementById("staffAccountAdminMsg").innerText = `Staff ID "${cleanId}" delete kar di gayi hai.`;
+    showToast(`Staff ID "${cleanId}" deleted`);
+  } catch (err) {
+    document.getElementById("staffAccountAdminMsg").innerText = `Deleted locally; cloud sync note: ${err.message}`;
+  }
+}
 
 const FARM_SLIDE_FALLBACK_BG = "data:image/svg+xml;utf8," + encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
@@ -1736,7 +2487,6 @@ function renderAdminStoresList() {
   `).join("");
 }
 
-// Reverse-geocodes coordinates with fallback so city name is reliably detected
 async function reverseGeocodeCoordinates(lat, lng) {
   let cityName = "";
   let localityName = "";
@@ -2503,6 +3253,8 @@ function findOrderById(orderId) {
   if (inCust) return inCust;
   const inAdmin = adminOrders.find(o => String(o.id) === idStr);
   if (inAdmin) return inAdmin;
+  const inDel = deliveryStaffOrders.find(o => String(o.id) === idStr);
+  if (inDel) return inDel;
   return null;
 }
 
@@ -2637,12 +3389,17 @@ function stopOrderListeners() {
     unsubscribeAdminOrders();
     unsubscribeAdminOrders = null;
   }
+  if (typeof unsubscribeDeliveryOrders === "function") {
+    unsubscribeDeliveryOrders();
+    unsubscribeDeliveryOrders = null;
+  }
 }
 
 function hideAll() {
   [
     "shop", "cart", "myAccount", "checkout", "orderSuccess",
-    "myOrders", "trackOrder", "customerAuth", "adminLogin", "adminPanel"
+    "myOrders", "trackOrder", "customerAuth", "staffLogin", "staffPortal",
+    "adminLogin", "adminPanel"
   ].forEach(id => {
     document.getElementById(id).classList.add("hidden");
   });
@@ -2666,7 +3423,7 @@ function renderAccountSection() {
   const summaryEl = document.getElementById("accountProfileSummary");
   if (!summaryEl) return;
 
-  if (!currentUser || currentUser.isAdmin) {
+  if (!currentUser || currentUser.isAdmin || currentUser.isStaff) {
     summaryEl.innerHTML = `<p class="small">Customer account login nahi hai.</p>`;
     return;
   }
@@ -2701,7 +3458,7 @@ function renderAccountSection() {
 }
 
 function showMyAccount() {
-  if (!currentUser || currentUser.isAdmin) {
+  if (!currentUser || currentUser.isAdmin || currentUser.isStaff) {
     showCustomerAuth();
     return;
   }
@@ -2712,7 +3469,7 @@ function showMyAccount() {
 }
 
 async function saveAccountProfile() {
-  if (!currentUser || currentUser.isAdmin) return;
+  if (!currentUser || currentUser.isAdmin || currentUser.isStaff) return;
   const name = document.getElementById("accNameInput").value.trim();
   const mobile = document.getElementById("accMobileInput").value.trim();
   const address = document.getElementById("accAddressInput").value.trim();
@@ -2774,7 +3531,7 @@ function showCheckout() {
   document.getElementById("checkoutSummary").innerHTML = renderSummaryHTML(getSubtotal());
   refreshStoreRadiusLabels();
 
-  if (currentUser && !currentUser.isAdmin) {
+  if (currentUser && !currentUser.isAdmin && !currentUser.isStaff) {
     document.getElementById("checkoutLoginHint").innerText =
       `Logged in as ${currentUser.email} — aapki saved delivery details auto-fill ho gayi hain.`;
     if (currentUser.name && !document.getElementById("customerName").value) {
@@ -2801,7 +3558,7 @@ function showTrackOrder() {
 }
 
 function showMyOrders() {
-  if (!currentUser) {
+  if (!currentUser || currentUser.isStaff) {
     showCustomerAuth();
     return;
   }
@@ -2846,6 +3603,7 @@ async function submitCustomerAuth() {
   msg.innerText = customerAuthMode === "signup" ? "Account ban raha hai..." : "Logging in...";
 
   try {
+    setSavedStaffSession(null);
     if (customerAuthMode === "signup") {
       const name = document.getElementById("custRegName").value.trim();
       const mobile = document.getElementById("custRegMobile").value.trim();
@@ -2888,6 +3646,7 @@ async function loginAdmin() {
   message.innerHTML = `<p class="small">Verifying admin credentials...</p>`;
 
   try {
+    setSavedStaffSession(null);
     const profile = await window.firebaseLoginWithRole(email, password);
 
     if (!profile.isAdmin) {
@@ -2914,6 +3673,12 @@ async function loginAdmin() {
 
 async function logoutUser() {
   stopOrderListeners();
+  if (currentUser && currentUser.isStaff) {
+    setSavedStaffSession(null);
+    syncAuthUI(null);
+    showShop();
+    return;
+  }
   if (window.firebaseLogout) {
     try {
       await window.firebaseLogout();
@@ -2928,6 +3693,7 @@ function showAdminPanel() {
   if (!currentUser || !currentUser.isAdmin) return;
   hideAll();
   document.getElementById("adminPanel").classList.remove("hidden");
+  renderAdminStaffAccountsList();
   renderAdminSlidesBuilder();
   refreshStoreRadiusLabels();
   renderAdminSalesStats();
@@ -2940,28 +3706,42 @@ function syncAuthUI(userProfile) {
   currentUser = userProfile;
   const isLoggedIn = Boolean(userProfile);
   const isAdmin = Boolean(userProfile && userProfile.isAdmin);
-  const isCustomer = Boolean(userProfile && !userProfile.isAdmin);
+  const isStaff = Boolean(userProfile && userProfile.isStaff);
+  const isCustomer = Boolean(userProfile && !userProfile.isAdmin && !userProfile.isStaff);
 
   const statusBar = document.getElementById("userStatusBar");
   if (isLoggedIn) {
     statusBar.classList.remove("hidden");
-    statusBar.innerText = isAdmin
-      ? `Admin Logged In: ${userProfile.email}`
-      : `Welcome, ${userProfile.name || userProfile.email}`;
+    if (isAdmin) {
+      statusBar.innerText = `Admin Logged In: ${userProfile.email}`;
+    } else if (isStaff) {
+      const roleTitle = userProfile.role === "manager" ? "Manager" : "Delivery Staff";
+      statusBar.innerText = `${roleTitle} Logged In: ${userProfile.name} (${userProfile.userId})`;
+    } else {
+      statusBar.innerText = `Welcome, ${userProfile.name || userProfile.email}`;
+    }
   } else {
     statusBar.classList.add("hidden");
     statusBar.innerText = "";
   }
 
   document.getElementById("customerLoginBtn").classList.toggle("hidden", isLoggedIn);
+  document.getElementById("staffLoginBtn").classList.toggle("hidden", isLoggedIn);
   document.getElementById("adminLoginBtn").classList.toggle("hidden", isLoggedIn);
   document.getElementById("logoutBtn").classList.toggle("hidden", !isLoggedIn);
   document.getElementById("myAccountBtn").classList.toggle("hidden", !isCustomer);
   document.getElementById("myOrdersBtn").classList.toggle("hidden", !isCustomer);
+  document.getElementById("staffPortalBtn").classList.toggle("hidden", !isStaff);
   document.getElementById("adminPanelBtn").classList.toggle("hidden", !isAdmin);
 
   if (isCustomer) {
     renderAccountSection();
+  }
+
+  if (isStaff) {
+    renderStaffPortal();
+  } else if (!document.getElementById("staffPortal").classList.contains("hidden")) {
+    showShop();
   }
 
   if (isAdmin) {
@@ -3221,6 +4001,7 @@ async function placeOrder() {
   msg.innerText = "Placing order...";
 
   try {
+    const isCustomerLoggedIn = currentUser && !currentUser.isAdmin && !currentUser.isStaff;
     const order = await window.firebaseCreateOrder({
       name,
       mobile,
@@ -3236,12 +4017,12 @@ async function placeOrder() {
       storeName: matchedStore?.name || null,
       storeCity: matchedStore?.city || city || null,
       mapUrl,
-      userId: currentUser && !currentUser.isAdmin ? currentUser.uid : null,
-      userEmail: currentUser && !currentUser.isAdmin ? currentUser.email : null,
+      userId: isCustomerLoggedIn ? currentUser.uid : null,
+      userEmail: isCustomerLoggedIn ? currentUser.email : null,
       cartSnapshot: { ...cart }
     });
 
-    if (currentUser && !currentUser.isAdmin && window.firebaseSaveCustomerAddress) {
+    if (isCustomerLoggedIn && window.firebaseSaveCustomerAddress) {
       try {
         await window.firebaseSaveCustomerAddress(currentUser.uid, { name, mobile, address: effectiveAddress, pincode: "" });
         currentUser.name = name;
@@ -3266,7 +4047,7 @@ async function placeOrder() {
     document.getElementById("orderSuccess").classList.remove("hidden");
     document.getElementById("viewMyOrdersAfterPlace").classList.toggle(
       "hidden",
-      !(currentUser && !currentUser.isAdmin)
+      !isCustomerLoggedIn
     );
 
     const deliveryText = Number(order.deliveryCharge || 0) === 0
@@ -3692,6 +4473,9 @@ window.setProductsFromFirebase = function(firebaseProducts) {
     renderAdminSalesStats();
     renderAdminProducts();
   }
+  if (currentUser && currentUser.isStaff) {
+    renderStaffProductsList();
+  }
   updateCartCount();
 };
 
@@ -3700,6 +4484,10 @@ renderShowcaseSlides();
 restartSlideTimer();
 refreshStoreRadiusLabels();
 updateCartCount();
+const bootStaffSession = getSavedStaffSession();
+if (bootStaffSession) {
+  syncAuthUI(bootStaffSession);
+}
 </script>
 
 <script type="module">
@@ -3737,7 +4525,8 @@ async function getUserRoleProfile(user) {
     address: data.address || "",
     pincode: "",
     role,
-    isAdmin: role === "admin"
+    isAdmin: role === "admin",
+    isStaff: false
   };
 }
 
@@ -3770,6 +4559,29 @@ window.firebaseSaveCustomerAddress = async function(uid, { name, mobile, address
     pincode: pincode || ""
   }, { merge: true });
 };
+
+window.firebaseSaveStaffAccount = async function({ userId, name, role, password }) {
+  const cleanId = String(userId).trim().toLowerCase();
+  await setDoc(doc(db, "staff_accounts", cleanId), {
+    userId: cleanId,
+    name,
+    role,
+    password,
+    updatedAt: Date.now()
+  });
+};
+
+window.firebaseDeleteStaffAccount = async function(userId) {
+  const cleanId = String(userId).trim().toLowerCase();
+  await deleteDoc(doc(db, "staff_accounts", cleanId));
+};
+
+onSnapshot(collection(db, "staff_accounts"), (snap) => {
+  if (!snap.empty && typeof window.setStaffAccountsFromFirebase === "function") {
+    const list = snap.docs.map(d => ({ userId: d.id, ...d.data() }));
+    window.setStaffAccountsFromFirebase(list);
+  }
+}, () => {});
 
 window.loadFirebaseProducts = async function() {
   const snap = await getDocs(collection(db, "products"));
@@ -4064,9 +4876,10 @@ window.loadFirebaseProducts().catch((err) => console.error("Initial product load
 
 onAuthStateChanged(auth, async (user) => {
   if (user) {
+    setSavedStaffSession(null);
     const profile = await getUserRoleProfile(user);
     syncAuthUI(profile);
-  } else {
+  } else if (!getSavedStaffSession()) {
     syncAuthUI(null);
   }
 });
