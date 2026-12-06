@@ -593,7 +593,8 @@ input:focus,textarea:focus,select:focus{
   color:var(--green-dark);
   margin-bottom:4px;
 }
-#productImagePreview{
+#productImagePreview,
+#staffProdImagePreview{
   display:none;
   width:136px;
   height:102px;
@@ -1250,7 +1251,7 @@ input:focus,textarea:focus,select:focus{
         </div>
       </div>
 
-      <!-- MANAGER PRODUCT FORM -->
+      <!-- MANAGER PRODUCT FORM (WITH DIRECT FILE UPLOAD) -->
       <div id="staffProductFormBox">
         <h3 style="margin:14px 0 6px;">Add / Edit Product (Manager)</h3>
         <input id="staffProdName" placeholder="Product name">
@@ -1264,7 +1265,15 @@ input:focus,textarea:focus,select:focus{
         </select>
         <input id="staffProdPrice" type="number" min="0" step="0.01" placeholder="Product Price &#8377;">
         <input id="staffProdStock" type="number" min="0" step="1" placeholder="Stock quantity">
-        <input id="staffProdImage" placeholder="Product Image URL (optional)">
+
+        <div class="img-upload-box">
+          <label class="upload-title" for="staffProdImageFile">Direct Image Upload (Mobile / PC se)</label>
+          <input id="staffProdImageFile" type="file" accept="image/*" onchange="handleStaffProductImageFile(this)">
+          <p class="small" style="margin:4px 0;">Photo select karte hi automatically compress hokar save ke liye taiyar ho jayegi.</p>
+          <input id="staffProdImage" placeholder="Ya Product Image URL paste karein (optional)" oninput="syncStaffImagePreviewFromInput()">
+          <img id="staffProdImagePreview" alt="Manager Product Image Preview">
+        </div>
+
         <button id="staffSaveProdBtn" onclick="saveProductFromStaffPortal()">Save Product</button>
         <button type="button" class="secondary" onclick="clearStaffProductForm()">Clear</button>
       </div>
@@ -1461,8 +1470,58 @@ const DEFAULT_STAFF_ACCOUNTS = [
 
 let staffAccounts = loadStaffAccountsLocal();
 let staffEditingProductId = null;
+let staffUploadedImageData = "";
 let deliveryStaffOrders = [];
 let unsubscribeDeliveryOrders = null;
+
+function setStaffImagePreview(src) {
+  const preview = document.getElementById("staffProdImagePreview");
+  if (!preview) return;
+  const cleanSrc = String(src || "").trim();
+  if (!cleanSrc || cleanSrc === "no-image") {
+    preview.src = "";
+    preview.style.display = "none";
+    return;
+  }
+  preview.src = cleanSrc;
+  preview.style.display = "block";
+  preview.onerror = function() {
+    preview.style.display = "none";
+  };
+}
+
+function syncStaffImagePreviewFromInput() {
+  const val = document.getElementById("staffProdImage").value.trim();
+  if (val) {
+    staffUploadedImageData = "";
+    setStaffImagePreview(val);
+  } else {
+    setStaffImagePreview(staffUploadedImageData);
+  }
+}
+
+async function handleStaffProductImageFile(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  try {
+    const compressedDataUrl = await compressImageFileToDataUrl(file, 600, 0.72);
+    staffUploadedImageData = compressedDataUrl;
+    const urlInput = document.getElementById("staffProdImage");
+    urlInput.value = "";
+    urlInput.placeholder = `Uploaded photo ready (~${Math.round(compressedDataUrl.length / 1024)} KB) — ya naya URL daalein`;
+    setStaffImagePreview(compressedDataUrl);
+    document.getElementById("staffPortalMsg").innerText = "Image compressed & ready! Ab 'Save Product' par click karein.";
+  } catch (err) {
+    showToast(err.message);
+    input.value = "";
+  }
+}
+
+function getEffectiveStaffProductImage() {
+  const urlVal = document.getElementById("staffProdImage").value.trim();
+  if (urlVal) return urlVal;
+  return staffUploadedImageData;
+}
 
 function loadStaffAccountsLocal() {
   try {
@@ -1784,11 +1843,17 @@ async function updateDeliveryOrderStatusByStaff(orderId, status) {
 
 function clearStaffProductForm() {
   staffEditingProductId = null;
+  staffUploadedImageData = "";
   document.getElementById("staffProdName").value = "";
   document.getElementById("staffProdCategory").value = "General";
   document.getElementById("staffProdPrice").value = "";
   document.getElementById("staffProdStock").value = "";
-  document.getElementById("staffProdImage").value = "";
+  const urlInp = document.getElementById("staffProdImage");
+  urlInp.value = "";
+  urlInp.placeholder = "Ya Product Image URL paste karein (optional)";
+  const fileInp = document.getElementById("staffProdImageFile");
+  if (fileInp) fileInp.value = "";
+  setStaffImagePreview("");
   document.getElementById("staffSaveProdBtn").innerText = "Save Product";
   document.getElementById("staffPortalMsg").innerText = "";
 }
@@ -1811,7 +1876,22 @@ function startStaffEditProduct(id) {
   catSel.value = catVal;
   document.getElementById("staffProdPrice").value = p.price ?? "";
   document.getElementById("staffProdStock").value = p.stock ?? 0;
-  document.getElementById("staffProdImage").value = (p.image && !String(p.image).startsWith("data:image/")) ? p.image : "";
+
+  const existingImg = p.image || "";
+  const urlInp = document.getElementById("staffProdImage");
+  if (existingImg.startsWith("data:image/")) {
+    staffUploadedImageData = existingImg;
+    urlInp.value = "";
+    urlInp.placeholder = `Existing uploaded photo (~${Math.round(existingImg.length / 1024)} KB) — ya naya URL daalein`;
+  } else {
+    staffUploadedImageData = "";
+    urlInp.value = existingImg;
+    urlInp.placeholder = "Ya Product Image URL paste karein (optional)";
+  }
+  const fileInp = document.getElementById("staffProdImageFile");
+  if (fileInp) fileInp.value = "";
+  setStaffImagePreview(existingImg);
+
   document.getElementById("staffSaveProdBtn").innerText = "Update Product";
   document.getElementById("staffPortalMsg").innerText = `Editing: ${p.name}`;
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1824,7 +1904,7 @@ async function saveProductFromStaffPortal() {
   const category = (document.getElementById("staffProdCategory").value || "General").trim();
   const price = Number(document.getElementById("staffProdPrice").value);
   const stock = Number(document.getElementById("staffProdStock").value);
-  const image = (document.getElementById("staffProdImage").value || "").trim();
+  const image = getEffectiveStaffProductImage();
   const msg = document.getElementById("staffPortalMsg");
   const btn = document.getElementById("staffSaveProdBtn");
 
@@ -2610,8 +2690,8 @@ function detectStoreCurrentLocation() {
 
   acquireBestPosition(100, 12000)
     .then(async (pos) => {
-      const lat = Number(pos.coords.latitude.toFixed(6));
-      const lng = Number(pos.coords.longitude.toFixed(6));
+      const lat = Number(pos.coords.latitude).toFixed(6);
+      const lng = Number(pos.coords.longitude).toFixed(6);
       document.getElementById("storeLatInput").value = lat;
       document.getElementById("storeLngInput").value = lng;
       await fillCityFromCoords(lat, lng, msg);
