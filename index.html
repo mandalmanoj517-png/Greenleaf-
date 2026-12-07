@@ -685,7 +685,6 @@ input:focus,textarea:focus,select:focus{
 }
 .hidden{display:none !important}
 
-/* Strictly 2 columns for products to minimize scrolling */
 .product-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -3101,7 +3100,12 @@ let products = [];
 let selectedCategory = "All";
 let onlyInStock = false;
 let selectedOrderStatusFilter = "All";
+
+const GUEST_CART_ID_KEY = "glGuestCartId";
 let cart = JSON.parse(localStorage.getItem("glCart")) || {};
+let unsubscribeUserCart = null;
+let isApplyingRemoteCart = false;
+
 let adminOrders = [];
 let customerOrders = [];
 let trackedOrder = null;
@@ -3113,6 +3117,72 @@ let customerAuthMode = "login";
 
 let unsubscribeCustomerOrders = null;
 let unsubscribeAdminOrders = null;
+
+function getOrCreateGuestCartId() {
+  let gid = localStorage.getItem(GUEST_CART_ID_KEY);
+  if (!gid) {
+    gid = "guest_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+    localStorage.setItem(GUEST_CART_ID_KEY, gid);
+  }
+  return gid;
+}
+
+function getActiveCartOwnerKey() {
+  if (currentUser && currentUser.uid && !currentUser.isStaff) {
+    return { type: "user", id: String(currentUser.uid) };
+  }
+  return { type: "guest", id: getOrCreateGuestCartId() };
+}
+
+function attachCartSyncForCurrentSession() {
+  if (typeof unsubscribeUserCart === "function") {
+    unsubscribeUserCart();
+    unsubscribeUserCart = null;
+  }
+  const owner = getActiveCartOwnerKey();
+  if (typeof window.firebaseSubscribeCart === "function") {
+    let firstSnapshot = true;
+    const localBeforeAttach = { ...cart };
+    unsubscribeUserCart = window.firebaseSubscribeCart(owner.id, (remoteItems) => {
+      if (firstSnapshot && owner.type === "user" && Object.keys(localBeforeAttach).length > 0) {
+        firstSnapshot = false;
+        const merged = { ...remoteItems };
+        for (const [pid, qty] of Object.entries(localBeforeAttach)) {
+          merged[pid] = Math.max(Number(merged[pid] || 0), Number(qty || 0));
+        }
+        window.setCartFromFirebase(merged);
+        if (typeof window.firebaseSaveCart === "function") {
+          window.firebaseSaveCart(owner.id, merged, "user").catch(() => {});
+        }
+        return;
+      }
+      firstSnapshot = false;
+      window.setCartFromFirebase(remoteItems);
+    });
+  }
+}
+
+window.setCartFromFirebase = function(remoteItems) {
+  isApplyingRemoteCart = true;
+  try {
+    cart = (remoteItems && typeof remoteItems === "object") ? { ...remoteItems } : {};
+    localStorage.setItem("glCart", JSON.stringify(cart));
+    sanitizeCartAgainstProducts({ syncCloud: false });
+    updateCartCount();
+    renderProducts();
+    const cartSec = document.getElementById("cart");
+    if (cartSec && !cartSec.classList.contains("hidden")) {
+      renderCart();
+    }
+    const checkoutSec = document.getElementById("checkout");
+    if (checkoutSec && !checkoutSec.classList.contains("hidden")) {
+      const sumEl = document.getElementById("checkoutSummary");
+      if (sumEl) sumEl.innerHTML = renderSummaryHTML(getSubtotal());
+    }
+  } finally {
+    isApplyingRemoteCart = false;
+  }
+};
 
 function calculateDistanceKm(lat1, lon1, lat2, lon2) {
   const toRad = (deg) => (deg * Math.PI) / 180;
@@ -3743,11 +3813,19 @@ function printConfirmedOrder() {
   }
 }
 
-function saveCart() {
+function saveCart(options = { syncCloud: true }) {
   localStorage.setItem("glCart", JSON.stringify(cart));
+  if (options && options.syncCloud !== false && !isApplyingRemoteCart) {
+    const owner = getActiveCartOwnerKey();
+    if (typeof window.firebaseSaveCart === "function") {
+      window.firebaseSaveCart(owner.id, cart, owner.type).catch((err) => {
+        console.warn("Cart cloud sync warning:", err);
+      });
+    }
+  }
 }
 
-function sanitizeCartAgainstProducts() {
+function sanitizeCartAgainstProducts(options = { syncCloud: true }) {
   let changed = false;
   for (const id of Object.keys(cart)) {
     const p = products.find(x => String(x.id) === String(id));
@@ -3760,7 +3838,7 @@ function sanitizeCartAgainstProducts() {
       changed = true;
     }
   }
-  if (changed) saveCart();
+  if (changed) saveCart(options);
 }
 
 function stopOrderListeners() {
@@ -4150,6 +4228,8 @@ function syncAuthUI(userProfile) {
   } else if (!document.getElementById("adminPanel").classList.contains("hidden")) {
     showShop();
   }
+
+  attachCartSyncForCurrentSession();
 }
 
 function addToCart(id) {
@@ -4872,7 +4952,7 @@ function escapeHTML(value) {
 
 window.setProductsFromFirebase = function(firebaseProducts) {
   products = firebaseProducts;
-  sanitizeCartAgainstProducts();
+  sanitizeCartAgainstProducts({ syncCloud: false });
   renderCategoryBar();
   renderProducts();
   if (currentUser && currentUser.isAdmin) {
@@ -4894,6 +4974,8 @@ updateCartCount();
 const bootStaffSession = getSavedStaffSession();
 if (bootStaffSession) {
   syncAuthUI(bootStaffSession);
+} else {
+  attachCartSyncForCurrentSession();
 }
 </script>
 
@@ -4965,6 +5047,30 @@ window.firebaseSaveCustomerAddress = async function(uid, { name, mobile, address
     address,
     pincode: pincode || ""
   }, { merge: true });
+};
+
+window.firebaseSaveCart = async function(cartId, itemsObj, ownerType = "user") {
+  if (!cartId) return;
+  await setDoc(doc(db, "carts", String(cartId)), {
+    ownerType,
+    items: itemsObj || {},
+    updatedAt: Date.now()
+  }, { merge: true });
+};
+
+window.firebaseSubscribeCart = function(cartId, onData) {
+  if (!cartId) return () => {};
+  return onSnapshot(
+    doc(db, "carts", String(cartId)),
+    (snap) => {
+      if (snap.exists()) {
+        onData(snap.data().items || {});
+      } else {
+        onData({});
+      }
+    },
+    (err) => console.warn("Cart listener error:", err)
+  );
 };
 
 window.firebaseSaveStaffAccount = async function({ userId, name, role, password }) {
