@@ -7,7 +7,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.json">
+<link id="dynamicManifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Greenleaf%20Grocery%22%2C%22short_name%22%3A%22Greenleaf%22%2C%22display%22%3A%22standalone%22%2C%22theme_color%22%3A%22%2308361b%22%2C%22background_color%22%3A%22%23f3f8f5%22%7D">
 <title>Greenleaf Grocery — Freshness at Your Doorstep</title>
 <link id="siteFavicon" rel="icon" type="image/png" href="">
 
@@ -265,7 +265,7 @@ input:focus,textarea:focus,select:focus{outline:none;background:#ffffff;border-c
       </div>
     </div>
     <div class="header-right-cluster">
-      <div id="firebaseSyncStatus" class="sync-pill offline">&#9203; Connecting Firebase...</div>
+      <div id="firebaseSyncStatus" class="sync-pill offline hidden">&#9203; Connecting Firebase...</div>
       <div class="header-pill" id="headerRadiusPill">&#9989; 5 km Store Radius</div>
     </div>
   </div>
@@ -763,6 +763,8 @@ const ALL_SECTIONS = ["shop", "cart", "myAccount", "checkout", "orderSuccess", "
 let db = null;
 let auth = null;
 let isFirebaseConnected = false;
+let lastSyncConnected = false;
+let lastSyncLabel = "Connecting Firebase...";
 let products = [];
 let orders = [];
 let staffAccounts = [];
@@ -937,10 +939,15 @@ function enforceRoleSectionAccess() {
   }
 }
 function updateSyncPill(connected, labelText) {
+  lastSyncConnected = Boolean(connected);
+  lastSyncLabel = labelText || (lastSyncConnected ? "Firebase Live Sync" : "Local Demo");
   const el = document.getElementById("firebaseSyncStatus");
   if (!el) return;
-  el.className = connected ? "sync-pill" : "sync-pill offline";
-  el.innerHTML = connected ? `&#9889; ${escapeHtml(labelText || "Firebase Live Sync")}` : `&#9203; ${escapeHtml(labelText || "Local Demo")}`;
+  const isAdmin = getRoleType() === "admin";
+  el.className = `${lastSyncConnected ? "sync-pill" : "sync-pill offline"}${isAdmin ? "" : " hidden"}`;
+  el.innerHTML = lastSyncConnected
+    ? `&#9889; ${escapeHtml(lastSyncLabel)}`
+    : `&#9203; ${escapeHtml(lastSyncLabel)}`;
 }
 
 function loadLocalCache() {
@@ -1165,11 +1172,16 @@ async function applyAuthUser(user) {
 
 function startListeners(uid, prof) {
   const role = prof ? prof.role : "guest";
-  const on = (ref, cb) => unsubs.push(onSnapshot(ref, cb, e => console.error("Snapshot error:", e.code)));
+  const on = (ref, cb) => unsubs.push(onSnapshot(ref, cb, e => {
+    console.error("Snapshot error:", e.code);
+    updateSyncPill(false, "Sync Paused");
+  }));
 
   on(collection(db, "gl_products"), snap => {
     products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    cacheLocally(); rerenderActiveViews();
+    cacheLocally();
+    updateSyncPill(true, "Firebase Live Sync");
+    rerenderActiveViews();
   });
   on(doc(db, "gl_settings", "store"), snap => {
     if (!snap.exists()) return;
@@ -1310,6 +1322,7 @@ function updateNavAndUserBar() {
     [mobShopBtn,mobCartBtn,mobTrackBtn].forEach(b => b.classList.add("hidden"));
     mobAccountLabel.textContent = "Admin";
   }
+  updateSyncPill(isFirebaseConnected ? lastSyncConnected : false, lastSyncLabel);
   enforceRoleSectionAccess();
 }
 
