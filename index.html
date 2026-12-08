@@ -76,7 +76,6 @@ input,textarea,select{
   letter-spacing:0.25px;
 }
 
-/* COMPACT MERGED HEADER + FRESH GROCERY PRODUCTS BANNER */
 header{
   background:linear-gradient(125deg,#08361b 0%,#146c36 55%,#1f8f49 100%);
   color:#fff;
@@ -175,7 +174,6 @@ header{
   border-color:#fdba74;
 }
 
-/* MERGED FRESH GROCERY PRODUCTS BAR INSIDE HEADER */
 .merged-products-banner{
   max-width:1280px;
   margin:8px auto 0;
@@ -241,43 +239,16 @@ header{
   animation-play-state:paused;
 }
 @media (max-width:560px){
-  header{
-    padding:7px 10px 8px;
-  }
-  .site-logo-wrap{
-    width:54px;
-    height:30px;
-    padding:2px 5px;
-  }
-  .site-logo{
-    max-height:24px;
-    max-width:44px;
-  }
-  .header-copy h1{
-    font-size:14.5px;
-  }
-  .header-copy p{
-    font-size:10px;
-  }
-  .header-pill, .sync-pill{
-    font-size:10px;
-    padding:3px 8px;
-  }
-  .merged-products-banner{
-    margin-top:6px;
-    padding:5px 8px;
-    gap:6px;
-  }
-  .merged-prod-title-group h2{
-    font-size:12px;
-  }
-  .merged-offer-pill{
-    font-size:9.5px;
-    padding:1.5px 6px;
-  }
-  .merged-ticker-track{
-    font-size:10.5px;
-  }
+  header{padding:7px 10px 8px}
+  .site-logo-wrap{width:54px;height:30px;padding:2px 5px}
+  .site-logo{max-height:24px;max-width:44px}
+  .header-copy h1{font-size:14.5px}
+  .header-copy p{font-size:10px}
+  .header-pill, .sync-pill{font-size:10px;padding:3px 8px}
+  .merged-products-banner{margin-top:6px;padding:5px 8px;gap:6px}
+  .merged-prod-title-group h2{font-size:12px}
+  .merged-offer-pill{font-size:9.5px;padding:1.5px 6px}
+  .merged-ticker-track{font-size:10.5px}
 }
 
 nav{
@@ -304,9 +275,7 @@ nav button{
   box-shadow:0 2px 8px rgba(21,128,61,0.12);
 }
 
-.mobile-bottom-nav{
-  display:none;
-}
+.mobile-bottom-nav{display:none}
 @media (max-width:860px){
   .mobile-bottom-nav{
     position:fixed;
@@ -385,12 +354,8 @@ button:disabled{
   box-shadow:none;
   filter:none;
 }
-button.secondary{
-  background:linear-gradient(135deg,#256385 0%,#18445c 100%);
-}
-button.warn-btn{
-  background:linear-gradient(135deg,#fb923c 0%,var(--orange-deep) 100%);
-}
+button.secondary{background:linear-gradient(135deg,#256385 0%,#18445c 100%)}
+button.warn-btn{background:linear-gradient(135deg,#fb923c 0%,var(--orange-deep) 100%)}
 button.ghost-pill{
   background:#fff;
   color:var(--green-dark);
@@ -421,15 +386,22 @@ input,textarea,select{
   color:var(--text-dark);
   transition:border-color 0.15s ease,box-shadow 0.15s ease,background 0.15s ease;
 }
-input[type="file"]{
-  padding:8px 10px;
-  background:#f7fbf8;
-}
+input[type="file"]{padding:8px 10px;background:#f7fbf8}
 input:focus,textarea:focus,select:focus{
   outline:none;
   background:#ffffff;
   border-color:var(--green-main);
   box-shadow:0 0 0 4px rgba(21,128,61,0.14);
+}
+
+.coord-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  max-width:480px;
+}
+.coord-row input{
+  margin:6px 0;
 }
 
 .profile-summary-grid{
@@ -468,10 +440,7 @@ input:focus,textarea:focus,select:focus{
   margin-bottom:8px;
   background:#0e3d21;
 }
-.slides-track{
-  display:flex;
-  transition:transform 0.45s cubic-bezier(0.22,1,0.36,1);
-}
+.slides-track{display:flex;transition:transform 0.45s cubic-bezier(0.22,1,0.36,1)}
 .trust-slide{
   min-width:100%;
   height:142px;
@@ -481,27 +450,14 @@ input:focus,textarea:focus,select:focus{
   background-size:cover;
   background-position:center;
 }
-@media (max-width:640px){
-  .trust-slide{height:122px}
-}
+@media (max-width:640px){.trust-slide{height:122px}}
 .trust-slide::before{
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(
-    180deg,
-    rgba(6,28,15,0.12) 0%,
-    rgba(6,28,15,0.48) 50%,
-    rgba(6,28,15,0.92) 100%
-  );
+  background:linear-gradient(180deg,rgba(6,28,15,0.12) 0%,rgba(6,28,15,0.48) 50%,rgba(6,28,15,0.92) 100%);
 }
-.slide-content{
-  position:relative;
-  z-index:2;
-  padding:11px 16px 14px;
-  color:#fff;
-  max-width:660px;
-}
+.slide-content{position:relative;z-index:2;padding:11px 16px 14px;color:#fff;max-width:660px}
 .slide-pill{
   display:inline-block;
   background:linear-gradient(135deg,#fb923c 0%,var(--orange-deep) 100%);
@@ -513,21 +469,9 @@ input:focus,textarea:focus,select:focus{
   border-radius:999px;
   margin-bottom:4px;
 }
-.slide-content h3{
-  margin:0 0 2px;
-  font-size:16.5px;
-  font-weight:900;
-  line-height:1.2;
-}
-@media (max-width:640px){
-  .slide-content h3{font-size:14px}
-}
-.slide-content p{
-  margin:0;
-  font-size:11.5px;
-  color:#ecfdf3;
-  opacity:0.95;
-}
+.slide-content h3{margin:0 0 2px;font-size:16.5px;font-weight:900;line-height:1.2}
+@media (max-width:640px){.slide-content h3{font-size:14px}}
+.slide-content p{margin:0;font-size:11.5px;color:#ecfdf3;opacity:0.95}
 .carousel-arrow{
   position:absolute;
   top:50%;
@@ -549,30 +493,10 @@ input:focus,textarea:focus,select:focus{
 }
 .carousel-arrow.prev{left:8px}
 .carousel-arrow.next{right:8px}
-.carousel-dots{
-  position:absolute;
-  bottom:8px;
-  right:12px;
-  z-index:3;
-  display:flex;
-  gap:5px;
-}
-.carousel-dot{
-  width:7px;
-  height:7px;
-  border-radius:999px;
-  border:0;
-  padding:0;
-  margin:0;
-  background:rgba(255,255,255,0.45);
-  cursor:pointer;
-}
-.carousel-dot.active{
-  width:18px;
-  background:var(--orange-accent);
-}
+.carousel-dots{position:absolute;bottom:8px;right:12px;z-index:3;display:flex;gap:5px}
+.carousel-dot{width:7px;height:7px;border-radius:999px;border:0;padding:0;margin:0;background:rgba(255,255,255,0.45);cursor:pointer}
+.carousel-dot.active{width:18px;background:var(--orange-accent)}
 
-/* COMPACT RUNNING TICKER STRIP FOR TRUST BADGES */
 .running-marquee-box{
   position:relative;
   overflow:hidden;
@@ -583,8 +507,7 @@ input:focus,textarea:focus,select:focus{
   margin-bottom:8px;
   padding:6px 0;
 }
-.running-marquee-box::before,
-.running-marquee-box::after{
+.running-marquee-box::before,.running-marquee-box::after{
   content:"";
   position:absolute;
   top:0;
@@ -593,14 +516,8 @@ input:focus,textarea:focus,select:focus{
   z-index:2;
   pointer-events:none;
 }
-.running-marquee-box::before{
-  left:0;
-  background:linear-gradient(90deg,#ffffff 0%,rgba(255,255,255,0) 100%);
-}
-.running-marquee-box::after{
-  right:0;
-  background:linear-gradient(270deg,#ffffff 0%,rgba(255,255,255,0) 100%);
-}
+.running-marquee-box::before{left:0;background:linear-gradient(90deg,#ffffff 0%,rgba(255,255,255,0) 100%)}
+.running-marquee-box::after{right:0;background:linear-gradient(270deg,#ffffff 0%,rgba(255,255,255,0) 100%)}
 .running-marquee-track{
   display:flex;
   align-items:center;
@@ -609,14 +526,11 @@ input:focus,textarea:focus,select:focus{
   padding-left:8px;
   animation:marqueeScroll 22s linear infinite;
 }
-.running-marquee-box:hover .running-marquee-track{
-  animation-play-state:paused;
-}
+.running-marquee-box:hover .running-marquee-track{animation-play-state:paused}
 @keyframes marqueeScroll{
   0%{transform:translateX(0)}
   100%{transform:translateX(-50%)}
 }
-
 .trust-run-pill{
   display:inline-flex;
   align-items:center;
@@ -678,7 +592,8 @@ input:focus,textarea:focus,select:focus{
   border-radius:999px;
   font-size:12px;
   font-weight:800;
-  margin-top:6px;
+  margin-top:8px;
+  margin-right:6px;
 }
 .map-btn-row{
   display:flex;
@@ -687,11 +602,7 @@ input:focus,textarea:focus,select:focus{
   flex-wrap:wrap;
   margin-top:8px;
 }
-.map-btn-row button{
-  margin:0;
-  font-size:13px;
-  padding:9px 14px;
-}
+.map-btn-row button{margin:0;font-size:13px;padding:9px 14px}
 .gmap-link-btn{
   display:inline-flex;
   align-items:center;
@@ -705,10 +616,7 @@ input:focus,textarea:focus,select:focus{
   font-size:13px;
   font-weight:700;
 }
-.gmap-link-btn:hover{
-  background:var(--green-soft);
-  border-color:var(--green-main);
-}
+.gmap-link-btn:hover{background:var(--green-soft);border-color:var(--green-main)}
 .pin-status-badge{
   margin-top:9px;
   padding:9px 12px;
@@ -719,24 +627,9 @@ input:focus,textarea:focus,select:focus{
   border:1px solid #d5e8dc;
   color:var(--text-muted);
 }
-.pin-status-badge.ok{
-  background:var(--green-soft);
-  border-color:#9ed0b0;
-  color:#135b31;
-  font-weight:600;
-}
-.pin-status-badge.warn{
-  background:#fff8eb;
-  border-color:#f3d19e;
-  color:#9c5900;
-  font-weight:600;
-}
-.pin-status-badge.err{
-  background:#fdeaea;
-  border-color:#f5c2c2;
-  color:#a82020;
-  font-weight:600;
-}
+.pin-status-badge.ok{background:var(--green-soft);border-color:#9ed0b0;color:#135b31;font-weight:600}
+.pin-status-badge.warn{background:#fff8eb;border-color:#f3d19e;color:#9c5900;font-weight:600}
+.pin-status-badge.err{background:#fdeaea;border-color:#f5c2c2;color:#a82020;font-weight:700}
 .map-picker-wrap{
   margin-top:10px;
   border-radius:12px;
@@ -744,12 +637,7 @@ input:focus,textarea:focus,select:focus{
   border:1.5px solid #c6dacd;
   background:#eaf4ee;
 }
-.map-picker-wrap iframe{
-  width:100%;
-  height:210px;
-  border:0;
-  display:block;
-}
+.map-picker-wrap iframe{width:100%;height:210px;border:0;display:block}
 .order-map-link{
   display:inline-flex;
   align-items:center;
@@ -764,9 +652,7 @@ input:focus,textarea:focus,select:focus{
   font-size:13px;
   text-decoration:none;
 }
-.order-map-link:hover{
-  background:#d6efe0;
-}
+.order-map-link:hover{background:#d6efe0}
 
 .img-upload-box{
   background:#f6fbf8;
@@ -776,15 +662,8 @@ input:focus,textarea:focus,select:focus{
   max-width:480px;
   margin:8px 0 12px;
 }
-.img-upload-box label.upload-title{
-  display:block;
-  font-size:13px;
-  font-weight:700;
-  color:var(--green-dark);
-  margin-bottom:4px;
-}
-#productImagePreview,
-#staffProdImagePreview{
+.img-upload-box label.upload-title{display:block;font-size:13px;font-weight:700;color:var(--green-dark);margin-bottom:4px}
+#productImagePreview,#staffProdImagePreview{
   display:none;
   width:136px;
   height:102px;
@@ -795,13 +674,7 @@ input:focus,textarea:focus,select:focus{
   background:#fff;
 }
 
-.shop-toolbar{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  flex-wrap:wrap;
-  margin-bottom:8px;
-}
+.shop-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .shop-toolbar input{
   margin:0;
   flex:1 1 220px;
@@ -821,24 +694,9 @@ input:focus,textarea:focus,select:focus{
 }
 .hidden{display:none !important}
 
-/* RESPONSIVE PRODUCT GRID: 4 COLS (MOBILE), 8 COLS (TABLET), 12 COLS (DESKTOP) */
-.product-grid{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:6px;
-}
-@media (min-width:640px){
-  .product-grid{
-    grid-template-columns:repeat(8,minmax(0,1fr));
-    gap:8px;
-  }
-}
-@media (min-width:1024px){
-  .product-grid{
-    grid-template-columns:repeat(12,minmax(0,1fr));
-    gap:10px;
-  }
-}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media (min-width:640px){.product-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}}
+@media (min-width:1024px){.product-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}}
 
 .product{
   background:var(--surface);
@@ -855,17 +713,8 @@ input:focus,textarea:focus,select:focus{
   overflow:hidden;
   min-width:0;
 }
-@media (min-width:1024px){
-  .product{
-    padding:7px;
-    border-radius:11px;
-  }
-}
-.product:hover{
-  transform:translateY(-2px);
-  box-shadow:var(--shadow-md);
-  border-color:#9dd4b3;
-}
+@media (min-width:1024px){.product{padding:7px;border-radius:11px}}
+.product:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:#9dd4b3}
 .product::before{
   content:"FRESH";
   position:absolute;
@@ -880,20 +729,9 @@ input:focus,textarea:focus,select:focus{
   border-radius:999px;
   z-index:2;
 }
-.product img{
-  width:100%;
-  height:54px;
-  object-fit:cover;
-  border-radius:7px;
-  margin-bottom:4px;
-  background:#f1f7f3;
-}
-@media (min-width:640px){
-  .product img{height:60px}
-}
-@media (min-width:1024px){
-  .product img{height:66px}
-}
+.product img{width:100%;height:54px;object-fit:cover;border-radius:7px;margin-bottom:4px;background:#f1f7f3}
+@media (min-width:640px){.product img{height:60px}}
+@media (min-width:1024px){.product img{height:66px}}
 .product-placeholder{
   width:100%;
   height:54px;
@@ -908,23 +746,12 @@ input:focus,textarea:focus,select:focus{
   gap:1px;
   color:var(--green-dark);
 }
-@media (min-width:640px){
-  .product-placeholder{height:60px}
-}
-@media (min-width:1024px){
-  .product-placeholder{height:66px}
-}
+@media (min-width:640px){.product-placeholder{height:60px}}
+@media (min-width:1024px){.product-placeholder{height:66px}}
 .product-placeholder .ph-icon{font-size:16px;line-height:1}
 .product-placeholder .ph-cat{font-size:7px;font-weight:800;text-transform:uppercase;letter-spacing:0.3px;color:var(--text-muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
 
-.product-meta-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:2px;
-  flex-wrap:wrap;
-  margin-bottom:1px;
-}
+.product-meta-top{display:flex;align-items:center;justify-content:space-between;gap:2px;flex-wrap:wrap;margin-bottom:1px}
 .product h3{
   margin:1px 0 2px;
   font-size:10px;
@@ -937,31 +764,11 @@ input:focus,textarea:focus,select:focus{
   -webkit-box-orient:vertical;
   overflow:hidden;
 }
-@media (min-width:1024px){
-  .product h3{font-size:10.5px}
-}
-.price{
-  font-size:11.5px;
-  font-weight:900;
-  color:var(--green-dark);
-  margin:1px 0;
-  letter-spacing:-0.2px;
-}
-@media (min-width:1024px){
-  .price{font-size:12px}
-}
-.stock-text{
-  font-size:8px;
-  font-weight:700;
-  margin:1px 0 5px;
-  line-height:1.15;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-@media (min-width:1024px){
-  .stock-text{font-size:8.5px}
-}
+@media (min-width:1024px){.product h3{font-size:10.5px}}
+.price{font-size:11.5px;font-weight:900;color:var(--green-dark);margin:1px 0;letter-spacing:-0.2px}
+@media (min-width:1024px){.price{font-size:12px}}
+.stock-text{font-size:8px;font-weight:700;margin:1px 0 5px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:1024px){.stock-text{font-size:8.5px}}
 .stock-ok{color:#15803d}
 .stock-low{color:#c96500}
 .stock-out{color:#b52b2b}
@@ -979,12 +786,7 @@ input:focus,textarea:focus,select:focus{
   overflow:hidden;
   text-overflow:ellipsis;
 }
-@media (min-width:1024px){
-  .product .add-btn{
-    padding:5px 4px;
-    font-size:9px;
-  }
-}
+@media (min-width:1024px){.product .add-btn{padding:5px 4px;font-size:9px}}
 .card-stepper{
   display:flex;
   align-items:center;
@@ -995,19 +797,8 @@ input:focus,textarea:focus,select:focus{
   border-radius:6px;
   padding:1px 2px;
 }
-.card-stepper button{
-  margin:0;
-  padding:2px 4px;
-  border-radius:4px;
-  font-size:9px;
-  line-height:1;
-}
-.card-stepper .step-qty{
-  font-weight:900;
-  color:var(--green-dark);
-  font-size:8px;
-  white-space:nowrap;
-}
+.card-stepper button{margin:0;padding:2px 4px;border-radius:4px;font-size:9px;line-height:1}
+.card-stepper .step-qty{font-weight:900;color:var(--green-dark);font-size:8px;white-space:nowrap}
 
 .cat-tag{
   display:inline-block;
@@ -1023,17 +814,8 @@ input:focus,textarea:focus,select:focus{
   text-overflow:ellipsis;
   white-space:nowrap;
 }
-.cat-bar{
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  margin:8px 0 12px;
-}
-.cat-bar button{
-  border-radius:999px;
-  padding:6px 12px;
-  font-size:12px;
-}
+.cat-bar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.cat-bar button{border-radius:999px;padding:6px 12px;font-size:12px}
 
 .danger{background:linear-gradient(135deg,#dc2626 0%,#991b1b 100%)}
 .small{font-size:12.5px;color:var(--text-muted)}
@@ -1133,13 +915,7 @@ input:focus,textarea:focus,select:focus{
   flex-wrap:wrap;
   margin-top:10px;
 }
-.order-controls-row select{
-  width:auto;
-  min-width:190px;
-  margin:0;
-  padding:8px 11px;
-  font-size:13px;
-}
+.order-controls-row select{width:auto;min-width:190px;margin:0;padding:8px 11px;font-size:13px}
 
 .quick-demo-box{
   background:#f4faf6;
@@ -1150,49 +926,13 @@ input:focus,textarea:focus,select:focus{
   max-width:480px;
 }
 
-.staff-grid-2{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:18px;
-  align-items:start;
-}
-.data-table-wrap{
-  overflow-x:auto;
-}
-.data-table{
-  width:100%;
-  border-collapse:collapse;
-  font-size:13.5px;
-  margin-top:8px;
-}
-.data-table th,.data-table td{
-  padding:9px 10px;
-  border-bottom:1px solid var(--border-soft);
-  text-align:left;
-  vertical-align:middle;
-}
-.data-table th{
-  background:#f4faf6;
-  color:var(--green-dark);
-  font-size:12px;
-  text-transform:uppercase;
-}
-.role-tag-manager{
-  background:var(--sky-soft);
-  color:var(--sky-dark);
-  padding:3px 9px;
-  border-radius:999px;
-  font-size:11.5px;
-  font-weight:800;
-}
-.role-tag-delivery{
-  background:#fef3c7;
-  color:#b45309;
-  padding:3px 9px;
-  border-radius:999px;
-  font-size:11.5px;
-  font-weight:800;
-}
+.staff-grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;align-items:start}
+.data-table-wrap{overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.data-table th,.data-table td{padding:9px 10px;border-bottom:1px solid var(--border-soft);text-align:left;vertical-align:middle}
+.data-table th{background:#f4faf6;color:var(--green-dark);font-size:12px;text-transform:uppercase}
+.role-tag-manager{background:var(--sky-soft);color:var(--sky-dark);padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800}
+.role-tag-delivery{background:#fef3c7;color:#b45309;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800}
 
 #toastBanner{
   position:fixed;
@@ -1213,13 +953,8 @@ input:focus,textarea:focus,select:focus{
   transition:opacity 0.22s ease,transform 0.22s ease;
   max-width:340px;
 }
-#toastBanner.show{
-  opacity:1;
-  transform:translateY(0);
-}
-@media (min-width:861px){
-  #toastBanner{bottom:24px}
-}
+#toastBanner.show{opacity:1;transform:translateY(0)}
+@media (min-width:861px){#toastBanner{bottom:24px}}
 
 #billModalBackdrop{
   position:fixed;
@@ -1303,11 +1038,10 @@ input:focus,textarea:focus,select:focus{
     </div>
     <div class="header-right-cluster">
       <div id="firebaseSyncStatus" class="sync-pill offline">&#9203; Local Cache Mode</div>
-      <div class="header-pill">&#9989; Multi-City Stores &bull; 5 km Radius</div>
+      <div class="header-pill" id="headerRadiusPill">&#9989; 5 km Store Radius</div>
     </div>
   </div>
 
-  <!-- FRESH GROCERY PRODUCTS BANNER MERGED INTO COMPACT HEADER -->
   <div class="merged-products-banner" aria-label="Fresh Grocery Products Banner">
     <div class="merged-prod-title-group">
       <h2>Fresh Grocery Products</h2>
@@ -1362,7 +1096,6 @@ input:focus,textarea:focus,select:focus{
       <div id="carouselDots" class="carousel-dots"></div>
     </div>
 
-    <!-- COMPACT RUNNING TRUST STRIP -->
     <div class="running-marquee-box" aria-label="Store Highlights Ticker">
       <div class="running-marquee-track">
         <span class="trust-run-pill"><span class="trust-run-icon">&#127806;</span>Fresh Local Fields</span>
@@ -1427,9 +1160,9 @@ input:focus,textarea:focus,select:focus{
 
       <div class="delivery-map-box">
         <div class="radius-banner" id="deliveryRadiusInfo">
-          &#128666; Nearest Store Delivery Radius Check Active (5 km)
+          &#128666; Delivery available only within 5 km of Greenleaf Store
         </div>
-        <label class="box-title">Customer Location (GPS / Map Pin / Address)</label>
+        <label class="box-title">Customer Location (Auto GPS + City + Map Pin)</label>
 
         <div class="map-btn-row">
           <button type="button" id="detectLocationBtn" onclick="detectCustomerLocation()">
@@ -1441,15 +1174,18 @@ input:focus,textarea:focus,select:focus{
         </div>
 
         <div id="detectedCityBadge" class="city-auto-badge hidden">
-          &#127961; Detected Area: <span id="detectedCityText">&mdash;</span>
+          &#127961; City: <span id="detectedCityText">&mdash;</span>
+        </div>
+        <div id="detectedDistBadge" class="city-auto-badge hidden">
+          &#128205; Distance: <span id="detectedDistanceText">&mdash;</span>
         </div>
 
         <div id="pinLocationStatus" class="pin-status-badge ok">
-          &#128205; Click <b>Get My Live Location</b> or enter your full street &amp; landmark address below.
+          &#128205; Click <b>Get My Live Location</b> to auto-fetch your city &amp; check distance from store (max 5 km).
         </div>
 
         <div class="map-picker-wrap">
-          <iframe id="checkoutMapFrame" title="Customer Live Location Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Dhanbad&z=13&output=embed"></iframe>
+          <iframe id="checkoutMapFrame" title="Customer Live Location Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=23.7957,86.4304&z=13&output=embed"></iframe>
         </div>
 
         <textarea id="customerAddress" rows="3" placeholder="House / Flat No., Street, Landmark, City &amp; Pin Code" oninput="handleAddressChange()" style="margin-top:10px;"></textarea>
@@ -1458,11 +1194,8 @@ input:focus,textarea:focus,select:focus{
         <input type="hidden" id="deliveryLat">
         <input type="hidden" id="deliveryLng">
         <input type="hidden" id="deliveryMapUrl">
-        <input type="hidden" id="deliveryAreaInfo">
         <input type="hidden" id="deliveryDistanceKm">
         <input type="hidden" id="deliveryWithinRadius" value="unknown">
-        <input type="hidden" id="matchedStoreId">
-        <input type="hidden" id="matchedStoreName">
       </div>
 
       <p><b>Payment Method: Cash on Delivery (COD)</b></p>
@@ -1521,7 +1254,7 @@ input:focus,textarea:focus,select:focus{
     <p id="customerAuthMsg" class="small"></p>
   </section>
 
-  <!-- STAFF LOGIN (MANAGER & DELIVERY STAFF) -->
+  <!-- STAFF LOGIN -->
   <section id="staffLogin" class="hidden panel">
     <h2>Staff Login (Manager &amp; Delivery Staff)</h2>
     <p class="small">Select your role and sign in with your Staff User ID and Password.</p>
@@ -1548,7 +1281,7 @@ input:focus,textarea:focus,select:focus{
     </div>
   </section>
 
-  <!-- STAFF PORTAL (MANAGER & DELIVERY STAFF WORKSPACE) -->
+  <!-- STAFF PORTAL -->
   <section id="staffPortal" class="hidden">
     <div class="panel">
       <h2 id="staffPortalHeading">Staff Portal</h2>
@@ -1574,11 +1307,26 @@ input:focus,textarea:focus,select:focus{
         <div id="managerOrdersList">Loading orders...</div>
       </div>
 
-      <!-- MANAGER: DELIVERY CHARGE -->
+      <!-- MANAGER: STORE GPS LOCATION + DELIVERY CHARGE -->
       <div id="managerDeliveryChargeBox" class="hidden" style="margin:16px 0;padding:16px;background:#f7fcf9;border:1.5px solid #cae3d4;border-radius:16px;">
+        <h3 style="margin:0 0 6px;">Manager: Store GPS Location &amp; Auto-City (5 km Radius)</h3>
+        <div class="map-btn-row">
+          <button type="button" class="warn-btn" onclick="fetchStoreGpsLocation('mgr')">&#128205; Auto-Fetch Store GPS &amp; City</button>
+        </div>
+        <input id="mgrStoreNameInput" placeholder="Store Name (e.g. Greenleaf Main Store)">
+        <div class="coord-row">
+          <input id="mgrStoreLatInput" type="number" step="any" placeholder="Latitude (e.g. 23.7957)">
+          <input id="mgrStoreLngInput" type="number" step="any" placeholder="Longitude (e.g. 86.4304)">
+        </div>
+        <input id="mgrStoreCityInput" placeholder="Auto-fetched / Store City">
+        <input id="mgrStoreAddressInput" placeholder="Store Address / Landmark">
+        <button type="button" onclick="saveStoreLocationFromStaff()">Save Store Location</button>
+        <p id="mgrStoreLocMsg" class="small"></p>
+
+        <hr style="border:0;border-top:1px solid #d5e8dc;margin:14px 0;">
         <h3 style="margin:0 0 6px;">Manager: Set Delivery Charge (&#8377;)</h3>
         <input id="managerDeliveryChargeInput" type="number" min="0" step="1" placeholder="Delivery Charge in &#8377; (e.g. 20)">
-        <button type="button" id="managerSaveDeliveryChargeBtn" onclick="saveDeliveryChargeFromInput('managerDeliveryChargeInput', 'managerDeliveryChargeMsg', 'managerSaveDeliveryChargeBtn')">Save Delivery Charge</button>
+        <button type="button" id="managerSaveDeliveryChargeBtn" onclick="saveDeliveryChargeFromInput('managerDeliveryChargeInput', 'managerDeliveryChargeMsg')">Save Delivery Charge</button>
         <p id="managerDeliveryChargeMsg" class="small"></p>
       </div>
 
@@ -1597,7 +1345,7 @@ input:focus,textarea:focus,select:focus{
         </div>
       </div>
 
-      <!-- MANAGER: ADD / EDIT PRODUCT & AVAILABILITY -->
+      <!-- MANAGER: ADD / EDIT PRODUCT -->
       <div id="staffProductFormBox" class="hidden" style="margin:16px 0;padding:16px;background:#f7fcf9;border:1.5px solid #cae3d4;border-radius:16px;">
         <h3 id="staffProdFormTitle" style="margin:0 0 6px;">Manager: Add / Edit Product &amp; Availability</h3>
         <input id="staffProdName" placeholder="Product name (e.g. Organic Spinach)">
@@ -1623,7 +1371,7 @@ input:focus,textarea:focus,select:focus{
         <button type="button" class="secondary" onclick="clearStaffProductForm()">Clear Form</button>
       </div>
 
-      <!-- SHOP PRODUCT AVAILABILITY TABLE (FOR MANAGER & DELIVERY STOCK CHECK) -->
+      <!-- SHOP PRODUCT AVAILABILITY TABLE -->
       <div id="staffProductsAvailabilityBox" style="margin-top:16px;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
           <h3 id="staffProductsHeading" style="margin:0;">Shop Product Availability &amp; Stock</h3>
@@ -1667,10 +1415,32 @@ input:focus,textarea:focus,select:focus{
       <div id="adminSalesStats" class="stats-grid">Loading stats...</div>
     </div>
 
+    <!-- STORE LOCATION GPS AUTO-FETCH PANEL -->
+    <div class="panel" id="adminStoreLocationPanel">
+      <h2>Store GPS Location, Auto-City &amp; Delivery Radius (5 km)</h2>
+      <p class="small">Automatically fetch store GPS coordinates &amp; city or enter manually. Customers within <b>5 km</b> of this location can place orders.</p>
+      <div class="map-btn-row">
+        <button type="button" class="warn-btn" onclick="fetchStoreGpsLocation('admin')">&#128205; Auto-Fetch Store GPS &amp; City</button>
+        <a id="adminStoreGmapLink" class="gmap-link-btn" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">&#128506; View Store on Google Maps</a>
+      </div>
+      <input id="adminStoreNameInput" placeholder="Store Name (e.g. Greenleaf Grocery Main Store)">
+      <div class="coord-row">
+        <input id="adminStoreLatInput" type="number" step="any" placeholder="Store Latitude">
+        <input id="adminStoreLngInput" type="number" step="any" placeholder="Store Longitude">
+      </div>
+      <input id="adminStoreCityInput" placeholder="Auto-fetched / Store City">
+      <input id="adminStoreAddressInput" placeholder="Store Address / Landmark">
+      <button type="button" onclick="saveStoreLocationFromAdmin()">Save Store Location</button>
+      <p id="adminStoreLocMsg" class="small"></p>
+      <div class="map-picker-wrap" style="max-width:480px;">
+        <iframe id="adminStoreMapFrame" title="Store Location Map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=23.7957,86.4304&z=14&output=embed"></iframe>
+      </div>
+    </div>
+
     <div class="panel" id="adminDeliveryChargePanel">
       <h2>Set Delivery Charge (&#8377;)</h2>
       <input id="adminDeliveryChargeInput" type="number" min="0" step="1" placeholder="Delivery Charge in &#8377; (e.g. 20)">
-      <button type="button" id="adminSaveDeliveryChargeBtn" onclick="saveDeliveryChargeFromInput('adminDeliveryChargeInput', 'adminDeliveryChargeMsg', 'adminSaveDeliveryChargeBtn')">Save Delivery Charge</button>
+      <button type="button" id="adminSaveDeliveryChargeBtn" onclick="saveDeliveryChargeFromInput('adminDeliveryChargeInput', 'adminDeliveryChargeMsg')">Save Delivery Charge</button>
       <p id="adminDeliveryChargeMsg" class="small"></p>
     </div>
 
@@ -1774,66 +1544,52 @@ const FIREBASE_CONFIG = {
   appId: ""
 };
 
-// Edited / Embedded GREENLEAF GROCERY logo (1000104019.png)
+const MAX_DELIVERY_RADIUS_KM = 5;
+
 const EMBEDDED_LOGO_SRC = "data:image/svg+xml;utf8," + encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
     <rect width="600" height="420" fill="#ffffff"/>
-    <!-- Speed lines behind cart -->
     <rect x="82" y="108" width="66" height="8" rx="4" fill="#15803d"/>
     <rect x="66" y="128" width="84" height="8" rx="4" fill="#15803d"/>
     <rect x="92" y="148" width="58" height="8" rx="4" fill="#15803d"/>
-    <!-- Groceries inside cart -->
     <g>
-      <!-- Greens -->
       <circle cx="235" cy="96" r="24" fill="#22c55e"/>
       <circle cx="255" cy="88" r="22" fill="#16a34a"/>
       <circle cx="218" cy="104" r="18" fill="#4ade80"/>
-      <!-- Red apple -->
       <circle cx="256" cy="118" r="19" fill="#ef4444"/>
       <path d="M256 99 Q260 90 266 93" stroke="#15803d" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <!-- Yellow pepper -->
       <rect x="282" y="96" width="26" height="34" rx="12" fill="#f59e0b"/>
       <path d="M295 96 L295 88" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/>
-      <!-- Milk carton -->
       <polygon points="315,76 352,76 352,136 315,136" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
       <polygon points="315,76 333,62 352,76" fill="#60a5fa"/>
       <rect x="352" y="76" width="16" height="60" fill="#e2e8f0"/>
       <polygon points="352,76 368,76 352,62" fill="#3b82f6"/>
       <text x="333.5" y="114" font-family="Arial, sans-serif" font-weight="900" font-size="13" fill="#1d4ed8" text-anchor="middle">MILK</text>
-      <!-- Bread baguette -->
       <ellipse cx="388" cy="108" rx="16" ry="38" transform="rotate(24 388 108)" fill="#ea580c"/>
       <path d="M380 90 L396 96 M375 104 L391 110 M370 118 L386 124" stroke="#fed7aa" stroke-width="2.5" stroke-linecap="round"/>
     </g>
-    <!-- Shopping cart frame -->
     <path d="M150 84 L176 84 L196 154 L362 154 L384 96 L184 96" fill="none" stroke="#0a3d1f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
     <polygon points="196,102 374,102 356,148 206,148" fill="#dcfce7" opacity="0.85"/>
     <line x1="202" y1="125" x2="364" y2="125" stroke="#15803d" stroke-width="4"/>
     <line x1="242" y1="102" x2="248" y2="148" stroke="#15803d" stroke-width="4"/>
     <line x1="286" y1="102" x2="290" y2="148" stroke="#15803d" stroke-width="4"/>
     <line x1="330" y1="102" x2="328" y2="148" stroke="#15803d" stroke-width="4"/>
-    <!-- Cart wheels -->
     <circle cx="218" cy="174" r="14" fill="#0a3d1f"/>
     <circle cx="218" cy="174" r="6" fill="#ffffff"/>
     <circle cx="342" cy="174" r="14" fill="#0a3d1f"/>
     <circle cx="342" cy="174" r="6" fill="#ffffff"/>
-    <!-- Swooshing leaf on right -->
     <path d="M362 174 C410 174 452 132 456 68 C406 86 376 126 362 174 Z" fill="#16a34a"/>
     <path d="M366 171 C402 142 428 110 452 74" fill="none" stroke="#dcfce7" stroke-width="3" stroke-linecap="round"/>
     <path d="M140 176 C220 212 335 210 416 168 C332 198 222 198 140 176 Z" fill="#0a3d1f"/>
-    <!-- GREENLEAF text -->
     <text x="300" y="254" font-family="'Arial Black', Impact, sans-serif" font-weight="900" font-size="56" text-anchor="middle" letter-spacing="1">
       <tspan fill="#0a3d1f">GREEN</tspan><tspan fill="#65a30d">LEAF</tspan>
     </text>
-    <!-- Leaf inside G -->
     <path d="M58 238 C68 220 92 218 104 224 C90 238 74 244 58 238 Z" fill="#22c55e"/>
-    <!-- GROCERY orange pill -->
     <rect x="96" y="270" width="408" height="54" rx="27" fill="#f97316"/>
     <line x1="124" y1="297" x2="176" y2="297" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
     <text x="300" y="309" font-family="Arial, sans-serif" font-weight="900" font-size="34" fill="#ffffff" text-anchor="middle" letter-spacing="7">GROCERY</text>
     <line x1="424" y1="297" x2="476" y2="297" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
-    <!-- Tagline -->
     <text x="300" y="358" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="27" fill="#0a3d1f" text-anchor="middle">Freshness at Your Doorstep</text>
-    <!-- Bottom green swoosh -->
     <path d="M160 388 C250 370 350 370 440 388 C350 378 250 378 160 388 Z" fill="#65a30d"/>
   </svg>`
 );
@@ -1852,6 +1608,15 @@ const STORAGE_KEYS = {
   settings: "gl_settings_v1",
   session: "gl_session_v1",
   cart: "gl_cart_v1"
+};
+
+const DEFAULT_STORE = {
+  name: "Greenleaf Grocery Store",
+  lat: 23.7957,
+  lng: 86.4304,
+  city: "Dhanbad",
+  address: "Main Store Location",
+  radiusKm: MAX_DELIVERY_RADIUS_KM
 };
 
 const DEFAULT_PRODUCTS = [
@@ -1879,11 +1644,11 @@ const DEFAULT_ORDERS = [
     id: "GL1001",
     customerName: "Ananya Sharma",
     customerMobile: "9876543210",
-    address: "Flat 302, Green Residency, Main Road, Ranchi",
-    city: "Ranchi",
-    lat: 23.3441,
-    lng: 85.3096,
-    mapUrl: "https://www.google.com/maps?q=23.3441,85.3096",
+    address: "Flat 302, Green Residency, Main Road",
+    city: "Dhanbad",
+    lat: 23.798,
+    lng: 86.433,
+    mapUrl: "https://www.google.com/maps?q=23.798,86.433",
     assignedRider: "del1",
     status: "Out for Delivery",
     items: [
@@ -1895,48 +1660,6 @@ const DEFAULT_ORDERS = [
     total: 402,
     createdAt: "Today, 09:15 AM",
     sortTs: 1733640900000
-  },
-  {
-    id: "GL1002",
-    customerName: "Siddharth Verma",
-    customerMobile: "9123456780",
-    address: "House 14, Circular Road, Lalpur, Ranchi",
-    city: "Ranchi",
-    lat: 23.3701,
-    lng: 85.3312,
-    mapUrl: "https://www.google.com/maps?q=23.3701,85.3312",
-    assignedRider: "del1",
-    status: "Order Placed",
-    items: [
-      { id: "p5", name: "Aged Basmati Rice (5 kg)", price: 490, qty: 1 },
-      { id: "p2", name: "Fresh Farm Tomatoes (1 kg)", price: 48, qty: 2 }
-    ],
-    subtotal: 586,
-    deliveryCharge: 0,
-    total: 586,
-    createdAt: "Today, 10:05 AM",
-    sortTs: 1733643900000
-  },
-  {
-    id: "GL1003",
-    customerName: "Priya Nair",
-    customerMobile: "9988776655",
-    address: "Plot 22, Harmu Housing Colony, Ranchi",
-    city: "Ranchi",
-    lat: 23.3568,
-    lng: 85.3142,
-    mapUrl: "https://www.google.com/maps?q=23.3568,85.3142",
-    assignedRider: "del1",
-    status: "Delivered",
-    items: [
-      { id: "p7", name: "Paneer Fresh Malai (250 g)", price: 95, qty: 2 },
-      { id: "p6", name: "Nagpur Oranges (1 kg)", price: 110, qty: 1 }
-    ],
-    subtotal: 300,
-    deliveryCharge: 20,
-    total: 320,
-    createdAt: "Today, 08:20 AM",
-    sortTs: 1733637600000
   }
 ];
 
@@ -1944,13 +1667,13 @@ const SLIDES = [
   {
     pill: "DAWN HARVEST",
     title: "Crisp Veggies & Orchard Fruits",
-    desc: "Picked fresh and stocked daily so your kitchen always gets peak quality.",
+    desc: "Picked fresh and stocked daily within our 5 km local delivery zone.",
     bg: "linear-gradient(120deg, #14532d 0%, #166534 55%, #ea580c 100%)"
   },
   {
-    pill: "LIVE STOCK CONTROL",
-    title: "Real-Time Shop Availability",
-    desc: "Managers can toggle availability, adjust stock counts, and manage orders in one place.",
+    pill: "5 KM FAST ZONE",
+    title: "GPS + Auto-City Store Radius",
+    desc: "Automatic city detection & 5 km radius verification for fast doorstep delivery.",
     bg: "linear-gradient(120deg, #064e3b 0%, #15803d 60%, #d97706 100%)"
   },
   {
@@ -1974,7 +1697,7 @@ let isFirebaseConnected = false;
 let products = [];
 let orders = [];
 let staffAccounts = [];
-let settings = { deliveryCharge: 20, freeDeliveryMin: 500 };
+let settings = { deliveryCharge: 20, freeDeliveryMin: 500, store: structuredClone(DEFAULT_STORE) };
 let cart = [];
 let currentUser = null;
 let currentSlide = 0;
@@ -1985,6 +1708,177 @@ let editingStaffProdId = null;
 let editingAdminProdId = null;
 let lastBillHtml = "";
 let customerAuthMode = "login";
+
+/* AUTOMATIC CITY FETCH VIA REVERSE GEOCODING */
+async function reverseGeocodeCity(lat, lng) {
+  try {
+    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=12&addressdetails=1`;
+    const res = await fetch(url, { headers: { "Accept": "application/json" } });
+    if (!res.ok) throw new Error("Reverse geocode failed");
+    const data = await res.json();
+    const addr = data.address || {};
+    const city =
+      addr.city ||
+      addr.town ||
+      addr.municipality ||
+      addr.county ||
+      addr.state_district ||
+      addr.village ||
+      addr.suburb ||
+      "";
+    const locality = addr.suburb || addr.neighbourhood || addr.road || "";
+    const displayName = data.display_name || "";
+    return { city: String(city).trim(), locality: String(locality).trim(), displayName };
+  } catch (_) {
+    return { city: "", locality: "", displayName: "" };
+  }
+}
+
+/* HAVERSINE DISTANCE IN KM */
+function calculateDistanceKm(lat1, lon1, lat2, lon2) {
+  const toRad = deg => (deg * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(Number(lat2) - Number(lat1));
+  const dLon = toRad(Number(lon2) - Number(lon1));
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(Number(lat1))) * Math.cos(toRad(Number(lat2))) *
+    Math.sin(dLon / 2) * Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return R * c;
+}
+
+function getStoreLocation() {
+  return Object.assign({}, DEFAULT_STORE, settings?.store || {});
+}
+
+function syncStoreLocationUi() {
+  const store = getStoreLocation();
+  const radius = Number(store.radiusKm || MAX_DELIVERY_RADIUS_KM);
+  const cityLabel = store.city ? ` (${store.city})` : "";
+  document.getElementById("headerRadiusPill").innerHTML = `&#9989; ${escapeHtml(store.name)}${escapeHtml(cityLabel)} &bull; ${radius} km`;
+  document.getElementById("deliveryRadiusInfo").innerHTML =
+    `&#128666; Delivery strictly available within <b>${radius} km</b> of <b>${escapeHtml(store.name)}</b>${store.city ? ` (<b>${escapeHtml(store.city)}</b>)` : ""}`;
+
+  const storeMapUrl = `https://www.google.com/maps?q=${store.lat},${store.lng}`;
+  const adminMapLink = document.getElementById("adminStoreGmapLink");
+  const adminMapFrame = document.getElementById("adminStoreMapFrame");
+  if (adminMapLink) adminMapLink.href = storeMapUrl;
+  if (adminMapFrame) adminMapFrame.src = `https://maps.google.com/maps?q=${store.lat},${store.lng}&z=14&output=embed`;
+
+  const admName = document.getElementById("adminStoreNameInput");
+  const admLat = document.getElementById("adminStoreLatInput");
+  const admLng = document.getElementById("adminStoreLngInput");
+  const admCity = document.getElementById("adminStoreCityInput");
+  const admAddr = document.getElementById("adminStoreAddressInput");
+  if (admName && !document.activeElement?.id?.startsWith("adminStore")) {
+    admName.value = store.name || "";
+    admLat.value = store.lat ?? "";
+    admLng.value = store.lng ?? "";
+    if (admCity) admCity.value = store.city || "";
+    admAddr.value = store.address || "";
+  }
+
+  const mgrName = document.getElementById("mgrStoreNameInput");
+  const mgrLat = document.getElementById("mgrStoreLatInput");
+  const mgrLng = document.getElementById("mgrStoreLngInput");
+  const mgrCity = document.getElementById("mgrStoreCityInput");
+  const mgrAddr = document.getElementById("mgrStoreAddressInput");
+  if (mgrName && !document.activeElement?.id?.startsWith("mgrStore")) {
+    mgrName.value = store.name || "";
+    mgrLat.value = store.lat ?? "";
+    mgrLng.value = store.lng ?? "";
+    if (mgrCity) mgrCity.value = store.city || "";
+    mgrAddr.value = store.address || "";
+  }
+}
+
+function fetchStoreGpsLocation(source) {
+  const msgEl = document.getElementById(source === "admin" ? "adminStoreLocMsg" : "mgrStoreLocMsg");
+  if (!navigator.geolocation) {
+    if (msgEl) msgEl.innerHTML = `<span style="color:#b52b2b;font-weight:700;">GPS not supported on this device/browser.</span>`;
+    return;
+  }
+  if (msgEl) msgEl.innerHTML = `<span style="color:#0369a1;font-weight:700;">Fetching live Store GPS &amp; City...</span>`;
+
+  navigator.geolocation.getCurrentPosition(
+    async pos => {
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lng = Number(pos.coords.longitude.toFixed(6));
+      const geo = await reverseGeocodeCity(lat, lng);
+
+      if (source === "admin") {
+        document.getElementById("adminStoreLatInput").value = lat;
+        document.getElementById("adminStoreLngInput").value = lng;
+        if (geo.city) document.getElementById("adminStoreCityInput").value = geo.city;
+        if (geo.displayName && !document.getElementById("adminStoreAddressInput").value.trim()) {
+          document.getElementById("adminStoreAddressInput").value = geo.displayName;
+        }
+        document.getElementById("adminStoreMapFrame").src = `https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
+        document.getElementById("adminStoreGmapLink").href = `https://www.google.com/maps?q=${lat},${lng}`;
+      } else {
+        document.getElementById("mgrStoreLatInput").value = lat;
+        document.getElementById("mgrStoreLngInput").value = lng;
+        if (geo.city) document.getElementById("mgrStoreCityInput").value = geo.city;
+        if (geo.displayName && !document.getElementById("mgrStoreAddressInput").value.trim()) {
+          document.getElementById("mgrStoreAddressInput").value = geo.displayName;
+        }
+      }
+
+      const cityMsg = geo.city ? ` • City: <b>${escapeHtml(geo.city)}</b>` : "";
+      if (msgEl) {
+        msgEl.innerHTML = `<span style="color:#15803d;font-weight:700;">GPS fetched (${lat}, ${lng})${cityMsg}. Click "Save Store Location" to apply.</span>`;
+      }
+      showToast(geo.city ? `Store GPS & City (${geo.city}) fetched!` : `Store GPS fetched: ${lat}, ${lng}`);
+    },
+    () => {
+      if (msgEl) {
+        msgEl.innerHTML = `<span style="color:#b52b2b;font-weight:700;">Could not fetch Store GPS. Allow location permission or enter manually.</span>`;
+      }
+    },
+    { enableHighAccuracy: true, timeout: 10000 }
+  );
+}
+
+async function saveStoreLocationFromAdmin() {
+  const name = (document.getElementById("adminStoreNameInput").value || "").trim() || DEFAULT_STORE.name;
+  const lat = Number(document.getElementById("adminStoreLatInput").value);
+  const lng = Number(document.getElementById("adminStoreLngInput").value);
+  const city = (document.getElementById("adminStoreCityInput").value || "").trim();
+  const address = (document.getElementById("adminStoreAddressInput").value || "").trim();
+  const msgEl = document.getElementById("adminStoreLocMsg");
+
+  if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+    msgEl.innerHTML = `<span style="color:#b52b2b;font-weight:700;">Please enter valid Store Latitude and Longitude (or use Auto-Fetch Store GPS).</span>`;
+    return;
+  }
+
+  settings.store = { name, lat, lng, city, address, radiusKm: MAX_DELIVERY_RADIUS_KM };
+  await saveSettingsRemote();
+  syncStoreLocationUi();
+  msgEl.innerHTML = `<span style="color:#15803d;font-weight:700;">Store location saved${city ? ` (${escapeHtml(city)})` : ""} — 5 km delivery radius active!</span>`;
+  showToast("Store location saved!");
+}
+
+async function saveStoreLocationFromStaff() {
+  const name = (document.getElementById("mgrStoreNameInput").value || "").trim() || DEFAULT_STORE.name;
+  const lat = Number(document.getElementById("mgrStoreLatInput").value);
+  const lng = Number(document.getElementById("mgrStoreLngInput").value);
+  const city = (document.getElementById("mgrStoreCityInput").value || "").trim();
+  const address = (document.getElementById("mgrStoreAddressInput").value || "").trim();
+  const msgEl = document.getElementById("mgrStoreLocMsg");
+
+  if (isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+    msgEl.innerHTML = `<span style="color:#b52b2b;font-weight:700;">Please enter valid Store Latitude and Longitude (or use Auto-Fetch Store GPS).</span>`;
+    return;
+  }
+
+  settings.store = { name, lat, lng, city, address, radiusKm: MAX_DELIVERY_RADIUS_KM };
+  await saveSettingsRemote();
+  syncStoreLocationUi();
+  msgEl.innerHTML = `<span style="color:#15803d;font-weight:700;">Store location saved${city ? ` (${escapeHtml(city)})` : ""} — 5 km radius active!</span>`;
+  showToast("Store location updated!");
+}
 
 function getRoleType() {
   if (!currentUser) return "guest";
@@ -2038,13 +1932,19 @@ function loadLocalCache() {
     products = JSON.parse(localStorage.getItem(STORAGE_KEYS.products)) || structuredClone(DEFAULT_PRODUCTS);
     orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders)) || structuredClone(DEFAULT_ORDERS);
     staffAccounts = JSON.parse(localStorage.getItem(STORAGE_KEYS.staff)) || structuredClone(DEFAULT_STAFF);
-    settings = Object.assign({ deliveryCharge: 20, freeDeliveryMin: 500 }, JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || "{}"));
+    const savedSettings = JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || "{}");
+    settings = Object.assign(
+      { deliveryCharge: 20, freeDeliveryMin: 500, store: structuredClone(DEFAULT_STORE) },
+      savedSettings,
+      { store: Object.assign(structuredClone(DEFAULT_STORE), savedSettings.store || {}) }
+    );
     cart = JSON.parse(localStorage.getItem(STORAGE_KEYS.cart)) || [];
     currentUser = JSON.parse(localStorage.getItem(STORAGE_KEYS.session) || "null");
   } catch (_) {
     products = structuredClone(DEFAULT_PRODUCTS);
     orders = structuredClone(DEFAULT_ORDERS);
     staffAccounts = structuredClone(DEFAULT_STAFF);
+    settings = { deliveryCharge: 20, freeDeliveryMin: 500, store: structuredClone(DEFAULT_STORE) };
     cart = [];
     currentUser = null;
   }
@@ -2074,7 +1974,6 @@ async function upsertProductRemote(prod) {
     await setDoc(doc(db, "gl_products", prod.id), prod, { merge: true });
   } catch (err) {
     console.error("Firestore product write failed:", err);
-    showToast("Saved locally; check Firestore permissions.");
   }
 }
 
@@ -2095,7 +1994,6 @@ async function upsertOrderRemote(order) {
     await setDoc(doc(db, "gl_orders", order.id), order, { merge: true });
   } catch (err) {
     console.error("Firestore order write failed:", err);
-    showToast("Saved locally; check Firestore permissions.");
   }
 }
 
@@ -2135,36 +2033,17 @@ async function seedDefaultCollectionsIfEmpty() {
     getDocs(collection(db, "gl_orders")),
     getDocs(collection(db, "gl_staff"))
   ]);
-
   const batch = writeBatch(db);
   let hasBatchWrites = false;
-
-  if (prodSnap.empty) {
-    DEFAULT_PRODUCTS.forEach(p => {
-      batch.set(doc(db, "gl_products", p.id), p);
-    });
-    hasBatchWrites = true;
-  }
-  if (ordSnap.empty) {
-    DEFAULT_ORDERS.forEach(o => {
-      batch.set(doc(db, "gl_orders", o.id), o);
-    });
-    hasBatchWrites = true;
-  }
-  if (staffSnap.empty) {
-    DEFAULT_STAFF.forEach(s => {
-      batch.set(doc(db, "gl_staff", s.id), s);
-    });
-    hasBatchWrites = true;
-  }
-
-  if (hasBatchWrites) {
-    await batch.commit();
-  }
+  if (prodSnap.empty) { DEFAULT_PRODUCTS.forEach(p => batch.set(doc(db, "gl_products", p.id), p)); hasBatchWrites = true; }
+  if (ordSnap.empty) { DEFAULT_ORDERS.forEach(o => batch.set(doc(db, "gl_orders", o.id), o)); hasBatchWrites = true; }
+  if (staffSnap.empty) { DEFAULT_STAFF.forEach(s => batch.set(doc(db, "gl_staff", s.id), s)); hasBatchWrites = true; }
+  if (hasBatchWrites) await batch.commit();
   await setDoc(doc(db, "gl_settings", "store"), settings, { merge: true });
 }
 
 function rerenderActiveViews() {
+  syncStoreLocationUi();
   renderProducts();
   if (!document.getElementById("cart").classList.contains("hidden")) renderCart();
   if (!document.getElementById("myOrders").classList.contains("hidden")) renderCustomerOrders();
@@ -2178,53 +2057,37 @@ async function initFirebaseSync() {
     updateSyncPill(false, "Local Cache (Add Firebase Config)");
     return;
   }
-
   try {
     const app = getApps().length ? getApps()[0] : initializeApp(FIREBASE_CONFIG);
     db = getFirestore(app);
     isFirebaseConnected = true;
     updateSyncPill(true, "Firebase Live Sync");
-
     await seedDefaultCollectionsIfEmpty();
 
     onSnapshot(collection(db, "gl_products"), snap => {
       const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      if (list.length) {
-        products = list;
-        localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
-        rerenderActiveViews();
-      }
+      if (list.length) { products = list; localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products)); rerenderActiveViews(); }
     });
-
     onSnapshot(collection(db, "gl_orders"), snap => {
       const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       list.sort((a, b) => (b.sortTs || 0) - (a.sortTs || 0));
-      if (list.length) {
-        orders = list;
-        localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
-        rerenderActiveViews();
-      }
+      if (list.length) { orders = list; localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders)); rerenderActiveViews(); }
     });
-
     onSnapshot(collection(db, "gl_staff"), snap => {
       const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      if (list.length) {
-        staffAccounts = list;
-        localStorage.setItem(STORAGE_KEYS.staff, JSON.stringify(staffAccounts));
-        rerenderActiveViews();
-      }
+      if (list.length) { staffAccounts = list; localStorage.setItem(STORAGE_KEYS.staff, JSON.stringify(staffAccounts)); rerenderActiveViews(); }
     });
-
     onSnapshot(doc(db, "gl_settings", "store"), snap => {
       if (snap.exists()) {
-        settings = Object.assign({ deliveryCharge: 20, freeDeliveryMin: 500 }, snap.data());
+        const d = snap.data();
+        settings = Object.assign({ deliveryCharge: 20, freeDeliveryMin: 500, store: structuredClone(DEFAULT_STORE) }, d, { store: Object.assign(structuredClone(DEFAULT_STORE), d.store || {}) });
         localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
         syncDeliveryOfferLabels();
         rerenderActiveViews();
       }
     });
   } catch (err) {
-    console.error("Firebase initialization failed:", err);
+    console.error("Firebase init failed:", err);
     isFirebaseConnected = false;
     updateSyncPill(false, "Offline / Local Fallback");
   }
@@ -2245,22 +2108,9 @@ function showToast(msg) {
 function showSection(id) {
   const role = getRoleType();
   let target = id;
-
   if (!isSectionAllowedForRole(id, role)) {
-    if (role === "customer" && (id === "staffLogin" || id === "adminLogin" || id === "staffPortal" || id === "adminPanel")) {
-      showToast("Customer session active: Staff & Admin login/data hidden.");
-      target = "shop";
-    } else if (role === "staff" && (id === "customerAuth" || id === "staffLogin" || id === "adminLogin" || id === "adminPanel")) {
-      showToast("Staff session active: Customer & Admin panels hidden.");
-      target = "staffPortal";
-    } else if (role === "admin" && (id === "customerAuth" || id === "staffLogin" || id === "adminLogin" || id === "staffPortal")) {
-      showToast("Admin session active: Customer & Staff panels hidden.");
-      target = "adminPanel";
-    } else {
-      target = role === "staff" ? "staffPortal" : role === "admin" ? "adminPanel" : "shop";
-    }
+    target = role === "staff" ? "staffPortal" : role === "admin" ? "adminPanel" : "shop";
   }
-
   ALL_SECTIONS.forEach(sec => document.getElementById(sec).classList.toggle("hidden", sec !== target));
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -2268,82 +2118,41 @@ function showSection(id) {
 function showShop() { renderProducts(); showSection("shop"); }
 function showCart() { renderCart(); showSection("cart"); }
 function showMyAccount() {
-  if (getRoleType() !== "customer") {
-    showToast("Please login as customer to view account.");
-    showCustomerAuth();
-    return;
-  }
-  renderMyAccount();
-  showSection("myAccount");
+  if (getRoleType() !== "customer") { showToast("Please login as customer."); showCustomerAuth(); return; }
+  renderMyAccount(); showSection("myAccount");
 }
 function showCheckout() {
   if (!cart.length) { showToast("Your cart is empty!"); return; }
+  syncStoreLocationUi();
   renderCheckoutSummary();
   showSection("checkout");
 }
 function showMyOrders() {
-  if (getRoleType() !== "customer") {
-    showToast("Please login as customer to view your orders.");
-    showCustomerAuth();
-    return;
-  }
-  renderCustomerOrders();
-  showSection("myOrders");
+  if (getRoleType() !== "customer") { showToast("Please login as customer."); showCustomerAuth(); return; }
+  renderCustomerOrders(); showSection("myOrders");
 }
 function showTrackOrder() { showSection("trackOrder"); }
 function showCustomerAuth() {
-  if (getRoleType() === "customer") {
-    showMyAccount();
-    return;
-  }
-  if (getRoleType() === "staff") {
-    showToast("Logout first to switch to Customer Login.");
-    showStaffPortal();
-    return;
-  }
-  if (getRoleType() === "admin") {
-    showToast("Logout first to switch to Customer Login.");
-    showAdminPanel();
-    return;
-  }
+  if (getRoleType() === "customer") { showMyAccount(); return; }
+  if (getRoleType() !== "guest") { showToast("Logout first to switch role."); return; }
   showSection("customerAuth");
 }
 function showStaffLogin() {
-  if (getRoleType() !== "guest") {
-    showToast("Logout first to access Staff Login.");
-    return;
-  }
-  syncStaffLoginHint();
-  showSection("staffLogin");
+  if (getRoleType() !== "guest") { showToast("Logout first to access Staff Login."); return; }
+  syncStaffLoginHint(); showSection("staffLogin");
 }
 function showAdminLogin() {
-  if (getRoleType() !== "guest") {
-    showToast("Logout first to access Admin Login.");
-    return;
-  }
+  if (getRoleType() !== "guest") { showToast("Logout first to access Admin Login."); return; }
   showSection("adminLogin");
 }
-
 function showStaffPortal() {
-  if (getRoleType() !== "staff") {
-    showToast("Please login as Manager or Delivery Staff first.");
-    showStaffLogin();
-    return;
-  }
-  renderStaffPortal();
-  showSection("staffPortal");
+  if (getRoleType() !== "staff") { showToast("Staff login required."); showStaffLogin(); return; }
+  renderStaffPortal(); showSection("staffPortal");
 }
-
 function showAdminPanel() {
-  if (getRoleType() !== "admin") {
-    showToast("Admin login required.");
-    showAdminLogin();
-    return;
-  }
-  renderAdminPanel();
-  showSection("adminPanel");
+  if (getRoleType() !== "admin") { showToast("Admin login required."); showAdminLogin(); return; }
+  renderAdminPanel(); showSection("adminPanel");
 }
-
 function handleMobileAccountTap() {
   const role = getRoleType();
   if (role === "staff") showStaffPortal();
@@ -2355,82 +2164,38 @@ function handleMobileAccountTap() {
 function updateNavAndUserBar() {
   const role = getRoleType();
   const bar = document.getElementById("userStatusBar");
-
-  const navShopBtn = document.getElementById("navShopBtn");
-  const navCartBtn = document.getElementById("navCartBtn");
-  const navTrackBtn = document.getElementById("navTrackBtn");
-  const staffPortalBtn = document.getElementById("staffPortalBtn");
-  const staffLoginBtn = document.getElementById("staffLoginBtn");
-  const customerLoginBtn = document.getElementById("customerLoginBtn");
-  const adminLoginBtn = document.getElementById("adminLoginBtn");
-  const adminPanelBtn = document.getElementById("adminPanelBtn");
-  const logoutBtn = document.getElementById("logoutBtn");
-  const myAccountBtn = document.getElementById("myAccountBtn");
-  const myOrdersBtn = document.getElementById("myOrdersBtn");
+  const btns = ["navShopBtn","navCartBtn","navTrackBtn","staffPortalBtn","staffLoginBtn","customerLoginBtn","adminLoginBtn","adminPanelBtn","logoutBtn","myAccountBtn","myOrdersBtn"].map(id => document.getElementById(id));
+  btns.forEach(b => b.classList.add("hidden"));
 
   const mobShopBtn = document.getElementById("mobShopBtn");
   const mobCartBtn = document.getElementById("mobCartBtn");
   const mobTrackBtn = document.getElementById("mobTrackBtn");
   const mobAccountLabel = document.getElementById("mobAccountLabel");
 
-  [
-    navShopBtn, navCartBtn, navTrackBtn, staffPortalBtn, staffLoginBtn,
-    customerLoginBtn, adminLoginBtn, adminPanelBtn, logoutBtn, myAccountBtn, myOrdersBtn
-  ].forEach(btn => btn.classList.add("hidden"));
-
   if (role === "guest") {
-    navShopBtn.classList.remove("hidden");
-    navCartBtn.classList.remove("hidden");
-    navTrackBtn.classList.remove("hidden");
-    customerLoginBtn.classList.remove("hidden");
-    staffLoginBtn.classList.remove("hidden");
-    adminLoginBtn.classList.remove("hidden");
-
+    ["navShopBtn","navCartBtn","navTrackBtn","customerLoginBtn","staffLoginBtn","adminLoginBtn"].forEach(id => document.getElementById(id).classList.remove("hidden"));
     bar.classList.add("hidden");
-    mobShopBtn.classList.remove("hidden");
-    mobCartBtn.classList.remove("hidden");
-    mobTrackBtn.classList.remove("hidden");
+    [mobShopBtn,mobCartBtn,mobTrackBtn].forEach(b => b.classList.remove("hidden"));
     mobAccountLabel.textContent = "Login";
   } else if (role === "customer") {
-    navShopBtn.classList.remove("hidden");
-    navCartBtn.classList.remove("hidden");
-    myAccountBtn.classList.remove("hidden");
-    myOrdersBtn.classList.remove("hidden");
-    navTrackBtn.classList.remove("hidden");
-    logoutBtn.classList.remove("hidden");
-
+    ["navShopBtn","navCartBtn","myAccountBtn","myOrdersBtn","navTrackBtn","logoutBtn"].forEach(id => document.getElementById(id).classList.remove("hidden"));
     bar.classList.remove("hidden");
-    bar.innerHTML = `Customer Session: <b>${escapeHtml(currentUser.name || currentUser.email)}</b> &bull; Staff/Admin panels hidden`;
-
-    mobShopBtn.classList.remove("hidden");
-    mobCartBtn.classList.remove("hidden");
-    mobTrackBtn.classList.remove("hidden");
+    bar.innerHTML = `Customer Session: <b>${escapeHtml(currentUser.name || currentUser.email)}</b>`;
+    [mobShopBtn,mobCartBtn,mobTrackBtn].forEach(b => b.classList.remove("hidden"));
     mobAccountLabel.textContent = "Account";
   } else if (role === "staff") {
-    staffPortalBtn.classList.remove("hidden");
-    logoutBtn.classList.remove("hidden");
-
+    ["staffPortalBtn","logoutBtn"].forEach(id => document.getElementById(id).classList.remove("hidden"));
     bar.classList.remove("hidden");
-    const roleLabel = currentUser.role === "manager" ? "Shop Manager" : "Delivery Staff";
-    bar.innerHTML = `Signed in as <b>${escapeHtml(roleLabel)}</b> — ${escapeHtml(currentUser.name)} (${escapeHtml(currentUser.userId)})`;
-
-    mobShopBtn.classList.add("hidden");
-    mobCartBtn.classList.add("hidden");
-    mobTrackBtn.classList.add("hidden");
+    bar.innerHTML = `Signed in as <b>${currentUser.role === "manager" ? "Shop Manager" : "Delivery Staff"}</b> — ${escapeHtml(currentUser.name)}`;
+    [mobShopBtn,mobCartBtn,mobTrackBtn].forEach(b => b.classList.add("hidden"));
     mobAccountLabel.textContent = "Staff";
   } else if (role === "admin") {
-    adminPanelBtn.classList.remove("hidden");
-    logoutBtn.classList.remove("hidden");
-
+    ["adminPanelBtn","logoutBtn"].forEach(id => document.getElementById(id).classList.remove("hidden"));
     bar.classList.remove("hidden");
     bar.innerHTML = `Signed in as <b>Admin</b> (${escapeHtml(currentUser.email)})`;
-
-    mobShopBtn.classList.add("hidden");
-    mobCartBtn.classList.add("hidden");
-    mobTrackBtn.classList.add("hidden");
+    [mobShopBtn,mobCartBtn,mobTrackBtn].forEach(b => b.classList.add("hidden"));
     mobAccountLabel.textContent = "Admin";
   }
-
   enforceRoleSectionAccess();
 }
 
@@ -2438,11 +2203,10 @@ function logoutUser() {
   currentUser = null;
   saveSession();
   updateNavAndUserBar();
-  showToast("Logged out. Customer, Staff & Admin login options restored.");
+  showToast("Logged out.");
   showShop();
 }
 
-/* CAROUSEL */
 function renderCarousel() {
   const track = document.getElementById("slidesTrack");
   const dots = document.getElementById("carouselDots");
@@ -2455,42 +2219,25 @@ function renderCarousel() {
       </div>
     </div>
   `).join("");
-  dots.innerHTML = SLIDES.map((_, i) => `
-    <button type="button" class="carousel-dot ${i === currentSlide ? "active" : ""}" aria-label="Slide ${i + 1}" onclick="goToSlide(${i})"></button>
-  `).join("");
+  dots.innerHTML = SLIDES.map((_, i) => `<button type="button" class="carousel-dot ${i === currentSlide ? "active" : ""}" onclick="goToSlide(${i})"></button>`).join("");
   track.style.transform = `translateX(-${currentSlide * 100}%)`;
 }
-function goToSlide(idx) {
-  currentSlide = (idx + SLIDES.length) % SLIDES.length;
-  renderCarousel();
-}
+function goToSlide(idx) { currentSlide = (idx + SLIDES.length) % SLIDES.length; renderCarousel(); }
 function nextSlide() { goToSlide(currentSlide + 1); }
 function prevSlide() { goToSlide(currentSlide - 1); }
 
-/* SHOP & PRODUCTS */
 function getCategoryEmoji(cat) {
-  const map = { Fruits: "🍎", Vegetables: "🥦", Dairy: "🥛", Pantry: "🌾", Beverages: "🧃" };
-  return map[cat] || "🛒";
+  return ({ Fruits:"🍎", Vegetables:"🥦", Dairy:"🥛", Pantry:"🌾", Beverages:"🧃" })[cat] || "🛒";
 }
-
-function isProductAvailable(p) {
-  return p.active !== false && Number(p.stock || 0) > 0;
-}
+function isProductAvailable(p) { return p.active !== false && Number(p.stock || 0) > 0; }
 
 function renderCategoryBar() {
   const cats = ["All", "Fruits", "Vegetables", "Dairy", "Pantry", "Beverages", "General"];
-  const bar = document.getElementById("categoryFilterBar");
-  bar.innerHTML = cats.map(c => `
-    <button type="button" class="${activeCategory === c ? "active-pill" : "ghost-pill"}" onclick="selectCategory('${c}')">${c}</button>
-  `).join("");
+  document.getElementById("categoryFilterBar").innerHTML = cats.map(c =>
+    `<button type="button" class="${activeCategory === c ? "active-pill" : "ghost-pill"}" onclick="selectCategory('${c}')">${c}</button>`
+  ).join("");
 }
-
-function selectCategory(cat) {
-  activeCategory = cat;
-  renderCategoryBar();
-  renderProducts();
-}
-
+function selectCategory(cat) { activeCategory = cat; renderCategoryBar(); renderProducts(); }
 function toggleInStockFilter() {
   inStockOnly = !inStockOnly;
   const btn = document.getElementById("inStockToggleBtn");
@@ -2509,10 +2256,10 @@ function syncDeliveryOfferLabels() {
 function renderProducts() {
   renderCategoryBar();
   syncDeliveryOfferLabels();
+  syncStoreLocationUi();
 
   const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
   const grid = document.getElementById("products");
-
   const filtered = products.filter(p => {
     const matchCat = activeCategory === "All" || (p.category || "General") === activeCategory;
     const matchQ = !q || p.name.toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q);
@@ -2529,13 +2276,9 @@ function renderProducts() {
     const stock = Number(p.stock || 0);
     const avail = isProductAvailable(p);
     const stockClass = !avail ? "stock-out" : stock <= 8 ? "stock-low" : "stock-ok";
-    const stockLabel = !avail
-      ? "Out of Stock"
-      : stock <= 8
-        ? `${stock} left`
-        : `${stock} in stock`;
-
+    const stockLabel = !avail ? "Out of Stock" : stock <= 8 ? `${stock} left` : `${stock} in stock`;
     const cartItem = cart.find(i => i.id === p.id);
+
     const mediaHtml = p.image
       ? `<img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" onerror="this.style.display='none'">`
       : `<div class="product-placeholder"><span class="ph-icon">${getCategoryEmoji(p.category)}</span><span class="ph-cat">${escapeHtml(p.category || "General")}</span></div>`;
@@ -2543,20 +2286,14 @@ function renderProducts() {
     const actionHtml = !avail
       ? `<button type="button" class="add-btn" disabled>Out</button>`
       : cartItem
-        ? `<div class="card-stepper">
-             <button type="button" onclick="changeCartQty('${p.id}', -1)">−</button>
-             <span class="step-qty">${cartItem.qty}</span>
-             <button type="button" onclick="changeCartQty('${p.id}', 1)">+</button>
-           </div>`
+        ? `<div class="card-stepper"><button type="button" onclick="changeCartQty('${p.id}', -1)">−</button><span class="step-qty">${cartItem.qty}</span><button type="button" onclick="changeCartQty('${p.id}', 1)">+</button></div>`
         : `<button type="button" class="add-btn" onclick="addToCart('${p.id}')">+ Add</button>`;
 
     return `
       <div class="product">
         <div>
           ${mediaHtml}
-          <div class="product-meta-top">
-            <span class="cat-tag">${escapeHtml(p.category || "General")}</span>
-          </div>
+          <div class="product-meta-top"><span class="cat-tag">${escapeHtml(p.category || "General")}</span></div>
           <h3>${escapeHtml(p.name)}</h3>
           <div class="price">&#8377;${Number(p.price).toFixed(0)}</div>
           <div class="stock-text ${stockClass}">${stockLabel}</div>
@@ -2567,7 +2304,6 @@ function renderProducts() {
   }).join("");
 }
 
-/* CART & CHECKOUT */
 function updateCartBadges() {
   const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
   document.getElementById("cartCount").textContent = totalQty;
@@ -2576,20 +2312,17 @@ function updateCartBadges() {
 
 function addToCart(id) {
   const prod = products.find(p => p.id === id);
-  if (!prod || !isProductAvailable(prod)) {
-    showToast("This item is currently unavailable.");
-    return;
-  }
+  if (!prod || !isProductAvailable(prod)) { showToast("Item unavailable."); return; }
   const existing = cart.find(i => i.id === id);
   if (existing) {
-    if (existing.qty >= prod.stock) { showToast("Max available stock reached."); return; }
+    if (existing.qty >= prod.stock) { showToast("Max stock reached."); return; }
     existing.qty += 1;
   } else {
     cart.push({ id: prod.id, name: prod.name, price: Number(prod.price), qty: 1 });
   }
   saveCart();
   renderProducts();
-  showToast(`Added ${prod.name} to cart`);
+  showToast(`Added ${prod.name}`);
 }
 
 function changeCartQty(id, delta) {
@@ -2597,14 +2330,9 @@ function changeCartQty(id, delta) {
   const idx = cart.findIndex(i => i.id === id);
   if (idx === -1) return;
   const nextQty = cart[idx].qty + delta;
-  if (nextQty <= 0) {
-    cart.splice(idx, 1);
-  } else if (prod && nextQty > prod.stock) {
-    showToast(`Only ${prod.stock} units available.`);
-    return;
-  } else {
-    cart[idx].qty = nextQty;
-  }
+  if (nextQty <= 0) cart.splice(idx, 1);
+  else if (prod && nextQty > prod.stock) { showToast(`Only ${prod.stock} available.`); return; }
+  else cart[idx].qty = nextQty;
   saveCart();
   renderProducts();
   if (!document.getElementById("cart").classList.contains("hidden")) renderCart();
@@ -2622,7 +2350,7 @@ function renderCart() {
   const sumBox = document.getElementById("cartSummary");
 
   if (!cart.length) {
-    container.innerHTML = `<p class="small">Your cart is currently empty.</p>`;
+    container.innerHTML = `<p class="small">Your cart is empty.</p>`;
     note.classList.add("hidden");
     sumBox.innerHTML = `<p><span>Subtotal</span><span>&#8377;0</span></p><p class="grand-total"><span>Total</span><span>&#8377;0</span></p>`;
     return;
@@ -2653,8 +2381,8 @@ function renderCart() {
   const { subtotal, deliveryCharge, total } = computeTotals();
   note.classList.remove("hidden");
   note.textContent = deliveryCharge === 0
-    ? `🎉 Free delivery unlocked (Orders ₹${settings.freeDeliveryMin}+)!`
-    : `Add ₹${(settings.freeDeliveryMin - subtotal).toFixed(0)} more for FREE delivery, or pay ₹${deliveryCharge} delivery fee.`;
+    ? `🎉 Free delivery unlocked (Orders ₹${settings.freeDeliveryMin}+) • Within ${MAX_DELIVERY_RADIUS_KM} km store radius`
+    : `Add ₹${(settings.freeDeliveryMin - subtotal).toFixed(0)} more for FREE delivery, or pay ₹${deliveryCharge} delivery fee (within ${MAX_DELIVERY_RADIUS_KM} km).`;
 
   sumBox.innerHTML = `
     <p><span>Items Subtotal</span><span>&#8377;${subtotal.toFixed(0)}</span></p>
@@ -2671,15 +2399,48 @@ function renderCheckoutSummary() {
     <p class="grand-total"><span>Payable on Delivery</span><span>&#8377;${total.toFixed(0)}</span></p>
   `;
   if (getRoleType() === "customer" && currentUser) {
-    if (currentUser.name && !document.getElementById("customerName").value) {
-      document.getElementById("customerName").value = currentUser.name;
-    }
-    if (currentUser.mobile && !document.getElementById("customerMobile").value) {
-      document.getElementById("customerMobile").value = currentUser.mobile;
-    }
-    if (currentUser.address && !document.getElementById("customerAddress").value) {
-      document.getElementById("customerAddress").value = currentUser.address;
-    }
+    if (currentUser.name && !document.getElementById("customerName").value) document.getElementById("customerName").value = currentUser.name;
+    if (currentUser.mobile && !document.getElementById("customerMobile").value) document.getElementById("customerMobile").value = currentUser.mobile;
+    if (currentUser.address && !document.getElementById("customerAddress").value) document.getElementById("customerAddress").value = currentUser.address;
+  }
+}
+
+function evaluateCustomerRadius(lat, lng, cityName) {
+  const store = getStoreLocation();
+  const radiusKm = Number(store.radiusKm || MAX_DELIVERY_RADIUS_KM);
+  const distKm = calculateDistanceKm(store.lat, store.lng, lat, lng);
+  const within = distKm <= radiusKm;
+
+  document.getElementById("deliveryLat").value = lat;
+  document.getElementById("deliveryLng").value = lng;
+  document.getElementById("deliveryCity").value = cityName || "";
+  document.getElementById("deliveryDistanceKm").value = distKm.toFixed(2);
+  document.getElementById("deliveryWithinRadius").value = within ? "yes" : "no";
+
+  const mapUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+  document.getElementById("deliveryMapUrl").value = mapUrl;
+  document.getElementById("checkoutGmapLink").href = mapUrl;
+  document.getElementById("checkoutMapFrame").src = `https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
+
+  const cityBadge = document.getElementById("detectedCityBadge");
+  const cityText = document.getElementById("detectedCityText");
+  const distBadge = document.getElementById("detectedDistBadge");
+  const distText = document.getElementById("detectedDistanceText");
+  const statusEl = document.getElementById("pinLocationStatus");
+
+  cityBadge.classList.remove("hidden");
+  cityText.textContent = cityName || "Detected";
+
+  distBadge.classList.remove("hidden");
+  distText.textContent = `${distKm.toFixed(2)} km (Max ${radiusKm} km)`;
+
+  const cityPart = cityName ? ` in <b>${escapeHtml(cityName)}</b>` : "";
+  if (within) {
+    statusEl.className = "pin-status-badge ok";
+    statusEl.innerHTML = `&#9989; Auto-detected${cityPart} &bull; <b>${distKm.toFixed(2)} km</b> from ${escapeHtml(store.name)} (within ${radiusKm} km). You can place your order!`;
+  } else {
+    statusEl.className = "pin-status-badge err";
+    statusEl.innerHTML = `&#10060; Auto-detected${cityPart} &bull; <b>${distKm.toFixed(2)} km</b> away from ${escapeHtml(store.name)} (outside ${radiusKm} km limit).`;
   }
 }
 
@@ -2687,29 +2448,33 @@ function detectCustomerLocation() {
   const statusEl = document.getElementById("pinLocationStatus");
   if (!navigator.geolocation) {
     statusEl.className = "pin-status-badge warn";
-    statusEl.textContent = "Geolocation is not supported on this browser. Please type your full address.";
+    statusEl.textContent = "Geolocation is not supported on this browser.";
     return;
   }
   statusEl.className = "pin-status-badge ok";
-  statusEl.textContent = "Detecting your live GPS coordinates...";
+  statusEl.textContent = "Fetching live GPS, auto-detecting city & checking 5 km radius...";
+
   navigator.geolocation.getCurrentPosition(
-    pos => {
+    async pos => {
       const lat = Number(pos.coords.latitude.toFixed(6));
       const lng = Number(pos.coords.longitude.toFixed(6));
-      document.getElementById("deliveryLat").value = lat;
-      document.getElementById("deliveryLng").value = lng;
-      const mapUrl = `https://www.google.com/maps?q=${lat},${lng}`;
-      document.getElementById("deliveryMapUrl").value = mapUrl;
-      document.getElementById("checkoutGmapLink").href = mapUrl;
-      document.getElementById("checkoutMapFrame").src = `https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
-      document.getElementById("detectedCityBadge").classList.remove("hidden");
-      document.getElementById("detectedCityText").textContent = `${lat}, ${lng}`;
-      statusEl.className = "pin-status-badge ok";
-      statusEl.innerHTML = `&#9989; GPS pinned (<b>${lat}, ${lng}</b>). Add house/landmark details in address if needed.`;
+      const geo = await reverseGeocodeCity(lat, lng);
+
+      const addrInput = document.getElementById("customerAddress");
+      if (!addrInput.value.trim()) {
+        if (geo.displayName) {
+          addrInput.value = geo.displayName;
+        } else if (geo.city) {
+          addrInput.value = geo.city;
+        }
+      }
+
+      evaluateCustomerRadius(lat, lng, geo.city);
+      if (geo.city) showToast(`City fetched: ${geo.city}`);
     },
     () => {
       statusEl.className = "pin-status-badge warn";
-      statusEl.textContent = "Location permission denied or unavailable. Enter your full address manually.";
+      statusEl.textContent = "Location permission denied or unavailable. Please allow GPS to auto-fetch city & verify 5 km zone.";
     },
     { enableHighAccuracy: true, timeout: 10000 }
   );
@@ -2735,10 +2500,25 @@ async function placeOrder() {
     return;
   }
 
+  const withinFlag = document.getElementById("deliveryWithinRadius").value;
+  const distVal = document.getElementById("deliveryDistanceKm").value;
+  const cityVal = document.getElementById("deliveryCity").value.trim();
+  const store = getStoreLocation();
+  const radiusKm = Number(store.radiusKm || MAX_DELIVERY_RADIUS_KM);
+
+  if (withinFlag !== "yes") {
+    msgEl.innerHTML = `<span style="color:#b52b2b;font-weight:700;">${
+      withinFlag === "no"
+        ? `Delivery is only available within ${radiusKm} km of ${escapeHtml(store.name)} (your distance: ${escapeHtml(distVal)} km).`
+        : `Please tap "Get My Live Location" first so we can auto-fetch your city &amp; verify the ${radiusKm} km store radius.`
+    }</span>`;
+    return;
+  }
+
   for (const item of cart) {
     const prod = products.find(p => p.id === item.id);
     if (!prod || !isProductAvailable(prod) || prod.stock < item.qty) {
-      msgEl.innerHTML = `<span style="color:#b52b2b;font-weight:700;">Insufficient stock for "${escapeHtml(item.name)}". Please review your cart.</span>`;
+      msgEl.innerHTML = `<span style="color:#b52b2b;font-weight:700;">Insufficient stock for "${escapeHtml(item.name)}".</span>`;
       return;
     }
   }
@@ -2751,18 +2531,19 @@ async function placeOrder() {
   }
 
   const { subtotal, deliveryCharge, total } = computeTotals();
-  const lat = document.getElementById("deliveryLat").value || "23.7957";
-  const lng = document.getElementById("deliveryLng").value || "86.4304";
-  const mapUrl = document.getElementById("deliveryMapUrl").value || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`;
+  const lat = document.getElementById("deliveryLat").value;
+  const lng = document.getElementById("deliveryLng").value;
+  const mapUrl = document.getElementById("deliveryMapUrl").value || `https://www.google.com/maps?q=${lat},${lng}`;
 
   const newOrder = {
     id: "GL" + String(Date.now()).slice(-6),
     customerName: name,
     customerMobile: mobile,
     address,
-    city: "Local Store Zone",
+    city: cityVal || store.city || store.name,
     lat,
     lng,
+    distanceKm: Number(distVal || 0),
     mapUrl,
     assignedRider: "del1",
     status: "Order Placed",
@@ -2785,6 +2566,7 @@ async function placeOrder() {
   document.getElementById("orderConfirmation").innerHTML = `
     <p>Thank you, <b>${escapeHtml(newOrder.customerName)}</b>! Your order has been placed.</p>
     <p><b>Order ID:</b> <span class="badge">${escapeHtml(newOrder.id)}</span></p>
+    <p><b>City:</b> ${escapeHtml(newOrder.city)} &bull; <b>Distance:</b> ${escapeHtml(newOrder.distanceKm)} km (Within ${radiusKm} km)</p>
     <p><b>Status:</b> ${escapeHtml(newOrder.status)}</p>
     <p><b>Delivery Address:</b> ${escapeHtml(newOrder.address)}</p>
     <p><b>Total Payable (COD):</b> &#8377;${newOrder.total.toFixed(0)}</p>
@@ -2802,36 +2584,25 @@ function statusBadgeClass(status) {
   if (status === "Packed & Ready") return "badge packed";
   return "badge pending";
 }
-
 function renderTrackerSteps(status) {
-  if (status === "Cancelled") {
-    return `<div class="tracker-steps"><span class="tracker-step cancelled">Order Cancelled</span></div>`;
-  }
+  if (status === "Cancelled") return `<div class="tracker-steps"><span class="tracker-step cancelled">Order Cancelled</span></div>`;
   const idx = ORDER_STAGES.indexOf(status);
-  return `
-    <div class="tracker-steps">
-      ${ORDER_STAGES.map((st, i) => `<span class="tracker-step ${i <= idx ? "done" : ""}">${st}</span>`).join("")}
-    </div>
-  `;
+  return `<div class="tracker-steps">${ORDER_STAGES.map((st, i) => `<span class="tracker-step ${i <= idx ? "done" : ""}">${st}</span>`).join("")}</div>`;
 }
-
 function handleTrackOrder() {
   const oid = (document.getElementById("trackOrderId").value || "").trim().toUpperCase();
   const mob = (document.getElementById("trackMobile").value || "").trim();
   const out = document.getElementById("trackResult");
   const found = orders.find(o => o.id.toUpperCase() === oid && o.customerMobile === mob);
   if (!found) {
-    out.innerHTML = `<div class="error-box">No order found matching Order ID "${escapeHtml(oid)}" and mobile "${escapeHtml(mob)}". Try Order ID <b>GL1001</b> and mobile <b>9876543210</b>.</div>`;
+    out.innerHTML = `<div class="error-box">No order found matching Order ID "${escapeHtml(oid)}" and mobile "${escapeHtml(mob)}". Try <b>GL1001</b> and <b>9876543210</b>.</div>`;
     return;
   }
   out.innerHTML = `
     <div class="order-card">
-      <div class="order-card-head">
-        <b>Order #${escapeHtml(found.id)}</b>
-        <span class="${statusBadgeClass(found.status)}">${escapeHtml(found.status)}</span>
-      </div>
+      <div class="order-card-head"><b>Order #${escapeHtml(found.id)}</b><span class="${statusBadgeClass(found.status)}">${escapeHtml(found.status)}</span></div>
       ${renderTrackerSteps(found.status)}
-      <p class="small" style="margin:6px 0;"><b>Address:</b> ${escapeHtml(found.address)}</p>
+      <p class="small" style="margin:6px 0;"><b>City:</b> ${escapeHtml(found.city || "—")} &bull; <b>Address:</b> ${escapeHtml(found.address)}</p>
       <p class="small" style="margin:6px 0;"><b>Total (COD):</b> &#8377;${Number(found.total).toFixed(0)}</p>
       <button type="button" class="secondary" onclick="openOrderBill('${found.id}')">View Bill</button>
     </div>
@@ -2848,19 +2619,11 @@ function buildBillHtml(order) {
       </div>
       <p style="margin:4px 0;"><b>Order ID:</b> ${escapeHtml(order.id)} &nbsp;|&nbsp; <b>Date:</b> ${escapeHtml(order.createdAt)}</p>
       <p style="margin:4px 0;"><b>Customer:</b> ${escapeHtml(order.customerName)} (${escapeHtml(order.customerMobile)})</p>
-      <p style="margin:4px 0;"><b>Address:</b> ${escapeHtml(order.address)}</p>
+      <p style="margin:4px 0;"><b>City:</b> ${escapeHtml(order.city || "—")} &bull; <b>Address:</b> ${escapeHtml(order.address)}</p>
       <p style="margin:4px 0;"><b>Status:</b> ${escapeHtml(order.status)}</p>
       <table class="bill-table">
         <thead><tr><th>Item</th><th>Qty</th><th>Price</th></tr></thead>
-        <tbody>
-          ${(order.items || []).map(it => `
-            <tr>
-              <td>${escapeHtml(it.name)}</td>
-              <td>${it.qty}</td>
-              <td>&#8377;${(Number(it.price) * Number(it.qty)).toFixed(0)}</td>
-            </tr>
-          `).join("")}
-        </tbody>
+        <tbody>${(order.items || []).map(it => `<tr><td>${escapeHtml(it.name)}</td><td>${it.qty}</td><td>&#8377;${(Number(it.price) * Number(it.qty)).toFixed(0)}</td></tr>`).join("")}</tbody>
       </table>
       <div class="bill-totals">
         <p><span>Subtotal</span><span>&#8377;${Number(order.subtotal || 0).toFixed(0)}</span></p>
@@ -2888,7 +2651,6 @@ function printConfirmedOrder() {
 function closeBillModal() { document.getElementById("billModalBackdrop").classList.remove("open"); }
 function handleBillBackdropClick(e) { if (e.target.id === "billModalBackdrop") closeBillModal(); }
 
-/* CUSTOMER AUTH & PROFILE */
 function switchCustomerAuthMode(mode) {
   customerAuthMode = mode;
   const isSignup = mode === "signup";
@@ -2904,23 +2666,12 @@ function submitCustomerAuth() {
   const name = document.getElementById("custRegName").value.trim();
   const mobile = document.getElementById("custRegMobile").value.trim();
   const msg = document.getElementById("customerAuthMsg");
-
   if (!email || pass.length < 6) {
     msg.innerHTML = `<span style="color:#b52b2b;">Enter a valid email and password (min 6 characters).</span>`;
     return;
   }
-  currentUser = {
-    name: name || email.split("@")[0],
-    email,
-    mobile: mobile || "",
-    address: "",
-    isAdmin: false,
-    isStaff: false
-  };
-  saveSession();
-  updateNavAndUserBar();
-  showToast(`Customer login successful: ${currentUser.name}`);
-  showShop();
+  currentUser = { name: name || email.split("@")[0], email, mobile: mobile || "", address: "", isAdmin: false, isStaff: false };
+  saveSession(); updateNavAndUserBar(); showToast(`Welcome, ${currentUser.name}`); showShop();
 }
 
 function renderMyAccount() {
@@ -2940,115 +2691,76 @@ function saveAccountProfile() {
   currentUser.name = document.getElementById("accNameInput").value.trim() || currentUser.name;
   currentUser.mobile = document.getElementById("accMobileInput").value.trim();
   currentUser.address = document.getElementById("accAddressInput").value.trim();
-  saveSession();
-  updateNavAndUserBar();
-  renderMyAccount();
+  saveSession(); updateNavAndUserBar(); renderMyAccount();
   document.getElementById("accountSaveMsg").innerHTML = `<span style="color:#15803d;font-weight:700;">Profile saved!</span>`;
   showToast("Account details saved");
 }
 
 function renderCustomerOrders() {
   const list = document.getElementById("customerOrdersList");
-  const visible = currentUser?.mobile
-    ? orders.filter(o => o.customerMobile === currentUser.mobile)
-    : orders;
-  if (!visible.length) {
-    list.innerHTML = `<p class="small">No orders found for your mobile number yet.</p>`;
-    return;
-  }
+  const visible = currentUser?.mobile ? orders.filter(o => o.customerMobile === currentUser.mobile) : orders;
+  if (!visible.length) { list.innerHTML = `<p class="small">No orders found yet.</p>`; return; }
   list.innerHTML = visible.map(o => `
     <div class="order-card">
-      <div class="order-card-head">
-        <b>Order #${escapeHtml(o.id)}</b>
-        <span class="${statusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
-      </div>
+      <div class="order-card-head"><b>Order #${escapeHtml(o.id)}</b><span class="${statusBadgeClass(o.status)}">${escapeHtml(o.status)}</span></div>
       ${renderTrackerSteps(o.status)}
       <div class="small"><b>Items:</b> ${o.items.map(i => `${escapeHtml(i.name)} ×${i.qty}`).join(", ")}</div>
-      <div class="small" style="margin-top:4px;"><b>Total:</b> &#8377;${Number(o.total).toFixed(0)} &bull; ${escapeHtml(o.createdAt)}</div>
+      <div class="small" style="margin-top:4px;"><b>City:</b> ${escapeHtml(o.city || "—")} &bull; <b>Total:</b> &#8377;${Number(o.total).toFixed(0)} &bull; ${escapeHtml(o.createdAt)}</div>
       <div style="margin-top:8px;"><button type="button" class="secondary" onclick="openOrderBill('${o.id}')">View Bill</button></div>
     </div>
   `).join("");
 }
 function refreshCustomerOrders() { renderCustomerOrders(); showToast("Orders refreshed"); }
 
-/* STAFF LOGIN & PORTAL (MANAGER + DELIVERY STAFF) */
 function syncStaffLoginHint() {
   const role = document.getElementById("staffLoginRole").value;
   const idInput = document.getElementById("staffLoginId");
-  if (!idInput.value) {
-    idInput.placeholder = role === "manager" ? "Manager User ID (e.g. mgr1)" : "Delivery Staff ID (e.g. del1)";
-  }
+  if (!idInput.value) idInput.placeholder = role === "manager" ? "Manager User ID (e.g. mgr1)" : "Delivery Staff ID (e.g. del1)";
 }
 
 function quickStaffDemoLogin(role) {
-  if (getRoleType() !== "guest") {
-    showToast("Logout first to switch login role.");
-    return;
-  }
+  if (getRoleType() !== "guest") { showToast("Logout first to switch role."); return; }
   const account = staffAccounts.find(s => s.role === role);
   if (!account) return;
-  currentUser = {
-    name: account.name,
-    role: account.role,
-    userId: account.userId,
-    isStaff: true,
-    isAdmin: false
-  };
-  saveSession();
-  updateNavAndUserBar();
+  currentUser = { name: account.name, role: account.role, userId: account.userId, isStaff: true, isAdmin: false };
+  saveSession(); updateNavAndUserBar();
   staffActiveTab = role === "manager" ? "orders" : "deliveries";
   showToast(`Signed in as ${role === "manager" ? "Manager" : "Delivery Staff"}`);
   showStaffPortal();
 }
 
 function loginStaffAccount() {
-  if (getRoleType() !== "guest") {
-    showToast("Logout first before signing in to another role.");
-    return;
-  }
+  if (getRoleType() !== "guest") { showToast("Logout first before signing in."); return; }
   const role = document.getElementById("staffLoginRole").value;
   const userId = document.getElementById("staffLoginId").value.trim();
   const password = document.getElementById("staffLoginPassword").value.trim();
   const msgEl = document.getElementById("staffLoginMessage");
-
   const match = staffAccounts.find(s => s.role === role && s.userId === userId && s.password === password);
   if (!match) {
-    msgEl.innerHTML = `<div class="error-box">Invalid Staff ID or Password for <b>${escapeHtml(role)}</b>. Use <b>mgr1 / mgr123</b> or <b>del1 / del123</b>.</div>`;
+    msgEl.innerHTML = `<div class="error-box">Invalid Staff ID or Password. Use <b>mgr1 / mgr123</b> or <b>del1 / del123</b>.</div>`;
     return;
   }
-
-  currentUser = {
-    name: match.name,
-    role: match.role,
-    userId: match.userId,
-    isStaff: true,
-    isAdmin: false
-  };
-  saveSession();
-  updateNavAndUserBar();
-  msgEl.innerHTML = "";
+  currentUser = { name: match.name, role: match.role, userId: match.userId, isStaff: true, isAdmin: false };
+  saveSession(); updateNavAndUserBar(); msgEl.innerHTML = "";
   staffActiveTab = role === "manager" ? "orders" : "deliveries";
-  showToast(`Welcome, ${match.name}`);
-  showStaffPortal();
+  showToast(`Welcome, ${match.name}`); showStaffPortal();
 }
 
-function setStaffSubTab(tab) {
-  staffActiveTab = tab;
-  renderStaffPortal();
-}
+function setStaffSubTab(tab) { staffActiveTab = tab; renderStaffPortal(); }
 
 function renderStaffPortal() {
   if (getRoleType() !== "staff" || !currentUser) return;
   const isManager = currentUser.role === "manager";
   const isDelivery = currentUser.role === "delivery";
+  const store = getStoreLocation();
 
   document.getElementById("staffPortalHeading").textContent = isManager
     ? "Manager Workspace — Product Availability & Orders"
     : "Delivery Staff Workspace — Customer Locations & Delivery Status";
 
   document.getElementById("staffPortalRoleBanner").innerHTML = isManager
-    ? `<b>Role: Shop Manager</b> — Check &amp; toggle product availability, update stock counts, and manage customer orders.`
-    : `<b>Role: Delivery Staff</b> — View assigned orders, inspect customer addresses &amp; map pins, and update delivery status.`;
+    ? `<b>Role: Shop Manager</b> — Store: <b>${escapeHtml(store.name)}</b>${store.city ? ` (<b>${escapeHtml(store.city)}</b>)` : ""} &bull; ${store.radiusKm || 5} km zone`
+    : `<b>Role: Delivery Staff</b> — View assigned orders, inspect customer cities &amp; map pins, and update delivery status.`;
 
   const availCount = products.filter(isProductAvailable).length;
   const outCount = products.length - availCount;
@@ -3056,22 +2768,10 @@ function renderStaffPortal() {
   const deliveredCount = orders.filter(o => o.status === "Delivered").length;
 
   document.getElementById("staffPortalStats").innerHTML = `
-    <div class="stat-card">
-      <div class="stat-label">Available Products</div>
-      <div class="stat-value">${availCount} / ${products.length}</div>
-    </div>
-    <div class="stat-card ${outCount > 0 ? "danger-card" : ""}">
-      <div class="stat-label">Out of Stock</div>
-      <div class="stat-value">${outCount}</div>
-    </div>
-    <div class="stat-card warn">
-      <div class="stat-label">Active Orders</div>
-      <div class="stat-value">${pendingOrders}</div>
-    </div>
-    <div class="stat-card info-card">
-      <div class="stat-label">Delivered Orders</div>
-      <div class="stat-value">${deliveredCount}</div>
-    </div>
+    <div class="stat-card"><div class="stat-label">Available Products</div><div class="stat-value">${availCount} / ${products.length}</div></div>
+    <div class="stat-card ${outCount > 0 ? "danger-card" : ""}"><div class="stat-label">Out of Stock</div><div class="stat-value">${outCount}</div></div>
+    <div class="stat-card warn"><div class="stat-label">Active Orders</div><div class="stat-value">${pendingOrders}</div></div>
+    <div class="stat-card info-card"><div class="stat-label">Delivered Orders</div><div class="stat-value">${deliveredCount}</div></div>
   `;
 
   const tabs = isManager
@@ -3079,20 +2779,18 @@ function renderStaffPortal() {
         { id: "orders", label: `Manage Orders (${orders.length})` },
         { id: "availability", label: `Product Availability (${products.length})` },
         { id: "addprod", label: editingStaffProdId ? "Edit Product" : "+ Add Product" },
-        { id: "settings", label: "Delivery & Riders" }
+        { id: "settings", label: "Store GPS & Delivery" }
       ]
     : [
         { id: "deliveries", label: `Delivery Orders & Locations (${orders.length})` },
         { id: "availability", label: `Shop Stock Check (${products.length})` }
       ];
 
-  if (!tabs.some(t => t.id === staffActiveTab)) {
-    staffActiveTab = tabs[0].id;
-  }
+  if (!tabs.some(t => t.id === staffActiveTab)) staffActiveTab = tabs[0].id;
 
-  document.getElementById("staffSubTabs").innerHTML = tabs.map(t => `
-    <button type="button" class="${staffActiveTab === t.id ? "active-pill" : "ghost-pill"}" onclick="setStaffSubTab('${t.id}')">${t.label}</button>
-  `).join("");
+  document.getElementById("staffSubTabs").innerHTML = tabs.map(t =>
+    `<button type="button" class="${staffActiveTab === t.id ? "active-pill" : "ghost-pill"}" onclick="setStaffSubTab('${t.id}')">${t.label}</button>`
+  ).join("");
 
   document.getElementById("managerOrdersBox").classList.toggle("hidden", !(isManager && staffActiveTab === "orders"));
   document.getElementById("staffProductFormBox").classList.toggle("hidden", !(isManager && staffActiveTab === "addprod"));
@@ -3103,42 +2801,32 @@ function renderStaffPortal() {
 
   if (isManager) {
     document.getElementById("managerDeliveryChargeInput").value = settings.deliveryCharge;
+    syncStoreLocationUi();
     renderManagerOrders();
     renderManagerDeliveryStaffList();
   }
-  if (isDelivery) {
-    renderDeliveryStaffOrders();
-  }
+  if (isDelivery) renderDeliveryStaffOrders();
   renderStaffProductsList();
 }
 
-/* MANAGER: ORDER MANAGEMENT */
 function renderManagerOrders() {
   const filter = document.getElementById("mgrOrderStatusFilter").value;
   const list = document.getElementById("managerOrdersList");
   const filtered = orders.filter(o => filter === "ALL" || o.status === filter);
-
-  if (!filtered.length) {
-    list.innerHTML = `<p class="small">No orders in "${escapeHtml(filter)}" state.</p>`;
-    return;
-  }
+  if (!filtered.length) { list.innerHTML = `<p class="small">No orders in "${escapeHtml(filter)}" state.</p>`; return; }
 
   list.innerHTML = filtered.map(o => `
     <div class="order-card">
       <div class="order-card-head">
-        <div>
-          <b>Order #${escapeHtml(o.id)}</b> &bull; <span class="small">${escapeHtml(o.createdAt)}</span>
-        </div>
+        <div><b>Order #${escapeHtml(o.id)}</b> &bull; <span class="small">${escapeHtml(o.createdAt)}</span></div>
         <span class="${statusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
       </div>
       <div class="order-meta-grid">
         <div><b>Customer:</b> ${escapeHtml(o.customerName)} (${escapeHtml(o.customerMobile)})</div>
-        <div><b>Total (COD):</b> &#8377;${Number(o.total).toFixed(0)}</div>
+        <div><b>City:</b> ${escapeHtml(o.city || "—")} &bull; <b>Total (COD):</b> &#8377;${Number(o.total).toFixed(0)}</div>
         <div style="grid-column:1/-1;"><b>Address:</b> ${escapeHtml(o.address)}</div>
       </div>
-      <div class="order-items-box">
-        <b>Items:</b> ${o.items.map(i => `${escapeHtml(i.name)} (×${i.qty})`).join(", ")}
-      </div>
+      <div class="order-items-box"><b>Items:</b> ${o.items.map(i => `${escapeHtml(i.name)} (×${i.qty})`).join(", ")}</div>
       <div class="order-controls-row">
         <label class="small" style="font-weight:700;color:var(--green-dark);">Update Status:</label>
         <select onchange="updateOrderStatus('${o.id}', this.value)">
@@ -3153,21 +2841,15 @@ function renderManagerOrders() {
   `).join("");
 }
 
-/* DELIVERY STAFF: ORDERS, CUSTOMER LOCATIONS & STATUS CHANGE */
 function renderDeliveryStaffOrders() {
   const filter = document.getElementById("delOrderStatusFilter").value;
   const list = document.getElementById("deliveryStaffOrdersList");
-
   const filtered = orders.filter(o => {
     if (filter === "ACTIVE") return o.status !== "Delivered" && o.status !== "Cancelled";
     if (filter === "ALL") return true;
     return o.status === filter;
   });
-
-  if (!filtered.length) {
-    list.innerHTML = `<p class="small">No orders matching this filter.</p>`;
-    return;
-  }
+  if (!filtered.length) { list.innerHTML = `<p class="small">No orders matching this filter.</p>`; return; }
 
   list.innerHTML = filtered.map(o => {
     const mapHref = o.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.address)}`;
@@ -3176,30 +2858,20 @@ function renderDeliveryStaffOrders() {
       : o.status === "Out for Delivery"
         ? `<button type="button" style="margin:0;" onclick="updateOrderStatus('${o.id}', 'Delivered')">&#9989; Mark Delivered</button>`
         : "";
-
     return `
       <div class="order-card">
         <div class="order-card-head">
-          <div>
-            <b>Order #${escapeHtml(o.id)}</b> &bull; <span class="small">${escapeHtml(o.createdAt)}</span>
-          </div>
+          <div><b>Order #${escapeHtml(o.id)}</b> &bull; <span class="small">${escapeHtml(o.createdAt)}</span></div>
           <span class="${statusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
         </div>
-
         <div class="order-meta-grid">
           <div><b>Customer:</b> ${escapeHtml(o.customerName)}</div>
           <div><b>Phone:</b> <a href="tel:${escapeHtml(o.customerMobile)}">${escapeHtml(o.customerMobile)}</a></div>
+          <div><b>City:</b> <b>${escapeHtml(o.city || "—")}</b></div>
           <div><b>Collect Cash (COD):</b> <b>&#8377;${Number(o.total).toFixed(0)}</b></div>
-          <div><b>GPS Pin:</b> ${o.lat && o.lng ? `${escapeHtml(o.lat)}, ${escapeHtml(o.lng)}` : "Address Pin"}</div>
-          <div style="grid-column:1/-1;">
-            <b>Customer Location:</b> ${escapeHtml(o.address)}
-          </div>
+          <div style="grid-column:1/-1;"><b>Customer Location:</b> ${escapeHtml(o.address)}</div>
         </div>
-
-        <div class="order-items-box">
-          <b>Order Items:</b> ${o.items.map(i => `${escapeHtml(i.name)} ×${i.qty}`).join(" &bull; ")}
-        </div>
-
+        <div class="order-items-box"><b>Order Items:</b> ${o.items.map(i => `${escapeHtml(i.name)} ×${i.qty}`).join(" &bull; ")}</div>
         <div class="order-controls-row">
           <a class="order-map-link" href="${escapeHtml(mapHref)}" target="_blank" rel="noopener noreferrer">&#128205; Navigate to Customer Location</a>
           <select aria-label="Change Delivery Status" onchange="updateOrderStatus('${o.id}', this.value)">
@@ -3225,31 +2897,17 @@ async function updateOrderStatus(orderId, newStatus) {
   if (currentUser?.isAdmin) renderAdminPanel();
 }
 
-/* SHOP PRODUCT AVAILABILITY & STOCK MANAGEMENT */
 function renderStaffProductsList() {
   const list = document.getElementById("staffProductsList");
   const q = (document.getElementById("staffProdSearch")?.value || "").trim().toLowerCase();
   const isManager = currentUser?.role === "manager";
-
   const items = products.filter(p => !q || p.name.toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q));
-  if (!items.length) {
-    list.innerHTML = `<p class="small">No products found.</p>`;
-    return;
-  }
+  if (!items.length) { list.innerHTML = `<p class="small">No products found.</p>`; return; }
 
   list.innerHTML = `
     <div class="data-table-wrap">
       <table class="data-table">
-        <thead>
-          <tr>
-            <th>Product</th>
-            <th>Category</th>
-            <th>Price</th>
-            <th>Stock</th>
-            <th>Availability</th>
-            ${isManager ? "<th>Manager Actions</th>" : ""}
-          </tr>
-        </thead>
+        <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Availability</th>${isManager ? "<th>Manager Actions</th>" : ""}</tr></thead>
         <tbody>
           ${items.map(p => {
             const avail = isProductAvailable(p);
@@ -3259,16 +2917,10 @@ function renderStaffProductsList() {
                 <td><span class="cat-tag">${escapeHtml(p.category || "General")}</span></td>
                 <td>&#8377;${Number(p.price).toFixed(0)}</td>
                 <td><b>${Number(p.stock || 0)}</b></td>
-                <td>
-                  <span class="badge ${avail ? "delivered" : "cancelled"}">
-                    ${avail ? "Available" : "Out of Stock"}
-                  </span>
-                </td>
+                <td><span class="badge ${avail ? "delivered" : "cancelled"}">${avail ? "Available" : "Out of Stock"}</span></td>
                 ${isManager ? `
                   <td>
-                    <button type="button" class="${avail ? "ghost-pill" : "secondary"}" style="padding:5px 9px;font-size:12px;margin:0 2px;" onclick="toggleProductAvailability('${p.id}')">
-                      ${avail ? "Mark Unavailable" : "Mark Available"}
-                    </button>
+                    <button type="button" class="${avail ? "ghost-pill" : "secondary"}" style="padding:5px 9px;font-size:12px;margin:0 2px;" onclick="toggleProductAvailability('${p.id}')">${avail ? "Mark Unavailable" : "Mark Available"}</button>
                     <button type="button" class="ghost-pill" style="padding:5px 8px;font-size:12px;margin:0 2px;" onclick="adjustProductStock('${p.id}', -1)">−1</button>
                     <button type="button" class="ghost-pill" style="padding:5px 8px;font-size:12px;margin:0 2px;" onclick="adjustProductStock('${p.id}', 5)">+5</button>
                     <button type="button" class="secondary" style="padding:5px 9px;font-size:12px;margin:0 2px;" onclick="startEditStaffProduct('${p.id}')">Edit</button>
@@ -3286,38 +2938,23 @@ function renderStaffProductsList() {
 async function toggleProductAvailability(id) {
   const prod = products.find(p => p.id === id);
   if (!prod) return;
-  const currentlyAvail = isProductAvailable(prod);
-  if (currentlyAvail) {
-    prod.active = false;
-    showToast(`${prod.name} marked Unavailable`);
-  } else {
-    prod.active = true;
-    if (Number(prod.stock || 0) <= 0) prod.stock = 10;
-    showToast(`${prod.name} marked Available (Stock: ${prod.stock})`);
-  }
-  await upsertProductRemote(prod);
-  renderStaffPortal();
-  renderProducts();
+  if (isProductAvailable(prod)) { prod.active = false; showToast(`${prod.name} marked Unavailable`); }
+  else { prod.active = true; if (Number(prod.stock || 0) <= 0) prod.stock = 10; showToast(`${prod.name} marked Available`); }
+  await upsertProductRemote(prod); renderStaffPortal(); renderProducts();
 }
 
 async function adjustProductStock(id, delta) {
   const prod = products.find(p => p.id === id);
   if (!prod) return;
   const next = Math.max(0, Number(prod.stock || 0) + delta);
-  prod.stock = next;
-  prod.active = next > 0;
-  await upsertProductRemote(prod);
-  showToast(`${prod.name} stock: ${next}`);
-  renderStaffPortal();
-  renderProducts();
+  prod.stock = next; prod.active = next > 0;
+  await upsertProductRemote(prod); showToast(`${prod.name} stock: ${next}`); renderStaffPortal(); renderProducts();
 }
 
 function startEditStaffProduct(id) {
   const prod = products.find(p => p.id === id);
   if (!prod) return;
-  editingStaffProdId = prod.id;
-  staffActiveTab = "addprod";
-  renderStaffPortal();
+  editingStaffProdId = prod.id; staffActiveTab = "addprod"; renderStaffPortal();
   document.getElementById("staffProdFormTitle").textContent = `Edit Product: ${prod.name}`;
   document.getElementById("staffProdName").value = prod.name;
   document.getElementById("staffProdCategory").value = prod.category || "General";
@@ -3330,12 +2967,8 @@ function startEditStaffProduct(id) {
 function clearStaffProductForm() {
   editingStaffProdId = null;
   document.getElementById("staffProdFormTitle").textContent = "Manager: Add / Edit Product & Availability";
-  document.getElementById("staffProdName").value = "";
+  ["staffProdName","staffProdPrice","staffProdStock","staffProdImage","staffProdImageFile"].forEach(id => document.getElementById(id).value = "");
   document.getElementById("staffProdCategory").value = "General";
-  document.getElementById("staffProdPrice").value = "";
-  document.getElementById("staffProdStock").value = "";
-  document.getElementById("staffProdImage").value = "";
-  document.getElementById("staffProdImageFile").value = "";
   document.getElementById("staffProdImagePreview").style.display = "none";
 }
 
@@ -3345,54 +2978,30 @@ async function saveProductFromStaffPortal() {
   const price = Number(document.getElementById("staffProdPrice").value);
   const stock = Math.max(0, parseInt(document.getElementById("staffProdStock").value, 10) || 0);
   const image = document.getElementById("staffProdImage").value.trim();
-
-  if (!name || isNaN(price) || price <= 0) {
-    showToast("Please enter a valid product name and price.");
-    return;
-  }
+  if (!name || isNaN(price) || price <= 0) { showToast("Enter valid product name and price."); return; }
 
   let targetProd = null;
   if (editingStaffProdId) {
     targetProd = products.find(p => p.id === editingStaffProdId);
-    if (targetProd) {
-      Object.assign(targetProd, { name, category, price, stock, active: stock > 0, image });
-    }
-    showToast(`Updated ${name}`);
+    if (targetProd) Object.assign(targetProd, { name, category, price, stock, active: stock > 0, image });
   } else {
-    targetProd = {
-      id: "p_" + Date.now(),
-      name,
-      category,
-      price,
-      stock,
-      active: stock > 0,
-      image
-    };
+    targetProd = { id: "p_" + Date.now(), name, category, price, stock, active: stock > 0, image };
     products.unshift(targetProd);
-    showToast(`Added ${name}`);
   }
   if (targetProd) await upsertProductRemote(targetProd);
-  clearStaffProductForm();
-  staffActiveTab = "availability";
-  renderStaffPortal();
-  renderProducts();
+  clearStaffProductForm(); staffActiveTab = "availability"; renderStaffPortal(); renderProducts();
 }
 
 function handleStaffProductImageFile(input) {
-  const file = input.files?.[0];
-  if (!file) return;
+  const file = input.files?.[0]; if (!file) return;
   const reader = new FileReader();
-  reader.onload = () => {
-    document.getElementById("staffProdImage").value = reader.result;
-    syncStaffImagePreviewFromInput();
-  };
+  reader.onload = () => { document.getElementById("staffProdImage").value = reader.result; syncStaffImagePreviewFromInput(); };
   reader.readAsDataURL(file);
 }
 function syncStaffImagePreviewFromInput() {
   const val = document.getElementById("staffProdImage").value.trim();
   const img = document.getElementById("staffProdImagePreview");
-  if (val) { img.src = val; img.style.display = "block"; }
-  else { img.style.display = "none"; }
+  if (val) { img.src = val; img.style.display = "block"; } else { img.style.display = "none"; }
 }
 
 async function createDeliveryStaffByManager() {
@@ -3400,21 +3009,11 @@ async function createDeliveryStaffByManager() {
   const userId = document.getElementById("mgrNewDelId").value.trim();
   const password = document.getElementById("mgrNewDelPass").value.trim();
   const msg = document.getElementById("mgrDelStaffMsg");
-
-  if (!name || !userId || password.length < 4) {
-    msg.innerHTML = `<span style="color:#b52b2b;">Enter name, user ID, and password (min 4 chars).</span>`;
-    return;
-  }
-  if (staffAccounts.some(s => s.userId === userId)) {
-    msg.innerHTML = `<span style="color:#b52b2b;">User ID already exists.</span>`;
-    return;
-  }
+  if (!name || !userId || password.length < 4) { msg.innerHTML = `<span style="color:#b52b2b;">Enter name, user ID, and password (min 4 chars).</span>`; return; }
+  if (staffAccounts.some(s => s.userId === userId)) { msg.innerHTML = `<span style="color:#b52b2b;">User ID already exists.</span>`; return; }
   const newStaff = { id: "st_" + Date.now(), name, role: "delivery", userId, password };
-  staffAccounts.push(newStaff);
-  await upsertStaffRemote(newStaff);
-  document.getElementById("mgrNewDelName").value = "";
-  document.getElementById("mgrNewDelId").value = "";
-  document.getElementById("mgrNewDelPass").value = "";
+  staffAccounts.push(newStaff); await upsertStaffRemote(newStaff);
+  ["mgrNewDelName","mgrNewDelId","mgrNewDelPass"].forEach(id => document.getElementById(id).value = "");
   msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Created delivery account "${escapeHtml(userId)}".</span>`;
   renderManagerDeliveryStaffList();
 }
@@ -3435,28 +3034,17 @@ async function saveDeliveryChargeFromInput(inputId, msgId) {
   settings.deliveryCharge = isNaN(val) ? 20 : val;
   await saveSettingsRemote();
   document.getElementById(msgId).innerHTML = `<span style="color:#15803d;font-weight:700;">Delivery charge updated to &#8377;${settings.deliveryCharge}.</span>`;
-  renderProducts();
-  showToast(`Delivery charge set to ₹${settings.deliveryCharge}`);
+  renderProducts(); showToast(`Delivery charge set to ₹${settings.deliveryCharge}`);
 }
 
-/* ADMIN LOGIN & DASHBOARD */
 function loginAdmin() {
-  if (getRoleType() !== "guest") {
-    showToast("Logout first before signing in to Admin.");
-    return;
-  }
+  if (getRoleType() !== "guest") { showToast("Logout first before signing in."); return; }
   const email = document.getElementById("adminEmail").value.trim();
   const pass = document.getElementById("adminPassword").value.trim();
   const msg = document.getElementById("loginMessage");
-  if (!email || !pass) {
-    msg.innerHTML = `<div class="error-box">Please enter admin email and password.</div>`;
-    return;
-  }
+  if (!email || !pass) { msg.innerHTML = `<div class="error-box">Please enter admin email and password.</div>`; return; }
   currentUser = { name: "Admin", email, isAdmin: true, isStaff: false };
-  saveSession();
-  updateNavAndUserBar();
-  showToast("Logged in as Admin");
-  showAdminPanel();
+  saveSession(); updateNavAndUserBar(); showToast("Logged in as Admin"); showAdminPanel();
 }
 
 function renderAdminPanel() {
@@ -3468,6 +3056,7 @@ function renderAdminPanel() {
     <div class="stat-card warn"><div class="stat-label">Products</div><div class="stat-value">${products.length}</div></div>
     <div class="stat-card info-card"><div class="stat-label">Staff Accounts</div><div class="stat-value">${staffAccounts.length}</div></div>
   `;
+  syncStoreLocationUi();
   document.getElementById("adminDeliveryChargeInput").value = settings.deliveryCharge;
   renderAdminStaffAccounts();
   renderAdminProducts();
@@ -3480,40 +3069,25 @@ async function createStaffAccountByAdmin() {
   const userId = document.getElementById("newStaffUserId").value.trim();
   const password = document.getElementById("newStaffPassword").value.trim();
   const msg = document.getElementById("staffAccountAdminMsg");
-
-  if (!name || !userId || password.length < 4) {
-    msg.innerHTML = `<span style="color:#b52b2b;">Please complete all fields (password min 4 chars).</span>`;
-    return;
-  }
-  if (staffAccounts.some(s => s.userId === userId)) {
-    msg.innerHTML = `<span style="color:#b52b2b;">User ID already exists.</span>`;
-    return;
-  }
+  if (!name || !userId || password.length < 4) { msg.innerHTML = `<span style="color:#b52b2b;">Complete all fields (password min 4 chars).</span>`; return; }
+  if (staffAccounts.some(s => s.userId === userId)) { msg.innerHTML = `<span style="color:#b52b2b;">User ID already exists.</span>`; return; }
   const newStaff = { id: "st_" + Date.now(), name, role, userId, password };
-  staffAccounts.push(newStaff);
-  await upsertStaffRemote(newStaff);
-  document.getElementById("newStaffName").value = "";
-  document.getElementById("newStaffUserId").value = "";
-  document.getElementById("newStaffPassword").value = "";
+  staffAccounts.push(newStaff); await upsertStaffRemote(newStaff);
+  ["newStaffName","newStaffUserId","newStaffPassword"].forEach(id => document.getElementById(id).value = "");
   msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Staff ID "${escapeHtml(userId)}" created!</span>`;
   renderAdminStaffAccounts();
 }
 
 async function deleteStaffAccount(id) {
   staffAccounts = staffAccounts.filter(s => s.id !== id);
-  await removeStaffRemote(id);
-  renderAdminStaffAccounts();
+  await removeStaffRemote(id); renderAdminStaffAccounts();
 }
 
 function renderAdminStaffAccounts() {
-  const el = document.getElementById("adminStaffAccountsList");
-  el.innerHTML = staffAccounts.map(s => `
+  document.getElementById("adminStaffAccountsList").innerHTML = staffAccounts.map(s => `
     <div class="order-card" style="padding:10px 12px;margin-bottom:8px;">
       <div class="order-card-head" style="margin-bottom:4px;">
-        <div>
-          <b>${escapeHtml(s.name)}</b>
-          <span class="${s.role === "manager" ? "role-tag-manager" : "role-tag-delivery"}">${escapeHtml(s.role)}</span>
-        </div>
+        <div><b>${escapeHtml(s.name)}</b> <span class="${s.role === "manager" ? "role-tag-manager" : "role-tag-delivery"}">${escapeHtml(s.role)}</span></div>
         <button type="button" class="danger" style="padding:5px 10px;font-size:12px;margin:0;" onclick="deleteStaffAccount('${s.id}')">Remove</button>
       </div>
       <div class="small">User ID: <b>${escapeHtml(s.userId)}</b> &bull; Password: <b>${escapeHtml(s.password)}</b></div>
@@ -3522,34 +3096,23 @@ function renderAdminStaffAccounts() {
 }
 
 function handleProductImageFile(input) {
-  const file = input.files?.[0];
-  if (!file) return;
+  const file = input.files?.[0]; if (!file) return;
   const reader = new FileReader();
-  reader.onload = () => {
-    document.getElementById("productImage").value = reader.result;
-    syncImagePreviewFromInput();
-  };
+  reader.onload = () => { document.getElementById("productImage").value = reader.result; syncImagePreviewFromInput(); };
   reader.readAsDataURL(file);
 }
 function syncImagePreviewFromInput() {
   const val = document.getElementById("productImage").value.trim();
   const img = document.getElementById("productImagePreview");
-  if (val) { img.src = val; img.style.display = "block"; }
-  else { img.style.display = "none"; }
+  if (val) { img.src = val; img.style.display = "block"; } else { img.style.display = "none"; }
 }
-
 function clearForm() {
   editingAdminProdId = null;
-  document.getElementById("productName").value = "";
+  ["productName","productPrice","productStock","productImage","productImageFile"].forEach(id => document.getElementById(id).value = "");
   document.getElementById("productCategory").value = "General";
-  document.getElementById("productPrice").value = "";
-  document.getElementById("productStock").value = "";
-  document.getElementById("productImage").value = "";
-  document.getElementById("productImageFile").value = "";
   document.getElementById("productImagePreview").style.display = "none";
   document.getElementById("productMessage").textContent = "";
 }
-
 async function saveProduct() {
   const name = document.getElementById("productName").value.trim();
   const category = document.getElementById("productCategory").value;
@@ -3557,11 +3120,7 @@ async function saveProduct() {
   const stock = Math.max(0, parseInt(document.getElementById("productStock").value, 10) || 0);
   const image = document.getElementById("productImage").value.trim();
   const msg = document.getElementById("productMessage");
-
-  if (!name || isNaN(price) || price <= 0) {
-    msg.innerHTML = `<span style="color:#b52b2b;">Enter valid product name and price.</span>`;
-    return;
-  }
+  if (!name || isNaN(price) || price <= 0) { msg.innerHTML = `<span style="color:#b52b2b;">Enter valid product name and price.</span>`; return; }
 
   let targetProd = null;
   if (editingAdminProdId) {
@@ -3572,15 +3131,11 @@ async function saveProduct() {
     products.unshift(targetProd);
   }
   if (targetProd) await upsertProductRemote(targetProd);
-  clearForm();
-  renderAdminProducts();
-  renderProducts();
+  clearForm(); renderAdminProducts(); renderProducts();
   msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Product saved!</span>`;
 }
-
 function editAdminProduct(id) {
-  const p = products.find(i => i.id === id);
-  if (!p) return;
+  const p = products.find(i => i.id === id); if (!p) return;
   editingAdminProdId = p.id;
   document.getElementById("productName").value = p.name;
   document.getElementById("productCategory").value = p.category || "General";
@@ -3589,14 +3144,10 @@ function editAdminProduct(id) {
   document.getElementById("productImage").value = p.image || "";
   syncImagePreviewFromInput();
 }
-
 async function deleteAdminProduct(id) {
   products = products.filter(p => p.id !== id);
-  await removeProductRemote(id);
-  renderAdminProducts();
-  renderProducts();
+  await removeProductRemote(id); renderAdminProducts(); renderProducts();
 }
-
 function renderAdminProducts() {
   document.getElementById("adminProducts").innerHTML = `
     <div class="data-table-wrap">
@@ -3620,7 +3171,6 @@ function renderAdminProducts() {
     </div>
   `;
 }
-
 function renderAdminOrders() {
   document.getElementById("adminOrders").innerHTML = orders.map(o => `
     <div class="order-card">
@@ -3628,7 +3178,7 @@ function renderAdminOrders() {
         <b>Order #${escapeHtml(o.id)}</b> — ${escapeHtml(o.customerName)} (${escapeHtml(o.customerMobile)})
         <span class="${statusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
       </div>
-      <div class="small"><b>Location:</b> ${escapeHtml(o.address)} &bull; <b>Total:</b> &#8377;${Number(o.total).toFixed(0)}</div>
+      <div class="small"><b>City:</b> ${escapeHtml(o.city || "—")} &bull; <b>Location:</b> ${escapeHtml(o.address)} &bull; <b>Total:</b> &#8377;${Number(o.total).toFixed(0)}</div>
       <div class="order-controls-row">
         <select onchange="updateOrderStatus('${o.id}', this.value)">
           ${["Order Placed", "Packed & Ready", "Out for Delivery", "Delivered", "Cancelled"].map(st =>
@@ -3643,67 +3193,27 @@ function renderAdminOrders() {
 function refreshAdminOrders() { renderAdminOrders(); showToast("Admin orders refreshed"); }
 
 Object.assign(window, {
-  showShop,
-  showCart,
-  showMyAccount,
-  showCheckout,
-  showMyOrders,
-  showTrackOrder,
-  showCustomerAuth,
-  showStaffLogin,
-  showAdminLogin,
-  showStaffPortal,
-  showAdminPanel,
-  handleMobileAccountTap,
-  logoutUser,
-  goToSlide,
-  nextSlide,
-  prevSlide,
-  selectCategory,
-  toggleInStockFilter,
-  addToCart,
-  changeCartQty,
-  detectCustomerLocation,
-  handleAddressChange,
-  placeOrder,
-  handleTrackOrder,
-  openOrderBill,
-  printConfirmedOrder,
-  closeBillModal,
-  handleBillBackdropClick,
-  switchCustomerAuthMode,
-  submitCustomerAuth,
-  saveAccountProfile,
-  refreshCustomerOrders,
-  syncStaffLoginHint,
-  quickStaffDemoLogin,
-  loginStaffAccount,
-  setStaffSubTab,
-  updateOrderStatus,
-  toggleProductAvailability,
-  adjustProductStock,
-  startEditStaffProduct,
-  clearStaffProductForm,
-  saveProductFromStaffPortal,
-  handleStaffProductImageFile,
-  syncStaffImagePreviewFromInput,
-  createDeliveryStaffByManager,
-  saveDeliveryChargeFromInput,
-  loginAdmin,
-  createStaffAccountByAdmin,
-  deleteStaffAccount,
-  handleProductImageFile,
-  syncImagePreviewFromInput,
-  clearForm,
-  saveProduct,
-  editAdminProduct,
-  deleteAdminProduct,
+  showShop, showCart, showMyAccount, showCheckout, showMyOrders, showTrackOrder,
+  showCustomerAuth, showStaffLogin, showAdminLogin, showStaffPortal, showAdminPanel,
+  handleMobileAccountTap, logoutUser, goToSlide, nextSlide, prevSlide,
+  selectCategory, toggleInStockFilter, addToCart, changeCartQty,
+  fetchStoreGpsLocation, saveStoreLocationFromAdmin, saveStoreLocationFromStaff,
+  detectCustomerLocation, handleAddressChange, placeOrder, handleTrackOrder,
+  openOrderBill, printConfirmedOrder, closeBillModal, handleBillBackdropClick,
+  switchCustomerAuthMode, submitCustomerAuth, saveAccountProfile, refreshCustomerOrders,
+  syncStaffLoginHint, quickStaffDemoLogin, loginStaffAccount, setStaffSubTab,
+  updateOrderStatus, toggleProductAvailability, adjustProductStock, startEditStaffProduct,
+  clearStaffProductForm, saveProductFromStaffPortal, handleStaffProductImageFile,
+  syncStaffImagePreviewFromInput, createDeliveryStaffByManager, saveDeliveryChargeFromInput,
+  loginAdmin, createStaffAccountByAdmin, deleteStaffAccount, handleProductImageFile,
+  syncImagePreviewFromInput, clearForm, saveProduct, editAdminProduct, deleteAdminProduct,
   refreshAdminOrders
 });
 
 /* INIT */
 initBrandLogo();
 loadLocalCache();
+syncStoreLocationUi();
 updateCartBadges();
 updateNavAndUserBar();
 renderCarousel();
@@ -3712,7 +3222,7 @@ initFirebaseSync();
 </script>
 
 <footer class="site-footer">
-  <b>Greenleaf Grocery</b> &bull; Freshness at Your Doorstep &bull; Manager &amp; Delivery Operations &bull; Cash on Delivery
+  <b>Greenleaf Grocery</b> &bull; Freshness at Your Doorstep &bull; 5 km Store Radius &bull; Cash on Delivery
 </footer>
 
 </body>
