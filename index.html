@@ -156,6 +156,24 @@ header{
   white-space:nowrap;
   box-shadow:0 2px 8px rgba(0,0,0,0.12);
 }
+.sync-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  padding:4px 10px;
+  border-radius:999px;
+  font-size:10.5px;
+  font-weight:800;
+  white-space:nowrap;
+  background:#ecfdf3;
+  color:#14532d;
+  border:1px solid #86efac;
+}
+.sync-pill.offline{
+  background:#fff7ed;
+  color:#9a3412;
+  border-color:#fdba74;
+}
 
 /* MERGED FRESH GROCERY PRODUCTS BAR INSIDE HEADER */
 .merged-products-banner{
@@ -241,7 +259,7 @@ header{
   .header-copy p{
     font-size:10px;
   }
-  .header-pill{
+  .header-pill, .sync-pill{
     font-size:10px;
     padding:3px 8px;
   }
@@ -1284,6 +1302,7 @@ input:focus,textarea:focus,select:focus{
       </div>
     </div>
     <div class="header-right-cluster">
+      <div id="firebaseSyncStatus" class="sync-pill offline">&#9203; Local Cache Mode</div>
       <div class="header-pill">&#9989; Multi-City Stores &bull; 5 km Radius</div>
     </div>
   </div>
@@ -1733,7 +1752,29 @@ input:focus,textarea:focus,select:focus{
 
 <div id="printBillArea"></div>
 
-<script>
+<script type="module">
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  doc,
+  setDoc,
+  deleteDoc,
+  onSnapshot,
+  getDocs,
+  writeBatch
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// Apne Firebase Console -> Project Settings -> General -> Your apps se config yahan daalein:
+const FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+
 const LOGO_SRC = "1000103922.png";
 
 const STORAGE_KEYS = {
@@ -1784,7 +1825,8 @@ const DEFAULT_ORDERS = [
     subtotal: 382,
     deliveryCharge: 20,
     total: 402,
-    createdAt: "Today, 09:15 AM"
+    createdAt: "Today, 09:15 AM",
+    sortTs: 1733640900000
   },
   {
     id: "GL1002",
@@ -1804,7 +1846,8 @@ const DEFAULT_ORDERS = [
     subtotal: 586,
     deliveryCharge: 0,
     total: 586,
-    createdAt: "Today, 10:05 AM"
+    createdAt: "Today, 10:05 AM",
+    sortTs: 1733643900000
   },
   {
     id: "GL1003",
@@ -1824,7 +1867,8 @@ const DEFAULT_ORDERS = [
     subtotal: 300,
     deliveryCharge: 20,
     total: 320,
-    createdAt: "Today, 08:20 AM"
+    createdAt: "Today, 08:20 AM",
+    sortTs: 1733637600000
   }
 ];
 
@@ -1851,6 +1895,9 @@ const SLIDES = [
 
 const ORDER_STAGES = ["Order Placed", "Packed & Ready", "Out for Delivery", "Delivered"];
 
+let db = null;
+let isFirebaseConnected = false;
+
 let products = [];
 let orders = [];
 let staffAccounts = [];
@@ -1860,14 +1907,25 @@ let currentUser = null;
 let currentSlide = 0;
 let activeCategory = "All";
 let inStockOnly = false;
-let customerOrderFilter = "ALL";
-let staffActiveTab = "all";
+let staffActiveTab = "orders";
 let editingStaffProdId = null;
 let editingAdminProdId = null;
 let lastBillHtml = "";
 let customerAuthMode = "login";
 
-function loadState() {
+function updateSyncPill(connected, labelText) {
+  const el = document.getElementById("firebaseSyncStatus");
+  if (!el) return;
+  if (connected) {
+    el.className = "sync-pill";
+    el.innerHTML = `&#9889; ${escapeHtml(labelText || "Firebase Live Sync")}`;
+  } else {
+    el.className = "sync-pill offline";
+    el.innerHTML = `&#9203; ${escapeHtml(labelText || "Local Cache (Add Firebase Config)")}`;
+  }
+}
+
+function loadLocalCache() {
   try {
     products = JSON.parse(localStorage.getItem(STORAGE_KEYS.products)) || structuredClone(DEFAULT_PRODUCTS);
     orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders)) || structuredClone(DEFAULT_ORDERS);
@@ -1884,14 +1942,184 @@ function loadState() {
   }
 }
 
-function saveProducts() { localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products)); }
-function saveOrders() { localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders)); }
-function saveStaff() { localStorage.setItem(STORAGE_KEYS.staff, JSON.stringify(staffAccounts)); }
-function saveSettings() { localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings)); }
-function saveCart() { localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart)); updateCartBadges(); }
+function cacheLocally() {
+  localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+  localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
+  localStorage.setItem(STORAGE_KEYS.staff, JSON.stringify(staffAccounts));
+  localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
+}
+
+function saveCart() {
+  localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart));
+  updateCartBadges();
+}
+
 function saveSession() {
   if (currentUser) localStorage.setItem(STORAGE_KEYS.session, JSON.stringify(currentUser));
   else localStorage.removeItem(STORAGE_KEYS.session);
+}
+
+async function upsertProductRemote(prod) {
+  cacheLocally();
+  if (!db || !isFirebaseConnected) return;
+  try {
+    await setDoc(doc(db, "gl_products", prod.id), prod, { merge: true });
+  } catch (err) {
+    console.error("Firestore product write failed:", err);
+    showToast("Saved locally; check Firestore permissions.");
+  }
+}
+
+async function removeProductRemote(id) {
+  cacheLocally();
+  if (!db || !isFirebaseConnected) return;
+  try {
+    await deleteDoc(doc(db, "gl_products", id));
+  } catch (err) {
+    console.error("Firestore product delete failed:", err);
+  }
+}
+
+async function upsertOrderRemote(order) {
+  cacheLocally();
+  if (!db || !isFirebaseConnected) return;
+  try {
+    await setDoc(doc(db, "gl_orders", order.id), order, { merge: true });
+  } catch (err) {
+    console.error("Firestore order write failed:", err);
+    showToast("Saved locally; check Firestore permissions.");
+  }
+}
+
+async function upsertStaffRemote(staff) {
+  cacheLocally();
+  if (!db || !isFirebaseConnected) return;
+  try {
+    await setDoc(doc(db, "gl_staff", staff.id), staff, { merge: true });
+  } catch (err) {
+    console.error("Firestore staff write failed:", err);
+  }
+}
+
+async function removeStaffRemote(id) {
+  cacheLocally();
+  if (!db || !isFirebaseConnected) return;
+  try {
+    await deleteDoc(doc(db, "gl_staff", id));
+  } catch (err) {
+    console.error("Firestore staff delete failed:", err);
+  }
+}
+
+async function saveSettingsRemote() {
+  cacheLocally();
+  if (!db || !isFirebaseConnected) return;
+  try {
+    await setDoc(doc(db, "gl_settings", "store"), settings, { merge: true });
+  } catch (err) {
+    console.error("Firestore settings write failed:", err);
+  }
+}
+
+async function seedDefaultCollectionsIfEmpty() {
+  const [prodSnap, ordSnap, staffSnap] = await Promise.all([
+    getDocs(collection(db, "gl_products")),
+    getDocs(collection(db, "gl_orders")),
+    getDocs(collection(db, "gl_staff"))
+  ]);
+
+  const batch = writeBatch(db);
+  let hasBatchWrites = false;
+
+  if (prodSnap.empty) {
+    DEFAULT_PRODUCTS.forEach(p => {
+      batch.set(doc(db, "gl_products", p.id), p);
+    });
+    hasBatchWrites = true;
+  }
+  if (ordSnap.empty) {
+    DEFAULT_ORDERS.forEach(o => {
+      batch.set(doc(db, "gl_orders", o.id), o);
+    });
+    hasBatchWrites = true;
+  }
+  if (staffSnap.empty) {
+    DEFAULT_STAFF.forEach(s => {
+      batch.set(doc(db, "gl_staff", s.id), s);
+    });
+    hasBatchWrites = true;
+  }
+
+  if (hasBatchWrites) {
+    await batch.commit();
+  }
+  await setDoc(doc(db, "gl_settings", "store"), settings, { merge: true });
+}
+
+function rerenderActiveViews() {
+  renderProducts();
+  if (!document.getElementById("cart").classList.contains("hidden")) renderCart();
+  if (!document.getElementById("myOrders").classList.contains("hidden")) renderCustomerOrders();
+  if (!document.getElementById("staffPortal").classList.contains("hidden")) renderStaffPortal();
+  if (!document.getElementById("adminPanel").classList.contains("hidden")) renderAdminPanel();
+}
+
+async function initFirebaseSync() {
+  const hasConfig = FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId;
+  if (!hasConfig) {
+    updateSyncPill(false, "Local Cache (Add Firebase Config)");
+    return;
+  }
+
+  try {
+    const app = getApps().length ? getApps()[0] : initializeApp(FIREBASE_CONFIG);
+    db = getFirestore(app);
+    isFirebaseConnected = true;
+    updateSyncPill(true, "Firebase Live Sync");
+
+    await seedDefaultCollectionsIfEmpty();
+
+    onSnapshot(collection(db, "gl_products"), snap => {
+      const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (list.length) {
+        products = list;
+        localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+        rerenderActiveViews();
+      }
+    });
+
+    onSnapshot(collection(db, "gl_orders"), snap => {
+      const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      list.sort((a, b) => (b.sortTs || 0) - (a.sortTs || 0));
+      if (list.length) {
+        orders = list;
+        localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
+        rerenderActiveViews();
+      }
+    });
+
+    onSnapshot(collection(db, "gl_staff"), snap => {
+      const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (list.length) {
+        staffAccounts = list;
+        localStorage.setItem(STORAGE_KEYS.staff, JSON.stringify(staffAccounts));
+        rerenderActiveViews();
+      }
+    });
+
+    onSnapshot(doc(db, "gl_settings", "store"), snap => {
+      if (snap.exists()) {
+        settings = Object.assign({ deliveryCharge: 20, freeDeliveryMin: 500 }, snap.data());
+        localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
+        syncDeliveryOfferLabels();
+        rerenderActiveViews();
+      }
+    });
+  } catch (err) {
+    console.error("Firebase initialization failed:", err);
+    isFirebaseConnected = false;
+    updateSyncPill(false, "Offline / Local Fallback");
+  }
 }
 
 function escapeHtml(str) {
@@ -2276,7 +2504,7 @@ function handleAddressChange() {
   }
 }
 
-function placeOrder() {
+async function placeOrder() {
   if (!cart.length) { showToast("Cart is empty."); return; }
   const name = document.getElementById("customerName").value.trim();
   const mobile = document.getElementById("customerMobile").value.trim();
@@ -2296,12 +2524,12 @@ function placeOrder() {
     }
   }
 
-  cart.forEach(item => {
+  for (const item of cart) {
     const prod = products.find(p => p.id === item.id);
     prod.stock = Math.max(0, Number(prod.stock) - item.qty);
     if (prod.stock === 0) prod.active = false;
-  });
-  saveProducts();
+    await upsertProductRemote(prod);
+  }
 
   const { subtotal, deliveryCharge, total } = computeTotals();
   const lat = document.getElementById("deliveryLat").value || "23.7957";
@@ -2323,11 +2551,12 @@ function placeOrder() {
     subtotal,
     deliveryCharge,
     total,
-    createdAt: new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" })
+    createdAt: new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" }),
+    sortTs: Date.now()
   };
 
   orders.unshift(newOrder);
-  saveOrders();
+  await upsertOrderRemote(newOrder);
 
   cart = [];
   saveCart();
@@ -2500,7 +2729,7 @@ function saveAccountProfile() {
 
 function renderCustomerOrders() {
   const list = document.getElementById("customerOrdersList");
-  const visible = orders.filter(o => !currentUser?.mobile || o.customerMobile === currentUser.mobile || true);
+  const visible = orders;
   if (!visible.length) {
     list.innerHTML = `<p class="small">No orders yet.</p>`;
     return;
@@ -2756,11 +2985,11 @@ function renderDeliveryStaffOrders() {
   }).join("");
 }
 
-function updateOrderStatus(orderId, newStatus) {
+async function updateOrderStatus(orderId, newStatus) {
   const ord = orders.find(o => o.id === orderId);
   if (!ord) return;
   ord.status = newStatus;
-  saveOrders();
+  await upsertOrderRemote(ord);
   showToast(`Order #${orderId} → ${newStatus}`);
   if (currentUser?.isStaff) renderStaffPortal();
   if (currentUser?.isAdmin) renderAdminPanel();
@@ -2824,7 +3053,7 @@ function renderStaffProductsList() {
   `;
 }
 
-function toggleProductAvailability(id) {
+async function toggleProductAvailability(id) {
   const prod = products.find(p => p.id === id);
   if (!prod) return;
   const currentlyAvail = isProductAvailable(prod);
@@ -2836,18 +3065,18 @@ function toggleProductAvailability(id) {
     if (Number(prod.stock || 0) <= 0) prod.stock = 10;
     showToast(`${prod.name} marked Available (Stock: ${prod.stock})`);
   }
-  saveProducts();
+  await upsertProductRemote(prod);
   renderStaffPortal();
   renderProducts();
 }
 
-function adjustProductStock(id, delta) {
+async function adjustProductStock(id, delta) {
   const prod = products.find(p => p.id === id);
   if (!prod) return;
   const next = Math.max(0, Number(prod.stock || 0) + delta);
   prod.stock = next;
   prod.active = next > 0;
-  saveProducts();
+  await upsertProductRemote(prod);
   showToast(`${prod.name} stock: ${next}`);
   renderStaffPortal();
   renderProducts();
@@ -2880,7 +3109,7 @@ function clearStaffProductForm() {
   document.getElementById("staffProdImagePreview").style.display = "none";
 }
 
-function saveProductFromStaffPortal() {
+async function saveProductFromStaffPortal() {
   const name = document.getElementById("staffProdName").value.trim();
   const category = document.getElementById("staffProdCategory").value;
   const price = Number(document.getElementById("staffProdPrice").value);
@@ -2892,19 +3121,15 @@ function saveProductFromStaffPortal() {
     return;
   }
 
+  let targetProd = null;
   if (editingStaffProdId) {
-    const prod = products.find(p => p.id === editingStaffProdId);
-    if (prod) {
-      prod.name = name;
-      prod.category = category;
-      prod.price = price;
-      prod.stock = stock;
-      prod.active = stock > 0;
-      prod.image = image;
+    targetProd = products.find(p => p.id === editingStaffProdId);
+    if (targetProd) {
+      Object.assign(targetProd, { name, category, price, stock, active: stock > 0, image });
     }
     showToast(`Updated ${name}`);
   } else {
-    products.unshift({
+    targetProd = {
       id: "p_" + Date.now(),
       name,
       category,
@@ -2912,10 +3137,11 @@ function saveProductFromStaffPortal() {
       stock,
       active: stock > 0,
       image
-    });
+    };
+    products.unshift(targetProd);
     showToast(`Added ${name}`);
   }
-  saveProducts();
+  if (targetProd) await upsertProductRemote(targetProd);
   clearStaffProductForm();
   staffActiveTab = "availability";
   renderStaffPortal();
@@ -2939,7 +3165,7 @@ function syncStaffImagePreviewFromInput() {
   else { img.style.display = "none"; }
 }
 
-function createDeliveryStaffByManager() {
+async function createDeliveryStaffByManager() {
   const name = document.getElementById("mgrNewDelName").value.trim();
   const userId = document.getElementById("mgrNewDelId").value.trim();
   const password = document.getElementById("mgrNewDelPass").value.trim();
@@ -2953,8 +3179,9 @@ function createDeliveryStaffByManager() {
     msg.innerHTML = `<span style="color:#b52b2b;">User ID already exists.</span>`;
     return;
   }
-  staffAccounts.push({ id: "st_" + Date.now(), name, role: "delivery", userId, password });
-  saveStaff();
+  const newStaff = { id: "st_" + Date.now(), name, role: "delivery", userId, password };
+  staffAccounts.push(newStaff);
+  await upsertStaffRemote(newStaff);
   document.getElementById("mgrNewDelName").value = "";
   document.getElementById("mgrNewDelId").value = "";
   document.getElementById("mgrNewDelPass").value = "";
@@ -2973,10 +3200,10 @@ function renderManagerDeliveryStaffList() {
   `).join("");
 }
 
-function saveDeliveryChargeFromInput(inputId, msgId) {
+async function saveDeliveryChargeFromInput(inputId, msgId) {
   const val = Math.max(0, Number(document.getElementById(inputId).value));
   settings.deliveryCharge = isNaN(val) ? 20 : val;
-  saveSettings();
+  await saveSettingsRemote();
   document.getElementById(msgId).innerHTML = `<span style="color:#15803d;font-weight:700;">Delivery charge updated to &#8377;${settings.deliveryCharge}.</span>`;
   renderProducts();
   showToast(`Delivery charge set to ₹${settings.deliveryCharge}`);
@@ -3012,7 +3239,7 @@ function renderAdminPanel() {
   renderAdminOrders();
 }
 
-function createStaffAccountByAdmin() {
+async function createStaffAccountByAdmin() {
   const role = document.getElementById("newStaffRole").value;
   const name = document.getElementById("newStaffName").value.trim();
   const userId = document.getElementById("newStaffUserId").value.trim();
@@ -3027,8 +3254,9 @@ function createStaffAccountByAdmin() {
     msg.innerHTML = `<span style="color:#b52b2b;">User ID already exists.</span>`;
     return;
   }
-  staffAccounts.push({ id: "st_" + Date.now(), name, role, userId, password });
-  saveStaff();
+  const newStaff = { id: "st_" + Date.now(), name, role, userId, password };
+  staffAccounts.push(newStaff);
+  await upsertStaffRemote(newStaff);
   document.getElementById("newStaffName").value = "";
   document.getElementById("newStaffUserId").value = "";
   document.getElementById("newStaffPassword").value = "";
@@ -3036,9 +3264,9 @@ function createStaffAccountByAdmin() {
   renderAdminStaffAccounts();
 }
 
-function deleteStaffAccount(id) {
+async function deleteStaffAccount(id) {
   staffAccounts = staffAccounts.filter(s => s.id !== id);
-  saveStaff();
+  await removeStaffRemote(id);
   renderAdminStaffAccounts();
 }
 
@@ -3087,7 +3315,7 @@ function clearForm() {
   document.getElementById("productMessage").textContent = "";
 }
 
-function saveProduct() {
+async function saveProduct() {
   const name = document.getElementById("productName").value.trim();
   const category = document.getElementById("productCategory").value;
   const price = Number(document.getElementById("productPrice").value);
@@ -3100,13 +3328,15 @@ function saveProduct() {
     return;
   }
 
+  let targetProd = null;
   if (editingAdminProdId) {
-    const p = products.find(i => i.id === editingAdminProdId);
-    if (p) Object.assign(p, { name, category, price, stock, active: stock > 0, image });
+    targetProd = products.find(i => i.id === editingAdminProdId);
+    if (targetProd) Object.assign(targetProd, { name, category, price, stock, active: stock > 0, image });
   } else {
-    products.unshift({ id: "p_" + Date.now(), name, category, price, stock, active: stock > 0, image });
+    targetProd = { id: "p_" + Date.now(), name, category, price, stock, active: stock > 0, image };
+    products.unshift(targetProd);
   }
-  saveProducts();
+  if (targetProd) await upsertProductRemote(targetProd);
   clearForm();
   renderAdminProducts();
   renderProducts();
@@ -3125,9 +3355,9 @@ function editAdminProduct(id) {
   syncImagePreviewFromInput();
 }
 
-function deleteAdminProduct(id) {
+async function deleteAdminProduct(id) {
   products = products.filter(p => p.id !== id);
-  saveProducts();
+  await removeProductRemote(id);
   renderAdminProducts();
   renderProducts();
 }
@@ -3177,12 +3407,72 @@ function renderAdminOrders() {
 }
 function refreshAdminOrders() { renderAdminOrders(); showToast("Admin orders refreshed"); }
 
+/* Expose inline event handlers to window (required inside ES module) */
+Object.assign(window, {
+  showShop,
+  showCart,
+  showMyAccount,
+  showCheckout,
+  showMyOrders,
+  showTrackOrder,
+  showCustomerAuth,
+  showStaffLogin,
+  showAdminLogin,
+  showStaffPortal,
+  showAdminPanel,
+  logoutUser,
+  goToSlide,
+  nextSlide,
+  prevSlide,
+  selectCategory,
+  toggleInStockFilter,
+  addToCart,
+  changeCartQty,
+  detectCustomerLocation,
+  handleAddressChange,
+  placeOrder,
+  handleTrackOrder,
+  openOrderBill,
+  printConfirmedOrder,
+  closeBillModal,
+  handleBillBackdropClick,
+  switchCustomerAuthMode,
+  submitCustomerAuth,
+  saveAccountProfile,
+  refreshCustomerOrders,
+  syncStaffLoginHint,
+  quickStaffDemoLogin,
+  loginStaffAccount,
+  setStaffSubTab,
+  updateOrderStatus,
+  toggleProductAvailability,
+  adjustProductStock,
+  startEditStaffProduct,
+  clearStaffProductForm,
+  saveProductFromStaffPortal,
+  handleStaffProductImageFile,
+  syncStaffImagePreviewFromInput,
+  createDeliveryStaffByManager,
+  saveDeliveryChargeFromInput,
+  loginAdmin,
+  createStaffAccountByAdmin,
+  deleteStaffAccount,
+  handleProductImageFile,
+  syncImagePreviewFromInput,
+  clearForm,
+  saveProduct,
+  editAdminProduct,
+  deleteAdminProduct,
+  refreshAdminOrders
+});
+
 /* INIT */
-loadState();
+loadLocalCache();
 updateCartBadges();
 updateNavAndUserBar();
 renderCarousel();
 renderProducts();
+initFirebaseSync();
 </script>
 
 <footer class="site-footer">
