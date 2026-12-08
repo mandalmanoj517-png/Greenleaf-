@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.json">
-<title>Greenleaf Grocery — Fresh From the Farm, Fast to Your Door</title>
-<link id="siteFavicon" rel="icon" type="image/png" href="1000103922.png">
+<title>Greenleaf Grocery — Freshness at Your Doorstep</title>
+<link id="siteFavicon" rel="icon" type="image/png" href="">
 
 <style>
 :root{
@@ -109,13 +109,13 @@ header{
   align-items:center;
   justify-content:center;
   flex-shrink:0;
-  width:56px;
-  height:32px;
+  width:64px;
+  height:36px;
   overflow:hidden;
 }
 .site-logo{
-  max-height:26px;
-  max-width:44px;
+  max-height:30px;
+  max-width:54px;
   width:auto;
   height:auto;
   object-fit:contain;
@@ -245,13 +245,13 @@ header{
     padding:7px 10px 8px;
   }
   .site-logo-wrap{
-    width:46px;
-    height:26px;
+    width:54px;
+    height:30px;
     padding:2px 5px;
   }
   .site-logo{
-    max-height:21px;
-    max-width:36px;
+    max-height:24px;
+    max-width:44px;
   }
   .header-copy h1{
     font-size:14.5px;
@@ -1257,7 +1257,7 @@ input:focus,textarea:focus,select:focus{
 #printBillArea{display:none}
 .bill-box{max-width:520px;margin:0 auto;background:#fff;padding:18px;border:1px solid #d5e4da;border-radius:12px;color:#1f2d23}
 .bill-header{text-align:center;border-bottom:2px dashed #15803d;padding-bottom:12px;margin-bottom:14px}
-.bill-logo{height:60px;width:auto;max-width:190px;object-fit:contain;margin:0 auto 6px;display:block}
+.bill-logo{height:64px;width:auto;max-width:210px;object-fit:contain;margin:0 auto 6px;display:block}
 .bill-header h2{margin:0 0 4px;color:#15803d}
 .bill-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
 .bill-table th,.bill-table td{border-bottom:1px solid #e2e8e4;padding:8px 6px;text-align:left}
@@ -1287,18 +1287,18 @@ input:focus,textarea:focus,select:focus{
 <body>
 
 <div class="promo-strip">
-  &#127807; Harvested at Dawn, Delivered to Your Door &bull; Free Delivery on Orders &#8377;500+ &bull; Cash on Delivery
+  &#127807; Freshness at Your Doorstep &bull; Free Delivery on Orders &#8377;500+ &bull; Cash on Delivery
 </div>
 
 <header>
   <div class="header-inner">
     <div class="brand-lockup">
       <div class="site-logo-wrap" id="headerLogoWrap">
-        <img src="1000103922.png" alt="Greenleaf Grocery Logo" class="site-logo" onerror="this.style.display='none'">
+        <img id="headerLogoImg" alt="Greenleaf Grocery Logo" class="site-logo">
       </div>
       <div class="header-copy">
         <h1>Greenleaf Grocery</h1>
-        <p>Fresh From the Farm, Fast to Your Door &#128666; Everyday Freshness You Can Trust</p>
+        <p>Freshness at Your Doorstep &#128666; Everyday Freshness You Can Trust</p>
       </div>
     </div>
     <div class="header-right-cluster">
@@ -1765,7 +1765,6 @@ import {
   writeBatch
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// Apne Firebase Console -> Project Settings -> General -> Your apps se config yahan daalein:
 const FIREBASE_CONFIG = {
   apiKey: "",
   authDomain: "",
@@ -1775,7 +1774,76 @@ const FIREBASE_CONFIG = {
   appId: ""
 };
 
-const LOGO_SRC = "1000103922.png";
+// Edited / Embedded GREENLEAF GROCERY logo (1000104019.png)
+const EMBEDDED_LOGO_SRC = "data:image/svg+xml;utf8," + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
+    <rect width="600" height="420" fill="#ffffff"/>
+    <!-- Speed lines behind cart -->
+    <rect x="82" y="108" width="66" height="8" rx="4" fill="#15803d"/>
+    <rect x="66" y="128" width="84" height="8" rx="4" fill="#15803d"/>
+    <rect x="92" y="148" width="58" height="8" rx="4" fill="#15803d"/>
+    <!-- Groceries inside cart -->
+    <g>
+      <!-- Greens -->
+      <circle cx="235" cy="96" r="24" fill="#22c55e"/>
+      <circle cx="255" cy="88" r="22" fill="#16a34a"/>
+      <circle cx="218" cy="104" r="18" fill="#4ade80"/>
+      <!-- Red apple -->
+      <circle cx="256" cy="118" r="19" fill="#ef4444"/>
+      <path d="M256 99 Q260 90 266 93" stroke="#15803d" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- Yellow pepper -->
+      <rect x="282" y="96" width="26" height="34" rx="12" fill="#f59e0b"/>
+      <path d="M295 96 L295 88" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- Milk carton -->
+      <polygon points="315,76 352,76 352,136 315,136" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+      <polygon points="315,76 333,62 352,76" fill="#60a5fa"/>
+      <rect x="352" y="76" width="16" height="60" fill="#e2e8f0"/>
+      <polygon points="352,76 368,76 352,62" fill="#3b82f6"/>
+      <text x="333.5" y="114" font-family="Arial, sans-serif" font-weight="900" font-size="13" fill="#1d4ed8" text-anchor="middle">MILK</text>
+      <!-- Bread baguette -->
+      <ellipse cx="388" cy="108" rx="16" ry="38" transform="rotate(24 388 108)" fill="#ea580c"/>
+      <path d="M380 90 L396 96 M375 104 L391 110 M370 118 L386 124" stroke="#fed7aa" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <!-- Shopping cart frame -->
+    <path d="M150 84 L176 84 L196 154 L362 154 L384 96 L184 96" fill="none" stroke="#0a3d1f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <polygon points="196,102 374,102 356,148 206,148" fill="#dcfce7" opacity="0.85"/>
+    <line x1="202" y1="125" x2="364" y2="125" stroke="#15803d" stroke-width="4"/>
+    <line x1="242" y1="102" x2="248" y2="148" stroke="#15803d" stroke-width="4"/>
+    <line x1="286" y1="102" x2="290" y2="148" stroke="#15803d" stroke-width="4"/>
+    <line x1="330" y1="102" x2="328" y2="148" stroke="#15803d" stroke-width="4"/>
+    <!-- Cart wheels -->
+    <circle cx="218" cy="174" r="14" fill="#0a3d1f"/>
+    <circle cx="218" cy="174" r="6" fill="#ffffff"/>
+    <circle cx="342" cy="174" r="14" fill="#0a3d1f"/>
+    <circle cx="342" cy="174" r="6" fill="#ffffff"/>
+    <!-- Swooshing leaf on right -->
+    <path d="M362 174 C410 174 452 132 456 68 C406 86 376 126 362 174 Z" fill="#16a34a"/>
+    <path d="M366 171 C402 142 428 110 452 74" fill="none" stroke="#dcfce7" stroke-width="3" stroke-linecap="round"/>
+    <path d="M140 176 C220 212 335 210 416 168 C332 198 222 198 140 176 Z" fill="#0a3d1f"/>
+    <!-- GREENLEAF text -->
+    <text x="300" y="254" font-family="'Arial Black', Impact, sans-serif" font-weight="900" font-size="56" text-anchor="middle" letter-spacing="1">
+      <tspan fill="#0a3d1f">GREEN</tspan><tspan fill="#65a30d">LEAF</tspan>
+    </text>
+    <!-- Leaf inside G -->
+    <path d="M58 238 C68 220 92 218 104 224 C90 238 74 244 58 238 Z" fill="#22c55e"/>
+    <!-- GROCERY orange pill -->
+    <rect x="96" y="270" width="408" height="54" rx="27" fill="#f97316"/>
+    <line x1="124" y1="297" x2="176" y2="297" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="300" y="309" font-family="Arial, sans-serif" font-weight="900" font-size="34" fill="#ffffff" text-anchor="middle" letter-spacing="7">GROCERY</text>
+    <line x1="424" y1="297" x2="476" y2="297" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Tagline -->
+    <text x="300" y="358" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="27" fill="#0a3d1f" text-anchor="middle">Freshness at Your Doorstep</text>
+    <!-- Bottom green swoosh -->
+    <path d="M160 388 C250 370 350 370 440 388 C350 378 250 378 160 388 Z" fill="#65a30d"/>
+  </svg>`
+);
+
+function initBrandLogo() {
+  const img = document.getElementById("headerLogoImg");
+  const fav = document.getElementById("siteFavicon");
+  if (img) img.src = EMBEDDED_LOGO_SRC;
+  if (fav) fav.href = EMBEDDED_LOGO_SRC;
+}
 
 const STORAGE_KEYS = {
   products: "gl_products_v1",
@@ -2305,7 +2373,6 @@ function updateNavAndUserBar() {
   const mobTrackBtn = document.getElementById("mobTrackBtn");
   const mobAccountLabel = document.getElementById("mobAccountLabel");
 
-  // Reset all visibility first
   [
     navShopBtn, navCartBtn, navTrackBtn, staffPortalBtn, staffLoginBtn,
     customerLoginBtn, adminLoginBtn, adminPanelBtn, logoutBtn, myAccountBtn, myOrdersBtn
@@ -2325,7 +2392,6 @@ function updateNavAndUserBar() {
     mobTrackBtn.classList.remove("hidden");
     mobAccountLabel.textContent = "Login";
   } else if (role === "customer") {
-    // Customer logged in: hide staff/admin login & staff/admin panels completely
     navShopBtn.classList.remove("hidden");
     navCartBtn.classList.remove("hidden");
     myAccountBtn.classList.remove("hidden");
@@ -2341,7 +2407,6 @@ function updateNavAndUserBar() {
     mobTrackBtn.classList.remove("hidden");
     mobAccountLabel.textContent = "Account";
   } else if (role === "staff") {
-    // Staff logged in: hide customer login & admin login/panel
     staffPortalBtn.classList.remove("hidden");
     logoutBtn.classList.remove("hidden");
 
@@ -2354,7 +2419,6 @@ function updateNavAndUserBar() {
     mobTrackBtn.classList.add("hidden");
     mobAccountLabel.textContent = "Staff";
   } else if (role === "admin") {
-    // Admin logged in: hide customer login, staff login & staff portal
     adminPanelBtn.classList.remove("hidden");
     logoutBtn.classList.remove("hidden");
 
@@ -2778,9 +2842,9 @@ function buildBillHtml(order) {
   return `
     <div class="bill-box">
       <div class="bill-header">
-        <img src="${escapeHtml(LOGO_SRC)}" alt="Greenleaf Grocery Logo" class="bill-logo">
+        <img src="${EMBEDDED_LOGO_SRC}" alt="Greenleaf Grocery Logo" class="bill-logo">
         <h2>Greenleaf Grocery</h2>
-        <div class="small">Fresh From the Farm, Fast to Your Door &bull; Cash on Delivery</div>
+        <div class="small">Freshness at Your Doorstep &bull; Cash on Delivery</div>
       </div>
       <p style="margin:4px 0;"><b>Order ID:</b> ${escapeHtml(order.id)} &nbsp;|&nbsp; <b>Date:</b> ${escapeHtml(order.createdAt)}</p>
       <p style="margin:4px 0;"><b>Customer:</b> ${escapeHtml(order.customerName)} (${escapeHtml(order.customerMobile)})</p>
@@ -3578,7 +3642,6 @@ function renderAdminOrders() {
 }
 function refreshAdminOrders() { renderAdminOrders(); showToast("Admin orders refreshed"); }
 
-/* Expose inline event handlers to window (required inside ES module) */
 Object.assign(window, {
   showShop,
   showCart,
@@ -3639,6 +3702,7 @@ Object.assign(window, {
 });
 
 /* INIT */
+initBrandLogo();
 loadLocalCache();
 updateCartBadges();
 updateNavAndUserBar();
@@ -3648,7 +3712,7 @@ initFirebaseSync();
 </script>
 
 <footer class="site-footer">
-  <b>Greenleaf Grocery</b> &bull; Fresh From the Farm, Fast to Your Door &bull; Manager &amp; Delivery Operations &bull; Cash on Delivery
+  <b>Greenleaf Grocery</b> &bull; Freshness at Your Doorstep &bull; Manager &amp; Delivery Operations &bull; Cash on Delivery
 </footer>
 
 </body>
