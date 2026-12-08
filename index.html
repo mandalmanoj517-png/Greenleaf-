@@ -1277,7 +1277,7 @@ input:focus,textarea:focus,select:focus{
     <!-- Login / Forgot Password User ID Field (Mobile OR Email) -->
     <input id="custIdentifier" type="text" placeholder="User ID: 10-digit Mobile Number or Email">
 
-    <!-- Login Password Field -->
+    <!-- Sign Up & Login Password Field -->
     <input id="custPassword" type="password" placeholder="Password (min 6 characters)">
 
     <!-- Forgot Password New Password Fields -->
@@ -2775,7 +2775,7 @@ function switchCustomerAuthMode(mode) {
 
   if (isSignup) {
     document.getElementById("customerAuthTitle").textContent = "Create Customer Account";
-    document.getElementById("customerAuthSubtitle").innerHTML = "Create a valid account. Later you can log in using your <b>10-digit Mobile Number</b> or <b>Email</b>.";
+    document.getElementById("customerAuthSubtitle").innerHTML = "Create a valid account with a password. Later you can log in using your <b>10-digit Mobile Number</b> or <b>Email</b>.";
   } else if (isForgot) {
     document.getElementById("customerAuthTitle").textContent = "Reset Forgotten Password";
     document.getElementById("customerAuthSubtitle").innerHTML = "Enter your registered <b>10-digit Mobile Number</b> or <b>Email</b> and set a new password.";
@@ -2789,7 +2789,7 @@ function switchCustomerAuthMode(mode) {
   document.getElementById("custRegEmail").classList.toggle("hidden", !isSignup);
 
   document.getElementById("custIdentifier").classList.toggle("hidden", isSignup);
-  document.getElementById("custPassword").classList.toggle("hidden", !isLogin);
+  document.getElementById("custPassword").classList.toggle("hidden", !(isLogin || isSignup));
 
   document.getElementById("custNewPassword").classList.toggle("hidden", !isForgot);
   document.getElementById("custConfirmPassword").classList.toggle("hidden", !isForgot);
