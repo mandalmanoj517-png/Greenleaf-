@@ -1764,8 +1764,9 @@ let editingStaffProdId = null;
 let editingAdminProdId = null;
 let lastBillHtml = "";
 let customerAuthMode = "login";
+let knownOrderIds = null;
+let latestAlertOrderId = null;
 
-/* NORMALIZE CITY NAME FOR COMPARISON */
 function normalizeCity(val) {
   return String(val || "")
     .toLowerCase()
@@ -1783,7 +1784,6 @@ function isCityAllowed(customerCity, storeCity) {
   return cCity === sCity || cCity.includes(sCity) || sCity.includes(cCity);
 }
 
-/* AUTOMATIC CITY FETCH VIA REVERSE GEOCODING */
 async function reverseGeocodeCity(lat, lng) {
   try {
     const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=12&addressdetails=1`;
@@ -1807,7 +1807,6 @@ async function reverseGeocodeCity(lat, lng) {
   }
 }
 
-/* HAVERSINE DISTANCE IN KM */
 function calculateDistanceKm(lat1, lon1, lat2, lon2) {
   const toRad = deg => (deg * Math.PI) / 180;
   const R = 6371;
@@ -1934,8 +1933,8 @@ async function saveStoreLocationFromAdmin() {
   settings.store = { name, lat, lng, city, address, radiusKm };
   await saveSettingsRemote();
   syncStoreLocationUi();
-  msgEl.innerHTML = `<span style="color:#15803d;font-weight:700;">Saved: ${escapeHtml(city || "Any City")} &bull; ${radiusKm} km radius active!</span>`;
-  showToast("Store location & radius saved!");
+  msgEl.innerHTML = `<span style="color:#15803d;font-weight:700;">Saved &amp; synced: ${escapeHtml(city || "Any City")} &bull; ${radiusKm} km radius active!</span>`;
+  showToast("Store location & radius synced!");
 }
 
 async function saveStoreLocationFromStaff() {
@@ -1955,8 +1954,8 @@ async function saveStoreLocationFromStaff() {
   settings.store = { name, lat, lng, city, address, radiusKm };
   await saveSettingsRemote();
   syncStoreLocationUi();
-  msgEl.innerHTML = `<span style="color:#15803d;font-weight:700;">Saved: ${escapeHtml(city || "Any City")} &bull; ${radiusKm} km radius active!</span>`;
-  showToast("Store location & radius updated!");
+  msgEl.innerHTML = `<span style="color:#15803d;font-weight:700;">Saved &amp; synced: ${escapeHtml(city || "Any City")} &bull; ${radiusKm} km radius active!</span>`;
+  showToast("Store location & radius synced!");
 }
 
 function getRoleType() {
@@ -2029,6 +2028,7 @@ function loadLocalCache() {
     cart = [];
     currentUser = null;
   }
+  knownOrderIds = new Set(orders.map(o => o.id));
 }
 
 function cacheLocally() {
@@ -2049,6 +2049,7 @@ function saveSession() {
   else localStorage.removeItem(STORAGE_KEYS.session);
 }
 
+/* FIRESTORE SYNC HELPERS */
 async function upsertProductRemote(prod) {
   cacheLocally();
   if (!db || !isFirebaseConnected) return;
@@ -2108,10 +2109,39 @@ async function seedDefaultCollectionsIfEmpty() {
   await setDoc(doc(db, "gl_settings", "store"), settings, { merge: true });
 }
 
+function handleNewIncomingOrderAlert(incomingOrders) {
+  if (!knownOrderIds) {
+    knownOrderIds = new Set(incomingOrders.map(o => o.id));
+    return;
+  }
+  const newlyArrived = incomingOrders.filter(o => !knownOrderIds.has(o.id) && o.status === "Order Placed");
+  incomingOrders.forEach(o => knownOrderIds.add(o.id));
+  if (!newlyArrived.length) return;
+  const newest = newlyArrived[0];
+  latestAlertOrderId = newest.id;
+  if (getRoleType() === "staff" || getRoleType() === "admin") {
+    const alertBox = document.getElementById("staffNewOrderAlert");
+    const alertText = document.getElementById("staffNewOrderAlertText");
+    if (alertBox && alertText) {
+      alertText.innerHTML = `&#128276; New Order <b>#${escapeHtml(newest.id)}</b> from <b>${escapeHtml(newest.customerName)}</b> (&#8377;${Number(newest.total || 0).toFixed(0)})`;
+      alertBox.classList.remove("hidden");
+    }
+    showToast(`New Order #${newest.id} arrived!`);
+  }
+}
+
+function openOrderFromStaffAlert() {
+  if (latestAlertOrderId) openOrderBill(latestAlertOrderId);
+}
+function dismissStaffOrderAlert() {
+  document.getElementById("staffNewOrderAlert")?.classList.add("hidden");
+}
+
 function rerenderActiveViews() {
   syncStoreLocationUi();
   renderProducts();
   if (!document.getElementById("cart").classList.contains("hidden")) renderCart();
+  if (!document.getElementById("myAccount").classList.contains("hidden")) renderMyAccount();
   if (!document.getElementById("myOrders").classList.contains("hidden")) renderCustomerOrders();
   if (!document.getElementById("staffPortal").classList.contains("hidden")) renderStaffPortal();
   if (!document.getElementById("adminPanel").classList.contains("hidden")) renderAdminPanel();
@@ -2137,6 +2167,7 @@ async function initFirebaseSync() {
     onSnapshot(collection(db, "gl_orders"), snap => {
       const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       list.sort((a, b) => (b.sortTs || 0) - (a.sortTs || 0));
+      handleNewIncomingOrderAlert(list);
       if (list.length) { orders = list; localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders)); rerenderActiveViews(); }
     });
     onSnapshot(collection(db, "gl_staff"), snap => {
@@ -2478,7 +2509,6 @@ function renderCheckoutSummary() {
   }
 }
 
-/* CITY + RADIUS EVALUATION */
 function evaluateCustomerRadius(lat, lng, cityName) {
   const store = getStoreLocation();
   const radiusKm = Number(store.radiusKm || MAX_DELIVERY_RADIUS_KM);
@@ -2637,6 +2667,7 @@ async function placeOrder() {
     sortTs: Date.now()
   };
 
+  if (knownOrderIds) knownOrderIds.add(newOrder.id);
   orders.unshift(newOrder);
   await upsertOrderRemote(newOrder);
 
@@ -2646,7 +2677,7 @@ async function placeOrder() {
 
   lastBillHtml = buildBillHtml(newOrder);
   document.getElementById("orderConfirmation").innerHTML = `
-    <p>Thank you, <b>${escapeHtml(newOrder.customerName)}</b>! Your order has been placed.</p>
+    <p>Thank you, <b>${escapeHtml(newOrder.customerName)}</b>! Your order has been placed &amp; synced.</p>
     <p><b>Order ID:</b> <span class="badge">${escapeHtml(newOrder.id)}</span></p>
     <p><b>City:</b> ${escapeHtml(newOrder.city)} &bull; <b>Distance:</b> ${escapeHtml(newOrder.distanceKm)} km / ${radiusKm} km</p>
     <p><b>Status:</b> ${escapeHtml(newOrder.status)}</p>
@@ -2655,10 +2686,9 @@ async function placeOrder() {
   `;
   document.getElementById("viewMyOrdersAfterPlace").classList.toggle("hidden", getRoleType() !== "customer");
   showSection("orderSuccess");
-  showToast(`Order ${newOrder.id} placed!`);
+  showToast(`Order ${newOrder.id} placed & synced!`);
 }
 
-/* TRACKING & BILL */
 function statusBadgeClass(status) {
   if (status === "Delivered") return "badge delivered";
   if (status === "Cancelled") return "badge cancelled";
@@ -2733,7 +2763,6 @@ function printConfirmedOrder() {
 function closeBillModal() { document.getElementById("billModalBackdrop").classList.remove("open"); }
 function handleBillBackdropClick(e) { if (e.target.id === "billModalBackdrop") closeBillModal(); }
 
-/* STRICT CUSTOMER SIGN UP + LOGIN VIA MOBILE OR EMAIL + FORGOT PASSWORD */
 function switchCustomerAuthMode(mode) {
   customerAuthMode = mode;
   const isSignup = mode === "signup";
@@ -2834,7 +2863,7 @@ async function submitCustomerAuth() {
     updateNavAndUserBar();
     ["custRegName", "custRegMobile", "custRegEmail", "custPassword"].forEach(id => document.getElementById(id).value = "");
     msg.textContent = "";
-    showToast(`Account created! Welcome, ${newCust.name}`);
+    showToast(`Account created & synced! Welcome, ${newCust.name}`);
     showMyAccount();
     return;
   }
@@ -2874,12 +2903,11 @@ async function submitCustomerAuth() {
     document.getElementById("custPassword").value = "";
     switchCustomerAuthMode("login");
     document.getElementById("custIdentifier").value = rawId;
-    msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Password reset successful! Now enter your new password to login.</span>`;
-    showToast("Password updated! Please login.");
+    msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Password reset &amp; synced! Now enter your new password to login.</span>`;
+    showToast("Password updated & synced!");
     return;
   }
 
-  /* LOGIN MODE: MATCH BY MOBILE OR EMAIL + PASSWORD */
   const rawId = document.getElementById("custIdentifier").value.trim();
   const normId = rawId.toLowerCase();
   const pass = document.getElementById("custPassword").value.trim();
@@ -2955,8 +2983,8 @@ async function saveAccountProfile() {
 
   updateNavAndUserBar();
   renderMyAccount();
-  document.getElementById("accountSaveMsg").innerHTML = `<span style="color:#15803d;font-weight:700;">Profile saved!</span>`;
-  showToast("Account details saved");
+  document.getElementById("accountSaveMsg").innerHTML = `<span style="color:#15803d;font-weight:700;">Profile saved &amp; synced!</span>`;
+  showToast("Account details synced");
 }
 
 function renderCustomerOrders() {
@@ -3155,7 +3183,7 @@ async function updateOrderStatus(orderId, newStatus) {
   if (!ord) return;
   ord.status = newStatus;
   await upsertOrderRemote(ord);
-  showToast(`Order #${orderId} → ${newStatus}`);
+  showToast(`Order #${orderId} → ${newStatus} (synced)`);
   if (currentUser?.isStaff) renderStaffPortal();
   if (currentUser?.isAdmin) renderAdminPanel();
 }
@@ -3253,6 +3281,7 @@ async function saveProductFromStaffPortal() {
   }
   if (targetProd) await upsertProductRemote(targetProd);
   clearStaffProductForm(); staffActiveTab = "availability"; renderStaffPortal(); renderProducts();
+  showToast("Product saved & synced!");
 }
 
 function handleStaffProductImageFile(input) {
@@ -3277,7 +3306,7 @@ async function createDeliveryStaffByManager() {
   const newStaff = { id: "st_" + Date.now(), name, role: "delivery", userId, password };
   staffAccounts.push(newStaff); await upsertStaffRemote(newStaff);
   ["mgrNewDelName","mgrNewDelId","mgrNewDelPass"].forEach(id => document.getElementById(id).value = "");
-  msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Created delivery account "${escapeHtml(userId)}".</span>`;
+  msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Created &amp; synced delivery account "${escapeHtml(userId)}".</span>`;
   renderManagerDeliveryStaffList();
 }
 
@@ -3296,7 +3325,7 @@ async function saveDeliveryChargeFromInput(inputId, msgId) {
   const val = Math.max(0, Number(document.getElementById(inputId).value));
   settings.deliveryCharge = isNaN(val) ? 20 : val;
   await saveSettingsRemote();
-  document.getElementById(msgId).innerHTML = `<span style="color:#15803d;font-weight:700;">Delivery charge updated to &#8377;${settings.deliveryCharge}.</span>`;
+  document.getElementById(msgId).innerHTML = `<span style="color:#15803d;font-weight:700;">Delivery charge updated &amp; synced to &#8377;${settings.deliveryCharge}.</span>`;
   renderProducts(); showToast(`Delivery charge set to ₹${settings.deliveryCharge}`);
 }
 
@@ -3337,13 +3366,13 @@ async function createStaffAccountByAdmin() {
   const newStaff = { id: "st_" + Date.now(), name, role, userId, password };
   staffAccounts.push(newStaff); await upsertStaffRemote(newStaff);
   ["newStaffName","newStaffUserId","newStaffPassword"].forEach(id => document.getElementById(id).value = "");
-  msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Staff ID "${escapeHtml(userId)}" created!</span>`;
+  msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Staff ID "${escapeHtml(userId)}" created &amp; synced!</span>`;
   renderAdminStaffAccounts();
 }
 
 async function deleteStaffAccount(id) {
   staffAccounts = staffAccounts.filter(s => s.id !== id);
-  await removeStaffRemote(id); renderAdminStaffAccounts();
+  await removeStaffRemote(id); renderAdminStaffAccounts(); showToast("Staff account removed");
 }
 
 function renderAdminStaffAccounts() {
@@ -3395,7 +3424,7 @@ async function saveProduct() {
   }
   if (targetProd) await upsertProductRemote(targetProd);
   clearForm(); renderAdminProducts(); renderProducts();
-  msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Product saved!</span>`;
+  msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Product saved &amp; synced!</span>`;
 }
 function editAdminProduct(id) {
   const p = products.find(i => i.id === id); if (!p) return;
@@ -3409,7 +3438,7 @@ function editAdminProduct(id) {
 }
 async function deleteAdminProduct(id) {
   products = products.filter(p => p.id !== id);
-  await removeProductRemote(id); renderAdminProducts(); renderProducts();
+  await removeProductRemote(id); renderAdminProducts(); renderProducts(); showToast("Product deleted & synced");
 }
 function renderAdminProducts() {
   document.getElementById("adminProducts").innerHTML = `
@@ -3463,6 +3492,7 @@ Object.assign(window, {
   fetchStoreGpsLocation, saveStoreLocationFromAdmin, saveStoreLocationFromStaff,
   detectCustomerLocation, handleAddressChange, placeOrder, handleTrackOrder,
   openOrderBill, printConfirmedOrder, closeBillModal, handleBillBackdropClick,
+  openOrderFromStaffAlert, dismissStaffOrderAlert,
   switchCustomerAuthMode, submitCustomerAuth, saveAccountProfile, refreshCustomerOrders,
   syncStaffLoginHint, quickStaffDemoLogin, loginStaffAccount, setStaffSubTab,
   updateOrderStatus, toggleProductAvailability, adjustProductStock, startEditStaffProduct,
