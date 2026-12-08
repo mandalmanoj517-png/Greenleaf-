@@ -1731,10 +1731,10 @@ input:focus,textarea:focus,select:focus{
 </main>
 
 <div class="mobile-bottom-nav" aria-label="Mobile Navigation">
-  <button type="button" onclick="showShop()"><span>&#127968;</span><span>Shop</span></button>
+  <button type="button" id="mobShopBtn" onclick="showShop()"><span>&#127968;</span><span>Shop</span></button>
   <button type="button" id="mobCartBtn" onclick="showCart()"><span>&#128722;</span><span>Cart <span id="mobCartCount" class="mob-badge">0</span></span></button>
-  <button type="button" onclick="showTrackOrder()"><span>&#128230;</span><span>Track</span></button>
-  <button type="button" onclick="currentUser && currentUser.isStaff ? showStaffPortal() : (currentUser && !currentUser.isAdmin ? showMyAccount() : (currentUser && currentUser.isAdmin ? showAdminPanel() : showStaffLogin()))"><span>&#128100;</span><span>Account</span></button>
+  <button type="button" id="mobTrackBtn" onclick="showTrackOrder()"><span>&#128230;</span><span>Track</span></button>
+  <button type="button" id="mobAccountBtn" onclick="handleMobileAccountTap()"><span>&#128100;</span><span id="mobAccountLabel">Login</span></button>
 </div>
 
 <div id="toastBanner" role="status" aria-live="polite"></div>
@@ -1895,6 +1895,11 @@ const SLIDES = [
 
 const ORDER_STAGES = ["Order Placed", "Packed & Ready", "Out for Delivery", "Delivered"];
 
+const ALL_SECTIONS = [
+  "shop", "cart", "myAccount", "checkout", "orderSuccess", "myOrders",
+  "trackOrder", "customerAuth", "staffLogin", "staffPortal", "adminLogin", "adminPanel"
+];
+
 let db = null;
 let isFirebaseConnected = false;
 
@@ -1912,6 +1917,41 @@ let editingStaffProdId = null;
 let editingAdminProdId = null;
 let lastBillHtml = "";
 let customerAuthMode = "login";
+
+function getRoleType() {
+  if (!currentUser) return "guest";
+  if (currentUser.isAdmin) return "admin";
+  if (currentUser.isStaff) return "staff";
+  return "customer";
+}
+
+function isSectionAllowedForRole(sectionId, role) {
+  if (role === "guest") {
+    return ["shop", "cart", "checkout", "orderSuccess", "trackOrder", "customerAuth", "staffLogin", "adminLogin"].includes(sectionId);
+  }
+  if (role === "customer") {
+    return ["shop", "cart", "myAccount", "checkout", "orderSuccess", "myOrders", "trackOrder"].includes(sectionId);
+  }
+  if (role === "staff") {
+    return ["staffPortal"].includes(sectionId);
+  }
+  if (role === "admin") {
+    return ["adminPanel"].includes(sectionId);
+  }
+  return false;
+}
+
+function enforceRoleSectionAccess() {
+  const role = getRoleType();
+  const activeSec = ALL_SECTIONS.find(id => !document.getElementById(id).classList.contains("hidden")) || "shop";
+  if (!isSectionAllowedForRole(activeSec, role)) {
+    const fallback = role === "staff" ? "staffPortal" : role === "admin" ? "adminPanel" : "shop";
+    ALL_SECTIONS.forEach(sec => document.getElementById(sec).classList.toggle("hidden", sec !== fallback));
+    if (fallback === "staffPortal") renderStaffPortal();
+    if (fallback === "adminPanel") renderAdminPanel();
+    if (fallback === "shop") renderProducts();
+  }
+}
 
 function updateSyncPill(connected, labelText) {
   const el = document.getElementById("firebaseSyncStatus");
@@ -2135,27 +2175,89 @@ function showToast(msg) {
 }
 
 function showSection(id) {
-  ["shop","cart","myAccount","checkout","orderSuccess","myOrders","trackOrder","customerAuth","staffLogin","staffPortal","adminLogin","adminPanel"]
-    .forEach(sec => document.getElementById(sec).classList.toggle("hidden", sec !== id));
+  const role = getRoleType();
+  let target = id;
+
+  if (!isSectionAllowedForRole(id, role)) {
+    if (role === "customer" && (id === "staffLogin" || id === "adminLogin" || id === "staffPortal" || id === "adminPanel")) {
+      showToast("Customer session active: Staff & Admin login/data hidden.");
+      target = "shop";
+    } else if (role === "staff" && (id === "customerAuth" || id === "staffLogin" || id === "adminLogin" || id === "adminPanel")) {
+      showToast("Staff session active: Customer & Admin panels hidden.");
+      target = "staffPortal";
+    } else if (role === "admin" && (id === "customerAuth" || id === "staffLogin" || id === "adminLogin" || id === "staffPortal")) {
+      showToast("Admin session active: Customer & Staff panels hidden.");
+      target = "adminPanel";
+    } else {
+      target = role === "staff" ? "staffPortal" : role === "admin" ? "adminPanel" : "shop";
+    }
+  }
+
+  ALL_SECTIONS.forEach(sec => document.getElementById(sec).classList.toggle("hidden", sec !== target));
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function showShop() { renderProducts(); showSection("shop"); }
 function showCart() { renderCart(); showSection("cart"); }
-function showMyAccount() { renderMyAccount(); showSection("myAccount"); }
+function showMyAccount() {
+  if (getRoleType() !== "customer") {
+    showToast("Please login as customer to view account.");
+    showCustomerAuth();
+    return;
+  }
+  renderMyAccount();
+  showSection("myAccount");
+}
 function showCheckout() {
   if (!cart.length) { showToast("Your cart is empty!"); return; }
   renderCheckoutSummary();
   showSection("checkout");
 }
-function showMyOrders() { renderCustomerOrders(); showSection("myOrders"); }
+function showMyOrders() {
+  if (getRoleType() !== "customer") {
+    showToast("Please login as customer to view your orders.");
+    showCustomerAuth();
+    return;
+  }
+  renderCustomerOrders();
+  showSection("myOrders");
+}
 function showTrackOrder() { showSection("trackOrder"); }
-function showCustomerAuth() { showSection("customerAuth"); }
-function showStaffLogin() { syncStaffLoginHint(); showSection("staffLogin"); }
-function showAdminLogin() { showSection("adminLogin"); }
+function showCustomerAuth() {
+  if (getRoleType() === "customer") {
+    showMyAccount();
+    return;
+  }
+  if (getRoleType() === "staff") {
+    showToast("Logout first to switch to Customer Login.");
+    showStaffPortal();
+    return;
+  }
+  if (getRoleType() === "admin") {
+    showToast("Logout first to switch to Customer Login.");
+    showAdminPanel();
+    return;
+  }
+  showSection("customerAuth");
+}
+function showStaffLogin() {
+  if (getRoleType() !== "guest") {
+    showToast("Logout first to access Staff Login.");
+    return;
+  }
+  syncStaffLoginHint();
+  showSection("staffLogin");
+}
+function showAdminLogin() {
+  if (getRoleType() !== "guest") {
+    showToast("Logout first to access Admin Login.");
+    return;
+  }
+  showSection("adminLogin");
+}
 
 function showStaffPortal() {
-  if (!currentUser || !currentUser.isStaff) {
+  if (getRoleType() !== "staff") {
     showToast("Please login as Manager or Delivery Staff first.");
     showStaffLogin();
     return;
@@ -2165,7 +2267,7 @@ function showStaffPortal() {
 }
 
 function showAdminPanel() {
-  if (!currentUser || !currentUser.isAdmin) {
+  if (getRoleType() !== "admin") {
     showToast("Admin login required.");
     showAdminLogin();
     return;
@@ -2174,8 +2276,21 @@ function showAdminPanel() {
   showSection("adminPanel");
 }
 
+function handleMobileAccountTap() {
+  const role = getRoleType();
+  if (role === "staff") showStaffPortal();
+  else if (role === "admin") showAdminPanel();
+  else if (role === "customer") showMyAccount();
+  else showCustomerAuth();
+}
+
 function updateNavAndUserBar() {
+  const role = getRoleType();
   const bar = document.getElementById("userStatusBar");
+
+  const navShopBtn = document.getElementById("navShopBtn");
+  const navCartBtn = document.getElementById("navCartBtn");
+  const navTrackBtn = document.getElementById("navTrackBtn");
   const staffPortalBtn = document.getElementById("staffPortalBtn");
   const staffLoginBtn = document.getElementById("staffLoginBtn");
   const customerLoginBtn = document.getElementById("customerLoginBtn");
@@ -2185,49 +2300,81 @@ function updateNavAndUserBar() {
   const myAccountBtn = document.getElementById("myAccountBtn");
   const myOrdersBtn = document.getElementById("myOrdersBtn");
 
-  staffPortalBtn.classList.add("hidden");
-  adminPanelBtn.classList.add("hidden");
-  logoutBtn.classList.add("hidden");
-  myAccountBtn.classList.add("hidden");
-  myOrdersBtn.classList.add("hidden");
-  staffLoginBtn.classList.remove("hidden");
-  customerLoginBtn.classList.remove("hidden");
-  adminLoginBtn.classList.remove("hidden");
+  const mobShopBtn = document.getElementById("mobShopBtn");
+  const mobCartBtn = document.getElementById("mobCartBtn");
+  const mobTrackBtn = document.getElementById("mobTrackBtn");
+  const mobAccountLabel = document.getElementById("mobAccountLabel");
 
-  if (!currentUser) {
+  // Reset all visibility first
+  [
+    navShopBtn, navCartBtn, navTrackBtn, staffPortalBtn, staffLoginBtn,
+    customerLoginBtn, adminLoginBtn, adminPanelBtn, logoutBtn, myAccountBtn, myOrdersBtn
+  ].forEach(btn => btn.classList.add("hidden"));
+
+  if (role === "guest") {
+    navShopBtn.classList.remove("hidden");
+    navCartBtn.classList.remove("hidden");
+    navTrackBtn.classList.remove("hidden");
+    customerLoginBtn.classList.remove("hidden");
+    staffLoginBtn.classList.remove("hidden");
+    adminLoginBtn.classList.remove("hidden");
+
     bar.classList.add("hidden");
-    return;
-  }
-
-  bar.classList.remove("hidden");
-  logoutBtn.classList.remove("hidden");
-
-  if (currentUser.isAdmin) {
-    adminPanelBtn.classList.remove("hidden");
-    adminLoginBtn.classList.add("hidden");
-    staffLoginBtn.classList.add("hidden");
-    customerLoginBtn.classList.add("hidden");
-    bar.innerHTML = `Signed in as <b>Admin</b> (${escapeHtml(currentUser.email)})`;
-  } else if (currentUser.isStaff) {
-    staffPortalBtn.classList.remove("hidden");
-    staffLoginBtn.classList.add("hidden");
-    adminLoginBtn.classList.add("hidden");
-    customerLoginBtn.classList.add("hidden");
-    const roleLabel = currentUser.role === "manager" ? "Shop Manager" : "Delivery Staff";
-    bar.innerHTML = `Signed in as <b>${escapeHtml(roleLabel)}</b> — ${escapeHtml(currentUser.name)} (${escapeHtml(currentUser.userId)})`;
-  } else {
+    mobShopBtn.classList.remove("hidden");
+    mobCartBtn.classList.remove("hidden");
+    mobTrackBtn.classList.remove("hidden");
+    mobAccountLabel.textContent = "Login";
+  } else if (role === "customer") {
+    // Customer logged in: hide staff/admin login & staff/admin panels completely
+    navShopBtn.classList.remove("hidden");
+    navCartBtn.classList.remove("hidden");
     myAccountBtn.classList.remove("hidden");
     myOrdersBtn.classList.remove("hidden");
-    customerLoginBtn.classList.add("hidden");
-    bar.innerHTML = `Welcome, <b>${escapeHtml(currentUser.name || currentUser.email)}</b>`;
+    navTrackBtn.classList.remove("hidden");
+    logoutBtn.classList.remove("hidden");
+
+    bar.classList.remove("hidden");
+    bar.innerHTML = `Customer Session: <b>${escapeHtml(currentUser.name || currentUser.email)}</b> &bull; Staff/Admin panels hidden`;
+
+    mobShopBtn.classList.remove("hidden");
+    mobCartBtn.classList.remove("hidden");
+    mobTrackBtn.classList.remove("hidden");
+    mobAccountLabel.textContent = "Account";
+  } else if (role === "staff") {
+    // Staff logged in: hide customer login & admin login/panel
+    staffPortalBtn.classList.remove("hidden");
+    logoutBtn.classList.remove("hidden");
+
+    bar.classList.remove("hidden");
+    const roleLabel = currentUser.role === "manager" ? "Shop Manager" : "Delivery Staff";
+    bar.innerHTML = `Signed in as <b>${escapeHtml(roleLabel)}</b> — ${escapeHtml(currentUser.name)} (${escapeHtml(currentUser.userId)})`;
+
+    mobShopBtn.classList.add("hidden");
+    mobCartBtn.classList.add("hidden");
+    mobTrackBtn.classList.add("hidden");
+    mobAccountLabel.textContent = "Staff";
+  } else if (role === "admin") {
+    // Admin logged in: hide customer login, staff login & staff portal
+    adminPanelBtn.classList.remove("hidden");
+    logoutBtn.classList.remove("hidden");
+
+    bar.classList.remove("hidden");
+    bar.innerHTML = `Signed in as <b>Admin</b> (${escapeHtml(currentUser.email)})`;
+
+    mobShopBtn.classList.add("hidden");
+    mobCartBtn.classList.add("hidden");
+    mobTrackBtn.classList.add("hidden");
+    mobAccountLabel.textContent = "Admin";
   }
+
+  enforceRoleSectionAccess();
 }
 
 function logoutUser() {
   currentUser = null;
   saveSession();
   updateNavAndUserBar();
-  showToast("Logged out successfully.");
+  showToast("Logged out. Customer, Staff & Admin login options restored.");
   showShop();
 }
 
@@ -2459,8 +2606,16 @@ function renderCheckoutSummary() {
     <p><span>Delivery Charge</span><span>${deliveryCharge === 0 ? "FREE" : "&#8377;" + deliveryCharge.toFixed(0)}</span></p>
     <p class="grand-total"><span>Payable on Delivery</span><span>&#8377;${total.toFixed(0)}</span></p>
   `;
-  if (currentUser && currentUser.name && !document.getElementById("customerName").value) {
-    document.getElementById("customerName").value = currentUser.name;
+  if (getRoleType() === "customer" && currentUser) {
+    if (currentUser.name && !document.getElementById("customerName").value) {
+      document.getElementById("customerName").value = currentUser.name;
+    }
+    if (currentUser.mobile && !document.getElementById("customerMobile").value) {
+      document.getElementById("customerMobile").value = currentUser.mobile;
+    }
+    if (currentUser.address && !document.getElementById("customerAddress").value) {
+      document.getElementById("customerAddress").value = currentUser.address;
+    }
   }
 }
 
@@ -2570,6 +2725,7 @@ async function placeOrder() {
     <p><b>Delivery Address:</b> ${escapeHtml(newOrder.address)}</p>
     <p><b>Total Payable (COD):</b> &#8377;${newOrder.total.toFixed(0)}</p>
   `;
+  document.getElementById("viewMyOrdersAfterPlace").classList.toggle("hidden", getRoleType() !== "customer");
   showSection("orderSuccess");
   showToast(`Order ${newOrder.id} placed!`);
 }
@@ -2692,19 +2848,19 @@ function submitCustomerAuth() {
   currentUser = {
     name: name || email.split("@")[0],
     email,
-    mobile: mobile || "9876543210",
+    mobile: mobile || "",
     address: "",
     isAdmin: false,
     isStaff: false
   };
   saveSession();
   updateNavAndUserBar();
-  showToast(`Logged in as ${currentUser.name}`);
+  showToast(`Customer login successful: ${currentUser.name}`);
   showShop();
 }
 
 function renderMyAccount() {
-  if (!currentUser) return;
+  if (getRoleType() !== "customer" || !currentUser) return;
   document.getElementById("accountProfileSummary").innerHTML = `
     <div class="profile-info-card"><div class="profile-info-label">Name</div><div class="profile-info-val">${escapeHtml(currentUser.name || "—")}</div></div>
     <div class="profile-info-card"><div class="profile-info-label">Email</div><div class="profile-info-val">${escapeHtml(currentUser.email || "—")}</div></div>
@@ -2716,7 +2872,7 @@ function renderMyAccount() {
 }
 
 function saveAccountProfile() {
-  if (!currentUser) return;
+  if (getRoleType() !== "customer" || !currentUser) return;
   currentUser.name = document.getElementById("accNameInput").value.trim() || currentUser.name;
   currentUser.mobile = document.getElementById("accMobileInput").value.trim();
   currentUser.address = document.getElementById("accAddressInput").value.trim();
@@ -2729,9 +2885,11 @@ function saveAccountProfile() {
 
 function renderCustomerOrders() {
   const list = document.getElementById("customerOrdersList");
-  const visible = orders;
+  const visible = currentUser?.mobile
+    ? orders.filter(o => o.customerMobile === currentUser.mobile)
+    : orders;
   if (!visible.length) {
-    list.innerHTML = `<p class="small">No orders yet.</p>`;
+    list.innerHTML = `<p class="small">No orders found for your mobile number yet.</p>`;
     return;
   }
   list.innerHTML = visible.map(o => `
@@ -2759,6 +2917,10 @@ function syncStaffLoginHint() {
 }
 
 function quickStaffDemoLogin(role) {
+  if (getRoleType() !== "guest") {
+    showToast("Logout first to switch login role.");
+    return;
+  }
   const account = staffAccounts.find(s => s.role === role);
   if (!account) return;
   currentUser = {
@@ -2776,6 +2938,10 @@ function quickStaffDemoLogin(role) {
 }
 
 function loginStaffAccount() {
+  if (getRoleType() !== "guest") {
+    showToast("Logout first before signing in to another role.");
+    return;
+  }
   const role = document.getElementById("staffLoginRole").value;
   const userId = document.getElementById("staffLoginId").value.trim();
   const password = document.getElementById("staffLoginPassword").value.trim();
@@ -2808,7 +2974,7 @@ function setStaffSubTab(tab) {
 }
 
 function renderStaffPortal() {
-  if (!currentUser || !currentUser.isStaff) return;
+  if (getRoleType() !== "staff" || !currentUser) return;
   const isManager = currentUser.role === "manager";
   const isDelivery = currentUser.role === "delivery";
 
@@ -3211,6 +3377,10 @@ async function saveDeliveryChargeFromInput(inputId, msgId) {
 
 /* ADMIN LOGIN & DASHBOARD */
 function loginAdmin() {
+  if (getRoleType() !== "guest") {
+    showToast("Logout first before signing in to Admin.");
+    return;
+  }
   const email = document.getElementById("adminEmail").value.trim();
   const pass = document.getElementById("adminPassword").value.trim();
   const msg = document.getElementById("loginMessage");
@@ -3226,6 +3396,7 @@ function loginAdmin() {
 }
 
 function renderAdminPanel() {
+  if (getRoleType() !== "admin") return;
   const revenue = orders.filter(o => o.status !== "Cancelled").reduce((s, o) => s + Number(o.total || 0), 0);
   document.getElementById("adminSalesStats").innerHTML = `
     <div class="stat-card"><div class="stat-label">Total Orders</div><div class="stat-value">${orders.length}</div></div>
@@ -3420,6 +3591,7 @@ Object.assign(window, {
   showAdminLogin,
   showStaffPortal,
   showAdminPanel,
+  handleMobileAccountTap,
   logoutUser,
   goToSlide,
   nextSlide,
