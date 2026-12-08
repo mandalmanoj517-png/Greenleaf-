@@ -372,6 +372,20 @@ button.active-pill{
   border:1.5px solid var(--green-main);
   box-shadow:0 4px 12px rgba(21,128,61,0.22);
 }
+button.link-btn{
+  background:transparent;
+  color:var(--green-dark);
+  box-shadow:none;
+  padding:6px 4px;
+  text-decoration:underline;
+  font-size:12.5px;
+}
+button.link-btn:hover{
+  background:transparent;
+  transform:none;
+  box-shadow:none;
+  color:var(--orange-deep);
+}
 
 input,textarea,select{
   padding:11px 13px;
@@ -594,6 +608,11 @@ input:focus,textarea:focus,select:focus{
   font-weight:800;
   margin-top:8px;
   margin-right:6px;
+}
+.city-auto-badge.mismatch{
+  background:#fdeaea;
+  border-color:#f5c2c2;
+  color:#a82020;
 }
 .map-btn-row{
   display:flex;
@@ -1100,11 +1119,11 @@ input:focus,textarea:focus,select:focus{
       <div class="running-marquee-track">
         <span class="trust-run-pill"><span class="trust-run-icon">&#127806;</span>Fresh Local Fields</span>
         <span class="trust-run-pill"><span class="trust-run-icon">&#127978;</span>Clean City Stores</span>
-        <span class="trust-run-pill"><span class="trust-run-icon">&#128205;</span>5 km Fast Delivery</span>
+        <span class="trust-run-pill"><span class="trust-run-icon">&#128205;</span>City + 5 km Delivery</span>
         <span class="trust-run-pill"><span class="trust-run-icon">&#128181;</span>Cash on Delivery</span>
         <span class="trust-run-pill"><span class="trust-run-icon">&#127806;</span>Fresh Local Fields</span>
         <span class="trust-run-pill"><span class="trust-run-icon">&#127978;</span>Clean City Stores</span>
-        <span class="trust-run-pill"><span class="trust-run-icon">&#128205;</span>5 km Fast Delivery</span>
+        <span class="trust-run-pill"><span class="trust-run-icon">&#128205;</span>City + 5 km Delivery</span>
         <span class="trust-run-pill"><span class="trust-run-icon">&#128181;</span>Cash on Delivery</span>
       </div>
     </div>
@@ -1160,9 +1179,9 @@ input:focus,textarea:focus,select:focus{
 
       <div class="delivery-map-box">
         <div class="radius-banner" id="deliveryRadiusInfo">
-          &#128666; Delivery available only within 5 km of Greenleaf Store
+          &#128666; Delivery available within 5 km of store in allowed city
         </div>
-        <label class="box-title">Customer Location (Auto GPS + City + Map Pin)</label>
+        <label class="box-title">Customer Location (Auto GPS + City Check + Radius)</label>
 
         <div class="map-btn-row">
           <button type="button" id="detectLocationBtn" onclick="detectCustomerLocation()">
@@ -1181,7 +1200,7 @@ input:focus,textarea:focus,select:focus{
         </div>
 
         <div id="pinLocationStatus" class="pin-status-badge ok">
-          &#128205; Click <b>Get My Live Location</b> to auto-fetch your city &amp; check distance from store (max 5 km).
+          &#128205; Click <b>Get My Live Location</b> to auto-fetch your city &amp; verify city + 5 km store radius.
         </div>
 
         <div class="map-picker-wrap">
@@ -1195,6 +1214,7 @@ input:focus,textarea:focus,select:focus{
         <input type="hidden" id="deliveryLng">
         <input type="hidden" id="deliveryMapUrl">
         <input type="hidden" id="deliveryDistanceKm">
+        <input type="hidden" id="deliveryCityMatch" value="unknown">
         <input type="hidden" id="deliveryWithinRadius" value="unknown">
       </div>
 
@@ -1239,18 +1259,35 @@ input:focus,textarea:focus,select:focus{
     </div>
   </section>
 
-  <!-- CUSTOMER AUTH -->
+  <!-- CUSTOMER AUTH (STRICT SIGN UP + LOGIN VIA MOBILE OR EMAIL + FORGOT PASSWORD) -->
   <section id="customerAuth" class="hidden panel">
     <div class="tab-row">
       <button id="tabLoginBtn" onclick="switchCustomerAuthMode('login')">Customer Login</button>
-      <button id="tabSignupBtn" class="secondary" onclick="switchCustomerAuthMode('signup')">New Account (Sign Up)</button>
+      <button id="tabSignupBtn" class="secondary" onclick="switchCustomerAuthMode('signup')">Create Account (Sign Up)</button>
+      <button id="tabForgotBtn" class="ghost-pill" onclick="switchCustomerAuthMode('forgot')">Forgot Password</button>
     </div>
     <h2 id="customerAuthTitle">Customer Login</h2>
-    <input id="custRegName" class="hidden" placeholder="Your Full Name">
-    <input id="custRegMobile" class="hidden" placeholder="10-digit Mobile Number" maxlength="10">
-    <input id="custEmail" type="email" placeholder="Email Address">
+    <p id="customerAuthSubtitle" class="small">Sign in using your registered <b>10-digit Mobile Number</b> or <b>Email</b> and password.</p>
+
+    <!-- Sign Up Fields -->
+    <input id="custRegName" class="hidden" placeholder="Full Name (e.g. Rahul Kumar)">
+    <input id="custRegMobile" class="hidden" placeholder="10-digit Mobile Number (User ID option 1)" maxlength="10">
+    <input id="custRegEmail" class="hidden" type="email" placeholder="Email Address (User ID option 2)">
+
+    <!-- Login / Forgot Password User ID Field (Mobile OR Email) -->
+    <input id="custIdentifier" type="text" placeholder="User ID: 10-digit Mobile Number or Email">
+
+    <!-- Login Password Field -->
     <input id="custPassword" type="password" placeholder="Password (min 6 characters)">
-    <button id="customerAuthSubmitBtn" onclick="submitCustomerAuth()">Login</button>
+
+    <!-- Forgot Password New Password Fields -->
+    <input id="custNewPassword" class="hidden" type="password" placeholder="New Password (min 6 characters)">
+    <input id="custConfirmPassword" class="hidden" type="password" placeholder="Confirm New Password">
+
+    <div class="map-btn-row">
+      <button id="customerAuthSubmitBtn" onclick="submitCustomerAuth()">Login</button>
+      <button type="button" id="forgotInlineBtn" class="link-btn" onclick="switchCustomerAuthMode('forgot')">Forgot Password?</button>
+    </div>
     <p id="customerAuthMsg" class="small"></p>
   </section>
 
@@ -1307,9 +1344,9 @@ input:focus,textarea:focus,select:focus{
         <div id="managerOrdersList">Loading orders...</div>
       </div>
 
-      <!-- MANAGER: STORE GPS LOCATION + DELIVERY CHARGE -->
+      <!-- MANAGER: STORE GPS LOCATION + CITY + RADIUS + DELIVERY CHARGE -->
       <div id="managerDeliveryChargeBox" class="hidden" style="margin:16px 0;padding:16px;background:#f7fcf9;border:1.5px solid #cae3d4;border-radius:16px;">
-        <h3 style="margin:0 0 6px;">Manager: Store GPS Location &amp; Auto-City (5 km Radius)</h3>
+        <h3 style="margin:0 0 6px;">Manager: Store GPS, City &amp; Delivery Radius</h3>
         <div class="map-btn-row">
           <button type="button" class="warn-btn" onclick="fetchStoreGpsLocation('mgr')">&#128205; Auto-Fetch Store GPS &amp; City</button>
         </div>
@@ -1318,7 +1355,10 @@ input:focus,textarea:focus,select:focus{
           <input id="mgrStoreLatInput" type="number" step="any" placeholder="Latitude (e.g. 23.7957)">
           <input id="mgrStoreLngInput" type="number" step="any" placeholder="Longitude (e.g. 86.4304)">
         </div>
-        <input id="mgrStoreCityInput" placeholder="Auto-fetched / Store City">
+        <div class="coord-row">
+          <input id="mgrStoreCityInput" placeholder="Allowed Store City (e.g. Dhanbad)">
+          <input id="mgrStoreRadiusInput" type="number" min="0.5" max="100" step="0.5" placeholder="Radius km (e.g. 5)">
+        </div>
         <input id="mgrStoreAddressInput" placeholder="Store Address / Landmark">
         <button type="button" onclick="saveStoreLocationFromStaff()">Save Store Location</button>
         <p id="mgrStoreLocMsg" class="small"></p>
@@ -1415,10 +1455,10 @@ input:focus,textarea:focus,select:focus{
       <div id="adminSalesStats" class="stats-grid">Loading stats...</div>
     </div>
 
-    <!-- STORE LOCATION GPS AUTO-FETCH PANEL -->
+    <!-- STORE LOCATION GPS + CITY + RADIUS AUTO-FETCH PANEL -->
     <div class="panel" id="adminStoreLocationPanel">
-      <h2>Store GPS Location, Auto-City &amp; Delivery Radius (5 km)</h2>
-      <p class="small">Automatically fetch store GPS coordinates &amp; city or enter manually. Customers within <b>5 km</b> of this location can place orders.</p>
+      <h2>Store GPS Location, City &amp; Delivery Radius</h2>
+      <p class="small">Automatically fetch store GPS &amp; city or configure manually. Delivery requires matching <b>Store City</b> and staying within the configured <b>Radius (km)</b>.</p>
       <div class="map-btn-row">
         <button type="button" class="warn-btn" onclick="fetchStoreGpsLocation('admin')">&#128205; Auto-Fetch Store GPS &amp; City</button>
         <a id="adminStoreGmapLink" class="gmap-link-btn" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">&#128506; View Store on Google Maps</a>
@@ -1428,7 +1468,10 @@ input:focus,textarea:focus,select:focus{
         <input id="adminStoreLatInput" type="number" step="any" placeholder="Store Latitude">
         <input id="adminStoreLngInput" type="number" step="any" placeholder="Store Longitude">
       </div>
-      <input id="adminStoreCityInput" placeholder="Auto-fetched / Store City">
+      <div class="coord-row">
+        <input id="adminStoreCityInput" placeholder="Allowed Store City (e.g. Dhanbad)">
+        <input id="adminStoreRadiusInput" type="number" min="0.5" max="100" step="0.5" placeholder="Radius km (e.g. 5)">
+      </div>
       <input id="adminStoreAddressInput" placeholder="Store Address / Landmark">
       <button type="button" onclick="saveStoreLocationFromAdmin()">Save Store Location</button>
       <p id="adminStoreLocMsg" class="small"></p>
@@ -1559,7 +1602,7 @@ const EMBEDDED_LOGO_SRC = "data:image/svg+xml;utf8," + encodeURIComponent(
       <circle cx="256" cy="118" r="19" fill="#ef4444"/>
       <path d="M256 99 Q260 90 266 93" stroke="#15803d" stroke-width="3" fill="none" stroke-linecap="round"/>
       <rect x="282" y="96" width="26" height="34" rx="12" fill="#f59e0b"/>
-      <path d="M295 96 L295 88" stroke="#15803d" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M295 96 L295 88" stroke="#15803d" stroke-width="3.5" fill="none" stroke-linecap="round"/>
       <polygon points="315,76 352,76 352,136 315,136" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
       <polygon points="315,76 333,62 352,76" fill="#60a5fa"/>
       <rect x="352" y="76" width="16" height="60" fill="#e2e8f0"/>
@@ -1605,6 +1648,7 @@ const STORAGE_KEYS = {
   products: "gl_products_v1",
   orders: "gl_orders_v1",
   staff: "gl_staff_v1",
+  customers: "gl_customers_v1",
   settings: "gl_settings_v1",
   session: "gl_session_v1",
   cart: "gl_cart_v1"
@@ -1639,6 +1683,17 @@ const DEFAULT_STAFF = [
   { id: "st_del1", name: "Vikram Kumar (Delivery Rider)", role: "delivery", userId: "del1", password: "del123" }
 ];
 
+const DEFAULT_CUSTOMERS = [
+  {
+    id: "cust_demo_1",
+    name: "Ananya Sharma",
+    mobile: "9876543210",
+    email: "ananya@example.com",
+    password: "password123",
+    address: "Flat 302, Green Residency, Main Road"
+  }
+];
+
 const DEFAULT_ORDERS = [
   {
     id: "GL1001",
@@ -1667,13 +1722,13 @@ const SLIDES = [
   {
     pill: "DAWN HARVEST",
     title: "Crisp Veggies & Orchard Fruits",
-    desc: "Picked fresh and stocked daily within our 5 km local delivery zone.",
+    desc: "Picked fresh and stocked daily within our city + 5 km local delivery zone.",
     bg: "linear-gradient(120deg, #14532d 0%, #166534 55%, #ea580c 100%)"
   },
   {
-    pill: "5 KM FAST ZONE",
-    title: "GPS + Auto-City Store Radius",
-    desc: "Automatic city detection & 5 km radius verification for fast doorstep delivery.",
+    pill: "CITY + RADIUS ZONE",
+    title: "City-Based Delivery Radius Check",
+    desc: "Automatic city match & distance radius verification for fast, accurate delivery.",
     bg: "linear-gradient(120deg, #064e3b 0%, #15803d 60%, #d97706 100%)"
   },
   {
@@ -1697,6 +1752,7 @@ let isFirebaseConnected = false;
 let products = [];
 let orders = [];
 let staffAccounts = [];
+let customerAccounts = [];
 let settings = { deliveryCharge: 20, freeDeliveryMin: 500, store: structuredClone(DEFAULT_STORE) };
 let cart = [];
 let currentUser = null;
@@ -1708,6 +1764,24 @@ let editingStaffProdId = null;
 let editingAdminProdId = null;
 let lastBillHtml = "";
 let customerAuthMode = "login";
+
+/* NORMALIZE CITY NAME FOR COMPARISON */
+function normalizeCity(val) {
+  return String(val || "")
+    .toLowerCase()
+    .replace(/\b(city|municipal corporation|district|dist|nagar|metropolitan)\b/gi, " ")
+    .replace(/[^a-z\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function isCityAllowed(customerCity, storeCity) {
+  const sCity = normalizeCity(storeCity);
+  if (!sCity) return true;
+  const cCity = normalizeCity(customerCity);
+  if (!cCity) return false;
+  return cCity === sCity || cCity.includes(sCity) || sCity.includes(cCity);
+}
 
 /* AUTOMATIC CITY FETCH VIA REVERSE GEOCODING */
 async function reverseGeocodeCity(lat, lng) {
@@ -1726,11 +1800,10 @@ async function reverseGeocodeCity(lat, lng) {
       addr.village ||
       addr.suburb ||
       "";
-    const locality = addr.suburb || addr.neighbourhood || addr.road || "";
     const displayName = data.display_name || "";
-    return { city: String(city).trim(), locality: String(locality).trim(), displayName };
+    return { city: String(city).trim(), displayName };
   } catch (_) {
-    return { city: "", locality: "", displayName: "" };
+    return { city: "", displayName: "" };
   }
 }
 
@@ -1755,10 +1828,10 @@ function getStoreLocation() {
 function syncStoreLocationUi() {
   const store = getStoreLocation();
   const radius = Number(store.radiusKm || MAX_DELIVERY_RADIUS_KM);
-  const cityLabel = store.city ? ` (${store.city})` : "";
-  document.getElementById("headerRadiusPill").innerHTML = `&#9989; ${escapeHtml(store.name)}${escapeHtml(cityLabel)} &bull; ${radius} km`;
+  const cityLabel = store.city ? `${store.city} &bull; ` : "";
+  document.getElementById("headerRadiusPill").innerHTML = `&#9989; ${cityLabel}${radius} km Radius`;
   document.getElementById("deliveryRadiusInfo").innerHTML =
-    `&#128666; Delivery strictly available within <b>${radius} km</b> of <b>${escapeHtml(store.name)}</b>${store.city ? ` (<b>${escapeHtml(store.city)}</b>)` : ""}`;
+    `&#128666; Delivery available only in <b>${escapeHtml(store.city || "Store City")}</b> within <b>${radius} km</b> of <b>${escapeHtml(store.name)}</b>`;
 
   const storeMapUrl = `https://www.google.com/maps?q=${store.lat},${store.lng}`;
   const adminMapLink = document.getElementById("adminStoreGmapLink");
@@ -1770,12 +1843,14 @@ function syncStoreLocationUi() {
   const admLat = document.getElementById("adminStoreLatInput");
   const admLng = document.getElementById("adminStoreLngInput");
   const admCity = document.getElementById("adminStoreCityInput");
+  const admRad = document.getElementById("adminStoreRadiusInput");
   const admAddr = document.getElementById("adminStoreAddressInput");
   if (admName && !document.activeElement?.id?.startsWith("adminStore")) {
     admName.value = store.name || "";
     admLat.value = store.lat ?? "";
     admLng.value = store.lng ?? "";
     if (admCity) admCity.value = store.city || "";
+    if (admRad) admRad.value = radius;
     admAddr.value = store.address || "";
   }
 
@@ -1783,12 +1858,14 @@ function syncStoreLocationUi() {
   const mgrLat = document.getElementById("mgrStoreLatInput");
   const mgrLng = document.getElementById("mgrStoreLngInput");
   const mgrCity = document.getElementById("mgrStoreCityInput");
+  const mgrRad = document.getElementById("mgrStoreRadiusInput");
   const mgrAddr = document.getElementById("mgrStoreAddressInput");
   if (mgrName && !document.activeElement?.id?.startsWith("mgrStore")) {
     mgrName.value = store.name || "";
     mgrLat.value = store.lat ?? "";
     mgrLng.value = store.lng ?? "";
     if (mgrCity) mgrCity.value = store.city || "";
+    if (mgrRad) mgrRad.value = radius;
     mgrAddr.value = store.address || "";
   }
 }
@@ -1845,6 +1922,7 @@ async function saveStoreLocationFromAdmin() {
   const lat = Number(document.getElementById("adminStoreLatInput").value);
   const lng = Number(document.getElementById("adminStoreLngInput").value);
   const city = (document.getElementById("adminStoreCityInput").value || "").trim();
+  const radiusKm = Math.max(0.5, Number(document.getElementById("adminStoreRadiusInput")?.value) || MAX_DELIVERY_RADIUS_KM);
   const address = (document.getElementById("adminStoreAddressInput").value || "").trim();
   const msgEl = document.getElementById("adminStoreLocMsg");
 
@@ -1853,11 +1931,11 @@ async function saveStoreLocationFromAdmin() {
     return;
   }
 
-  settings.store = { name, lat, lng, city, address, radiusKm: MAX_DELIVERY_RADIUS_KM };
+  settings.store = { name, lat, lng, city, address, radiusKm };
   await saveSettingsRemote();
   syncStoreLocationUi();
-  msgEl.innerHTML = `<span style="color:#15803d;font-weight:700;">Store location saved${city ? ` (${escapeHtml(city)})` : ""} — 5 km delivery radius active!</span>`;
-  showToast("Store location saved!");
+  msgEl.innerHTML = `<span style="color:#15803d;font-weight:700;">Saved: ${escapeHtml(city || "Any City")} &bull; ${radiusKm} km radius active!</span>`;
+  showToast("Store location & radius saved!");
 }
 
 async function saveStoreLocationFromStaff() {
@@ -1865,6 +1943,7 @@ async function saveStoreLocationFromStaff() {
   const lat = Number(document.getElementById("mgrStoreLatInput").value);
   const lng = Number(document.getElementById("mgrStoreLngInput").value);
   const city = (document.getElementById("mgrStoreCityInput").value || "").trim();
+  const radiusKm = Math.max(0.5, Number(document.getElementById("mgrStoreRadiusInput")?.value) || MAX_DELIVERY_RADIUS_KM);
   const address = (document.getElementById("mgrStoreAddressInput").value || "").trim();
   const msgEl = document.getElementById("mgrStoreLocMsg");
 
@@ -1873,11 +1952,11 @@ async function saveStoreLocationFromStaff() {
     return;
   }
 
-  settings.store = { name, lat, lng, city, address, radiusKm: MAX_DELIVERY_RADIUS_KM };
+  settings.store = { name, lat, lng, city, address, radiusKm };
   await saveSettingsRemote();
   syncStoreLocationUi();
-  msgEl.innerHTML = `<span style="color:#15803d;font-weight:700;">Store location saved${city ? ` (${escapeHtml(city)})` : ""} — 5 km radius active!</span>`;
-  showToast("Store location updated!");
+  msgEl.innerHTML = `<span style="color:#15803d;font-weight:700;">Saved: ${escapeHtml(city || "Any City")} &bull; ${radiusKm} km radius active!</span>`;
+  showToast("Store location & radius updated!");
 }
 
 function getRoleType() {
@@ -1932,6 +2011,7 @@ function loadLocalCache() {
     products = JSON.parse(localStorage.getItem(STORAGE_KEYS.products)) || structuredClone(DEFAULT_PRODUCTS);
     orders = JSON.parse(localStorage.getItem(STORAGE_KEYS.orders)) || structuredClone(DEFAULT_ORDERS);
     staffAccounts = JSON.parse(localStorage.getItem(STORAGE_KEYS.staff)) || structuredClone(DEFAULT_STAFF);
+    customerAccounts = JSON.parse(localStorage.getItem(STORAGE_KEYS.customers)) || structuredClone(DEFAULT_CUSTOMERS);
     const savedSettings = JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || "{}");
     settings = Object.assign(
       { deliveryCharge: 20, freeDeliveryMin: 500, store: structuredClone(DEFAULT_STORE) },
@@ -1944,6 +2024,7 @@ function loadLocalCache() {
     products = structuredClone(DEFAULT_PRODUCTS);
     orders = structuredClone(DEFAULT_ORDERS);
     staffAccounts = structuredClone(DEFAULT_STAFF);
+    customerAccounts = structuredClone(DEFAULT_CUSTOMERS);
     settings = { deliveryCharge: 20, freeDeliveryMin: 500, store: structuredClone(DEFAULT_STORE) };
     cart = [];
     currentUser = null;
@@ -1954,6 +2035,7 @@ function cacheLocally() {
   localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
   localStorage.setItem(STORAGE_KEYS.orders, JSON.stringify(orders));
   localStorage.setItem(STORAGE_KEYS.staff, JSON.stringify(staffAccounts));
+  localStorage.setItem(STORAGE_KEYS.customers, JSON.stringify(customerAccounts));
   localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
 }
 
@@ -1970,74 +2052,58 @@ function saveSession() {
 async function upsertProductRemote(prod) {
   cacheLocally();
   if (!db || !isFirebaseConnected) return;
-  try {
-    await setDoc(doc(db, "gl_products", prod.id), prod, { merge: true });
-  } catch (err) {
-    console.error("Firestore product write failed:", err);
-  }
+  try { await setDoc(doc(db, "gl_products", prod.id), prod, { merge: true }); } catch (err) { console.error(err); }
 }
 
 async function removeProductRemote(id) {
   cacheLocally();
   if (!db || !isFirebaseConnected) return;
-  try {
-    await deleteDoc(doc(db, "gl_products", id));
-  } catch (err) {
-    console.error("Firestore product delete failed:", err);
-  }
+  try { await deleteDoc(doc(db, "gl_products", id)); } catch (err) { console.error(err); }
 }
 
 async function upsertOrderRemote(order) {
   cacheLocally();
   if (!db || !isFirebaseConnected) return;
-  try {
-    await setDoc(doc(db, "gl_orders", order.id), order, { merge: true });
-  } catch (err) {
-    console.error("Firestore order write failed:", err);
-  }
+  try { await setDoc(doc(db, "gl_orders", order.id), order, { merge: true }); } catch (err) { console.error(err); }
 }
 
 async function upsertStaffRemote(staff) {
   cacheLocally();
   if (!db || !isFirebaseConnected) return;
-  try {
-    await setDoc(doc(db, "gl_staff", staff.id), staff, { merge: true });
-  } catch (err) {
-    console.error("Firestore staff write failed:", err);
-  }
+  try { await setDoc(doc(db, "gl_staff", staff.id), staff, { merge: true }); } catch (err) { console.error(err); }
 }
 
 async function removeStaffRemote(id) {
   cacheLocally();
   if (!db || !isFirebaseConnected) return;
-  try {
-    await deleteDoc(doc(db, "gl_staff", id));
-  } catch (err) {
-    console.error("Firestore staff delete failed:", err);
-  }
+  try { await deleteDoc(doc(db, "gl_staff", id)); } catch (err) { console.error(err); }
+}
+
+async function upsertCustomerRemote(cust) {
+  cacheLocally();
+  if (!db || !isFirebaseConnected) return;
+  try { await setDoc(doc(db, "gl_customers", cust.id), cust, { merge: true }); } catch (err) { console.error(err); }
 }
 
 async function saveSettingsRemote() {
   cacheLocally();
   if (!db || !isFirebaseConnected) return;
-  try {
-    await setDoc(doc(db, "gl_settings", "store"), settings, { merge: true });
-  } catch (err) {
-    console.error("Firestore settings write failed:", err);
-  }
+  try { await setDoc(doc(db, "gl_settings", "store"), settings, { merge: true }); } catch (err) { console.error(err); }
 }
 
 async function seedDefaultCollectionsIfEmpty() {
-  const [prodSnap, ordSnap, staffSnap] = await Promise.all([
+  const [prodSnap, ordSnap, staffSnap, custSnap] = await Promise.all([
     getDocs(collection(db, "gl_products")),
     getDocs(collection(db, "gl_orders")),
-    getDocs(collection(db, "gl_staff"))
+    getDocs(collection(db, "gl_staff")),
+    getDocs(collection(db, "gl_customers"))
   ]);
   const batch = writeBatch(db);
   let hasBatchWrites = false;
   if (prodSnap.empty) { DEFAULT_PRODUCTS.forEach(p => batch.set(doc(db, "gl_products", p.id), p)); hasBatchWrites = true; }
   if (ordSnap.empty) { DEFAULT_ORDERS.forEach(o => batch.set(doc(db, "gl_orders", o.id), o)); hasBatchWrites = true; }
   if (staffSnap.empty) { DEFAULT_STAFF.forEach(s => batch.set(doc(db, "gl_staff", s.id), s)); hasBatchWrites = true; }
+  if (custSnap.empty) { DEFAULT_CUSTOMERS.forEach(c => batch.set(doc(db, "gl_customers", c.id), c)); hasBatchWrites = true; }
   if (hasBatchWrites) await batch.commit();
   await setDoc(doc(db, "gl_settings", "store"), settings, { merge: true });
 }
@@ -2076,6 +2142,10 @@ async function initFirebaseSync() {
     onSnapshot(collection(db, "gl_staff"), snap => {
       const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       if (list.length) { staffAccounts = list; localStorage.setItem(STORAGE_KEYS.staff, JSON.stringify(staffAccounts)); rerenderActiveViews(); }
+    });
+    onSnapshot(collection(db, "gl_customers"), snap => {
+      const list = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (list.length) { customerAccounts = list; localStorage.setItem(STORAGE_KEYS.customers, JSON.stringify(customerAccounts)); }
     });
     onSnapshot(doc(db, "gl_settings", "store"), snap => {
       if (snap.exists()) {
@@ -2135,6 +2205,7 @@ function showTrackOrder() { showSection("trackOrder"); }
 function showCustomerAuth() {
   if (getRoleType() === "customer") { showMyAccount(); return; }
   if (getRoleType() !== "guest") { showToast("Logout first to switch role."); return; }
+  switchCustomerAuthMode("login");
   showSection("customerAuth");
 }
 function showStaffLogin() {
@@ -2180,7 +2251,7 @@ function updateNavAndUserBar() {
   } else if (role === "customer") {
     ["navShopBtn","navCartBtn","myAccountBtn","myOrdersBtn","navTrackBtn","logoutBtn"].forEach(id => document.getElementById(id).classList.remove("hidden"));
     bar.classList.remove("hidden");
-    bar.innerHTML = `Customer Session: <b>${escapeHtml(currentUser.name || currentUser.email)}</b>`;
+    bar.innerHTML = `Customer Session: <b>${escapeHtml(currentUser.name || currentUser.mobile || currentUser.email)}</b>`;
     [mobShopBtn,mobCartBtn,mobTrackBtn].forEach(b => b.classList.remove("hidden"));
     mobAccountLabel.textContent = "Account";
   } else if (role === "staff") {
@@ -2378,11 +2449,13 @@ function renderCart() {
     </div>
   `;
 
+  const store = getStoreLocation();
+  const radiusKm = Number(store.radiusKm || MAX_DELIVERY_RADIUS_KM);
   const { subtotal, deliveryCharge, total } = computeTotals();
   note.classList.remove("hidden");
   note.textContent = deliveryCharge === 0
-    ? `🎉 Free delivery unlocked (Orders ₹${settings.freeDeliveryMin}+) • Within ${MAX_DELIVERY_RADIUS_KM} km store radius`
-    : `Add ₹${(settings.freeDeliveryMin - subtotal).toFixed(0)} more for FREE delivery, or pay ₹${deliveryCharge} delivery fee (within ${MAX_DELIVERY_RADIUS_KM} km).`;
+    ? `🎉 Free delivery unlocked (Orders ₹${settings.freeDeliveryMin}+) • ${store.city ? store.city + " • " : ""}Within ${radiusKm} km`
+    : `Add ₹${(settings.freeDeliveryMin - subtotal).toFixed(0)} more for FREE delivery, or pay ₹${deliveryCharge} delivery fee (${store.city ? store.city + " • " : ""}within ${radiusKm} km).`;
 
   sumBox.innerHTML = `
     <p><span>Items Subtotal</span><span>&#8377;${subtotal.toFixed(0)}</span></p>
@@ -2405,17 +2478,21 @@ function renderCheckoutSummary() {
   }
 }
 
+/* CITY + RADIUS EVALUATION */
 function evaluateCustomerRadius(lat, lng, cityName) {
   const store = getStoreLocation();
   const radiusKm = Number(store.radiusKm || MAX_DELIVERY_RADIUS_KM);
   const distKm = calculateDistanceKm(store.lat, store.lng, lat, lng);
-  const within = distKm <= radiusKm;
+  const withinRadius = distKm <= radiusKm;
+  const cityOk = isCityAllowed(cityName, store.city);
+  const eligible = withinRadius && cityOk;
 
   document.getElementById("deliveryLat").value = lat;
   document.getElementById("deliveryLng").value = lng;
   document.getElementById("deliveryCity").value = cityName || "";
   document.getElementById("deliveryDistanceKm").value = distKm.toFixed(2);
-  document.getElementById("deliveryWithinRadius").value = within ? "yes" : "no";
+  document.getElementById("deliveryCityMatch").value = cityOk ? "yes" : "no";
+  document.getElementById("deliveryWithinRadius").value = eligible ? "yes" : "no";
 
   const mapUrl = `https://www.google.com/maps?q=${lat},${lng}`;
   document.getElementById("deliveryMapUrl").value = mapUrl;
@@ -2429,18 +2506,23 @@ function evaluateCustomerRadius(lat, lng, cityName) {
   const statusEl = document.getElementById("pinLocationStatus");
 
   cityBadge.classList.remove("hidden");
-  cityText.textContent = cityName || "Detected";
+  cityBadge.classList.toggle("mismatch", !cityOk && Boolean(store.city));
+  cityText.textContent = cityName || "Unknown";
 
   distBadge.classList.remove("hidden");
-  distText.textContent = `${distKm.toFixed(2)} km (Max ${radiusKm} km)`;
+  distBadge.classList.toggle("mismatch", !withinRadius);
+  distText.textContent = `${distKm.toFixed(2)} km / ${radiusKm} km`;
 
-  const cityPart = cityName ? ` in <b>${escapeHtml(cityName)}</b>` : "";
-  if (within) {
+  const cityDisplay = cityName ? `<b>${escapeHtml(cityName)}</b>` : "<b>Unknown City</b>";
+  if (eligible) {
     statusEl.className = "pin-status-badge ok";
-    statusEl.innerHTML = `&#9989; Auto-detected${cityPart} &bull; <b>${distKm.toFixed(2)} km</b> from ${escapeHtml(store.name)} (within ${radiusKm} km). You can place your order!`;
+    statusEl.innerHTML = `&#9989; City ${cityDisplay} &amp; <b>${distKm.toFixed(2)} km</b> radius verified (within ${radiusKm} km of ${escapeHtml(store.name)}). Ready to order!`;
+  } else if (!cityOk && store.city) {
+    statusEl.className = "pin-status-badge err";
+    statusEl.innerHTML = `&#10060; Detected city ${cityDisplay} is outside delivery city <b>${escapeHtml(store.city)}</b> (Distance: <b>${distKm.toFixed(2)} km</b>).`;
   } else {
     statusEl.className = "pin-status-badge err";
-    statusEl.innerHTML = `&#10060; Auto-detected${cityPart} &bull; <b>${distKm.toFixed(2)} km</b> away from ${escapeHtml(store.name)} (outside ${radiusKm} km limit).`;
+    statusEl.innerHTML = `&#10060; Location in ${cityDisplay} is <b>${distKm.toFixed(2)} km</b> away — outside the <b>${radiusKm} km</b> delivery radius.`;
   }
 }
 
@@ -2452,7 +2534,7 @@ function detectCustomerLocation() {
     return;
   }
   statusEl.className = "pin-status-badge ok";
-  statusEl.textContent = "Fetching live GPS, auto-detecting city & checking 5 km radius...";
+  statusEl.textContent = "Fetching live GPS, auto-detecting city & checking city + radius...";
 
   navigator.geolocation.getCurrentPosition(
     async pos => {
@@ -2462,11 +2544,8 @@ function detectCustomerLocation() {
 
       const addrInput = document.getElementById("customerAddress");
       if (!addrInput.value.trim()) {
-        if (geo.displayName) {
-          addrInput.value = geo.displayName;
-        } else if (geo.city) {
-          addrInput.value = geo.city;
-        }
+        if (geo.displayName) addrInput.value = geo.displayName;
+        else if (geo.city) addrInput.value = geo.city;
       }
 
       evaluateCustomerRadius(lat, lng, geo.city);
@@ -2474,7 +2553,7 @@ function detectCustomerLocation() {
     },
     () => {
       statusEl.className = "pin-status-badge warn";
-      statusEl.textContent = "Location permission denied or unavailable. Please allow GPS to auto-fetch city & verify 5 km zone.";
+      statusEl.textContent = "Location permission denied or unavailable. Please allow GPS to verify city & radius.";
     },
     { enableHighAccuracy: true, timeout: 10000 }
   );
@@ -2501,17 +2580,20 @@ async function placeOrder() {
   }
 
   const withinFlag = document.getElementById("deliveryWithinRadius").value;
+  const cityMatchFlag = document.getElementById("deliveryCityMatch").value;
   const distVal = document.getElementById("deliveryDistanceKm").value;
   const cityVal = document.getElementById("deliveryCity").value.trim();
   const store = getStoreLocation();
   const radiusKm = Number(store.radiusKm || MAX_DELIVERY_RADIUS_KM);
 
   if (withinFlag !== "yes") {
-    msgEl.innerHTML = `<span style="color:#b52b2b;font-weight:700;">${
-      withinFlag === "no"
-        ? `Delivery is only available within ${radiusKm} km of ${escapeHtml(store.name)} (your distance: ${escapeHtml(distVal)} km).`
-        : `Please tap "Get My Live Location" first so we can auto-fetch your city &amp; verify the ${radiusKm} km store radius.`
-    }</span>`;
+    let reason = `Please tap "Get My Live Location" first so we can auto-fetch your city &amp; verify the ${radiusKm} km radius.`;
+    if (cityMatchFlag === "no" && store.city) {
+      reason = `Delivery is only available in <b>${escapeHtml(store.city)}</b> within <b>${radiusKm} km</b> (detected city: <b>${escapeHtml(cityVal || "Unknown")}</b>).`;
+    } else if (distVal) {
+      reason = `Delivery is only available within <b>${radiusKm} km</b> of <b>${escapeHtml(store.name)}</b> (your distance: <b>${escapeHtml(distVal)} km</b>).`;
+    }
+    msgEl.innerHTML = `<span style="color:#b52b2b;font-weight:700;">${reason}</span>`;
     return;
   }
 
@@ -2566,7 +2648,7 @@ async function placeOrder() {
   document.getElementById("orderConfirmation").innerHTML = `
     <p>Thank you, <b>${escapeHtml(newOrder.customerName)}</b>! Your order has been placed.</p>
     <p><b>Order ID:</b> <span class="badge">${escapeHtml(newOrder.id)}</span></p>
-    <p><b>City:</b> ${escapeHtml(newOrder.city)} &bull; <b>Distance:</b> ${escapeHtml(newOrder.distanceKm)} km (Within ${radiusKm} km)</p>
+    <p><b>City:</b> ${escapeHtml(newOrder.city)} &bull; <b>Distance:</b> ${escapeHtml(newOrder.distanceKm)} km / ${radiusKm} km</p>
     <p><b>Status:</b> ${escapeHtml(newOrder.status)}</p>
     <p><b>Delivery Address:</b> ${escapeHtml(newOrder.address)}</p>
     <p><b>Total Payable (COD):</b> &#8377;${newOrder.total.toFixed(0)}</p>
@@ -2651,47 +2733,228 @@ function printConfirmedOrder() {
 function closeBillModal() { document.getElementById("billModalBackdrop").classList.remove("open"); }
 function handleBillBackdropClick(e) { if (e.target.id === "billModalBackdrop") closeBillModal(); }
 
+/* STRICT CUSTOMER SIGN UP + LOGIN VIA MOBILE OR EMAIL + FORGOT PASSWORD */
 function switchCustomerAuthMode(mode) {
   customerAuthMode = mode;
   const isSignup = mode === "signup";
-  document.getElementById("customerAuthTitle").textContent = isSignup ? "Create Customer Account" : "Customer Login";
+  const isForgot = mode === "forgot";
+  const isLogin = mode === "login";
+
+  document.getElementById("tabLoginBtn").className = isLogin ? "" : "secondary";
+  document.getElementById("tabSignupBtn").className = isSignup ? "" : "secondary";
+  document.getElementById("tabForgotBtn").className = isForgot ? "active-pill" : "ghost-pill";
+
+  if (isSignup) {
+    document.getElementById("customerAuthTitle").textContent = "Create Customer Account";
+    document.getElementById("customerAuthSubtitle").innerHTML = "Create a valid account. Later you can log in using your <b>10-digit Mobile Number</b> or <b>Email</b>.";
+  } else if (isForgot) {
+    document.getElementById("customerAuthTitle").textContent = "Reset Forgotten Password";
+    document.getElementById("customerAuthSubtitle").innerHTML = "Enter your registered <b>10-digit Mobile Number</b> or <b>Email</b> and set a new password.";
+  } else {
+    document.getElementById("customerAuthTitle").textContent = "Customer Login";
+    document.getElementById("customerAuthSubtitle").innerHTML = "Sign in using your registered <b>10-digit Mobile Number</b> or <b>Email</b> and password.";
+  }
+
   document.getElementById("custRegName").classList.toggle("hidden", !isSignup);
   document.getElementById("custRegMobile").classList.toggle("hidden", !isSignup);
-  document.getElementById("customerAuthSubmitBtn").textContent = isSignup ? "Sign Up" : "Login";
+  document.getElementById("custRegEmail").classList.toggle("hidden", !isSignup);
+
+  document.getElementById("custIdentifier").classList.toggle("hidden", isSignup);
+  document.getElementById("custPassword").classList.toggle("hidden", !isLogin);
+
+  document.getElementById("custNewPassword").classList.toggle("hidden", !isForgot);
+  document.getElementById("custConfirmPassword").classList.toggle("hidden", !isForgot);
+
+  document.getElementById("forgotInlineBtn").classList.toggle("hidden", !isLogin);
+
+  document.getElementById("customerAuthSubmitBtn").textContent = isSignup
+    ? "Create Account"
+    : isForgot
+      ? "Reset Password"
+      : "Login";
+
+  document.getElementById("customerAuthMsg").textContent = "";
 }
 
-function submitCustomerAuth() {
-  const email = document.getElementById("custEmail").value.trim();
-  const pass = document.getElementById("custPassword").value.trim();
-  const name = document.getElementById("custRegName").value.trim();
-  const mobile = document.getElementById("custRegMobile").value.trim();
+async function submitCustomerAuth() {
   const msg = document.getElementById("customerAuthMsg");
-  if (!email || pass.length < 6) {
-    msg.innerHTML = `<span style="color:#b52b2b;">Enter a valid email and password (min 6 characters).</span>`;
+
+  if (customerAuthMode === "signup") {
+    const name = document.getElementById("custRegName").value.trim();
+    const mobile = document.getElementById("custRegMobile").value.trim();
+    const email = document.getElementById("custRegEmail").value.trim().toLowerCase();
+    const pass = document.getElementById("custPassword").value.trim();
+
+    if (!name) {
+      msg.innerHTML = `<span style="color:#b52b2b;font-weight:700;">Please enter your full name.</span>`;
+      return;
+    }
+    if (!/^\d{10}$/.test(mobile)) {
+      msg.innerHTML = `<span style="color:#b52b2b;font-weight:700;">Please enter a valid 10-digit mobile number.</span>`;
+      return;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      msg.innerHTML = `<span style="color:#b52b2b;font-weight:700;">Please enter a valid email address.</span>`;
+      return;
+    }
+    if (pass.length < 6) {
+      msg.innerHTML = `<span style="color:#b52b2b;font-weight:700;">Password must be at least 6 characters.</span>`;
+      return;
+    }
+
+    const exists = customerAccounts.some(
+      c => c.mobile === mobile || String(c.email || "").toLowerCase() === email
+    );
+    if (exists) {
+      msg.innerHTML = `<span style="color:#b52b2b;font-weight:700;">An account with this mobile number or email already exists. Please login.</span>`;
+      return;
+    }
+
+    const newCust = {
+      id: "cust_" + Date.now(),
+      name,
+      mobile,
+      email,
+      password: pass,
+      address: ""
+    };
+    customerAccounts.push(newCust);
+    await upsertCustomerRemote(newCust);
+
+    currentUser = {
+      id: newCust.id,
+      name: newCust.name,
+      mobile: newCust.mobile,
+      email: newCust.email,
+      address: "",
+      isAdmin: false,
+      isStaff: false
+    };
+    saveSession();
+    updateNavAndUserBar();
+    ["custRegName", "custRegMobile", "custRegEmail", "custPassword"].forEach(id => document.getElementById(id).value = "");
+    msg.textContent = "";
+    showToast(`Account created! Welcome, ${newCust.name}`);
+    showMyAccount();
     return;
   }
-  currentUser = { name: name || email.split("@")[0], email, mobile: mobile || "", address: "", isAdmin: false, isStaff: false };
-  saveSession(); updateNavAndUserBar(); showToast(`Welcome, ${currentUser.name}`); showShop();
+
+  if (customerAuthMode === "forgot") {
+    const rawId = document.getElementById("custIdentifier").value.trim();
+    const normId = rawId.toLowerCase();
+    const newPass = document.getElementById("custNewPassword").value.trim();
+    const confirmPass = document.getElementById("custConfirmPassword").value.trim();
+
+    if (!rawId) {
+      msg.innerHTML = `<span style="color:#b52b2b;font-weight:700;">Please enter your registered 10-digit Mobile Number or Email.</span>`;
+      return;
+    }
+    if (newPass.length < 6) {
+      msg.innerHTML = `<span style="color:#b52b2b;font-weight:700;">New password must be at least 6 characters.</span>`;
+      return;
+    }
+    if (newPass !== confirmPass) {
+      msg.innerHTML = `<span style="color:#b52b2b;font-weight:700;">New password and confirm password do not match.</span>`;
+      return;
+    }
+
+    const matched = customerAccounts.find(
+      c => c.mobile === rawId || String(c.email || "").toLowerCase() === normId
+    );
+    if (!matched) {
+      msg.innerHTML = `<span style="color:#b52b2b;font-weight:700;">No customer account found with "${escapeHtml(rawId)}".</span>`;
+      return;
+    }
+
+    matched.password = newPass;
+    await upsertCustomerRemote(matched);
+
+    document.getElementById("custNewPassword").value = "";
+    document.getElementById("custConfirmPassword").value = "";
+    document.getElementById("custPassword").value = "";
+    switchCustomerAuthMode("login");
+    document.getElementById("custIdentifier").value = rawId;
+    msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Password reset successful! Now enter your new password to login.</span>`;
+    showToast("Password updated! Please login.");
+    return;
+  }
+
+  /* LOGIN MODE: MATCH BY MOBILE OR EMAIL + PASSWORD */
+  const rawId = document.getElementById("custIdentifier").value.trim();
+  const normId = rawId.toLowerCase();
+  const pass = document.getElementById("custPassword").value.trim();
+
+  if (!rawId || pass.length < 6) {
+    msg.innerHTML = `<span style="color:#b52b2b;font-weight:700;">Enter your registered Mobile Number or Email and password (min 6 characters).</span>`;
+    return;
+  }
+
+  const matched = customerAccounts.find(c => {
+    const idMatches = c.mobile === rawId || String(c.email || "").toLowerCase() === normId;
+    return idMatches && c.password === pass;
+  });
+
+  if (!matched) {
+    msg.innerHTML = `<span style="color:#b52b2b;font-weight:700;">Invalid Mobile/Email or Password. Create an account or use <b>Forgot Password</b>.</span>`;
+    return;
+  }
+
+  currentUser = {
+    id: matched.id,
+    name: matched.name,
+    mobile: matched.mobile,
+    email: matched.email,
+    address: matched.address || "",
+    isAdmin: false,
+    isStaff: false
+  };
+  saveSession();
+  updateNavAndUserBar();
+  document.getElementById("custIdentifier").value = "";
+  document.getElementById("custPassword").value = "";
+  msg.textContent = "";
+  showToast(`Welcome back, ${matched.name}!`);
+  showShop();
 }
 
 function renderMyAccount() {
   if (getRoleType() !== "customer" || !currentUser) return;
   document.getElementById("accountProfileSummary").innerHTML = `
     <div class="profile-info-card"><div class="profile-info-label">Name</div><div class="profile-info-val">${escapeHtml(currentUser.name || "—")}</div></div>
-    <div class="profile-info-card"><div class="profile-info-label">Email</div><div class="profile-info-val">${escapeHtml(currentUser.email || "—")}</div></div>
-    <div class="profile-info-card"><div class="profile-info-label">Mobile</div><div class="profile-info-val">${escapeHtml(currentUser.mobile || "—")}</div></div>
+    <div class="profile-info-card"><div class="profile-info-label">Mobile (User ID)</div><div class="profile-info-val">${escapeHtml(currentUser.mobile || "—")}</div></div>
+    <div class="profile-info-card"><div class="profile-info-label">Email (User ID)</div><div class="profile-info-val">${escapeHtml(currentUser.email || "—")}</div></div>
   `;
   document.getElementById("accNameInput").value = currentUser.name || "";
   document.getElementById("accMobileInput").value = currentUser.mobile || "";
   document.getElementById("accAddressInput").value = currentUser.address || "";
 }
 
-function saveAccountProfile() {
+async function saveAccountProfile() {
   if (getRoleType() !== "customer" || !currentUser) return;
-  currentUser.name = document.getElementById("accNameInput").value.trim() || currentUser.name;
-  currentUser.mobile = document.getElementById("accMobileInput").value.trim();
-  currentUser.address = document.getElementById("accAddressInput").value.trim();
-  saveSession(); updateNavAndUserBar(); renderMyAccount();
+  const nextName = document.getElementById("accNameInput").value.trim() || currentUser.name;
+  const nextMobile = document.getElementById("accMobileInput").value.trim();
+  const nextAddress = document.getElementById("accAddressInput").value.trim();
+
+  if (nextMobile && !/^\d{10}$/.test(nextMobile)) {
+    document.getElementById("accountSaveMsg").innerHTML = `<span style="color:#b52b2b;font-weight:700;">Enter a valid 10-digit mobile number.</span>`;
+    return;
+  }
+
+  currentUser.name = nextName;
+  currentUser.mobile = nextMobile;
+  currentUser.address = nextAddress;
+  saveSession();
+
+  const rec = customerAccounts.find(c => c.id === currentUser.id || c.email === currentUser.email);
+  if (rec) {
+    rec.name = nextName;
+    rec.mobile = nextMobile;
+    rec.address = nextAddress;
+    await upsertCustomerRemote(rec);
+  }
+
+  updateNavAndUserBar();
+  renderMyAccount();
   document.getElementById("accountSaveMsg").innerHTML = `<span style="color:#15803d;font-weight:700;">Profile saved!</span>`;
   showToast("Account details saved");
 }
@@ -2759,7 +3022,7 @@ function renderStaffPortal() {
     : "Delivery Staff Workspace — Customer Locations & Delivery Status";
 
   document.getElementById("staffPortalRoleBanner").innerHTML = isManager
-    ? `<b>Role: Shop Manager</b> — Store: <b>${escapeHtml(store.name)}</b>${store.city ? ` (<b>${escapeHtml(store.city)}</b>)` : ""} &bull; ${store.radiusKm || 5} km zone`
+    ? `<b>Role: Shop Manager</b> — Store: <b>${escapeHtml(store.name)}</b> &bull; City: <b>${escapeHtml(store.city || "Any")}</b> &bull; Radius: <b>${store.radiusKm || 5} km</b>`
     : `<b>Role: Delivery Staff</b> — View assigned orders, inspect customer cities &amp; map pins, and update delivery status.`;
 
   const availCount = products.filter(isProductAvailable).length;
@@ -3222,7 +3485,7 @@ initFirebaseSync();
 </script>
 
 <footer class="site-footer">
-  <b>Greenleaf Grocery</b> &bull; Freshness at Your Doorstep &bull; 5 km Store Radius &bull; Cash on Delivery
+  <b>Greenleaf Grocery</b> &bull; Freshness at Your Doorstep &bull; City + Radius Delivery &bull; Cash on Delivery
 </footer>
 
 </body>
