@@ -410,16 +410,6 @@ input:focus,textarea:focus,select:focus{
   box-shadow:0 0 0 4px rgba(21,128,61,0.14);
 }
 
-.coord-row{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px;
-  max-width:480px;
-}
-.coord-row input{
-  margin:6px 0;
-}
-
 .profile-summary-grid{
   display:grid;
   grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
@@ -938,15 +928,6 @@ input:focus,textarea:focus,select:focus{
 }
 .order-controls-row select{width:auto;min-width:190px;margin:0;padding:8px 11px;font-size:13px}
 
-.quick-demo-box{
-  background:#f4faf6;
-  border:1px solid #c8e3d2;
-  border-radius:14px;
-  padding:12px 14px;
-  margin-top:14px;
-  max-width:480px;
-}
-
 .staff-grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;align-items:start}
 .data-table-wrap{overflow-x:auto}
 .data-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
@@ -1273,7 +1254,7 @@ input:focus,textarea:focus,select:focus{
     </div>
   </section>
 
-  <!-- CUSTOMER AUTH (STRICT SIGN UP + LOGIN VIA MOBILE OR EMAIL + FORGOT PASSWORD) -->
+  <!-- CUSTOMER AUTH -->
   <section id="customerAuth" class="hidden panel">
     <div class="tab-row">
       <button id="tabLoginBtn" onclick="switchCustomerAuthMode('login')">Customer Login</button>
@@ -1283,18 +1264,13 @@ input:focus,textarea:focus,select:focus{
     <h2 id="customerAuthTitle">Customer Login</h2>
     <p id="customerAuthSubtitle" class="small">Sign in using your registered <b>10-digit Mobile Number</b> or <b>Email</b> and password.</p>
 
-    <!-- Sign Up Fields -->
     <input id="custRegName" class="hidden" placeholder="Full Name (e.g. Rahul Kumar)">
     <input id="custRegMobile" class="hidden" placeholder="10-digit Mobile Number (User ID option 1)" maxlength="10">
     <input id="custRegEmail" class="hidden" type="email" placeholder="Email Address (User ID option 2)">
 
-    <!-- Login / Forgot Password User ID Field (Mobile OR Email) -->
     <input id="custIdentifier" type="text" placeholder="User ID: 10-digit Mobile Number or Email">
-
-    <!-- Sign Up & Login Password Field -->
     <input id="custPassword" type="password" placeholder="Password (min 6 characters)">
 
-    <!-- Forgot Password New Password Fields -->
     <input id="custNewPassword" class="hidden" type="password" placeholder="New Password (min 6 characters)">
     <input id="custConfirmPassword" class="hidden" type="password" placeholder="Confirm New Password">
 
@@ -1317,7 +1293,6 @@ input:focus,textarea:focus,select:focus{
     <input id="staffLoginPassword" type="password" placeholder="Staff Password">
     <button id="staffLoginSubmitBtn" onclick="loginStaffAccount()">Login as Staff</button>
     <div id="staffLoginMessage"></div>
-
   </section>
 
   <!-- STAFF PORTAL -->
@@ -1330,7 +1305,6 @@ input:focus,textarea:focus,select:focus{
 
       <div id="staffSubTabs" class="portal-subtabs"></div>
 
-      <!-- MANAGER: ORDER MANAGEMENT -->
       <div id="managerOrdersBox" class="hidden" style="margin:16px 0;padding:16px;background:#f7fcf9;border:1.5px solid #cae3d4;border-radius:16px;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
           <h3 style="margin:0;">Manager: Manage Customer Orders</h3>
@@ -1346,7 +1320,6 @@ input:focus,textarea:focus,select:focus{
         <div id="managerOrdersList">Loading orders...</div>
       </div>
 
-      <!-- MANAGER: STORE GPS LOCATION + CITY + RADIUS + DELIVERY CHARGE -->
       <div id="managerDeliveryChargeBox" class="hidden" style="margin:16px 0;padding:16px;background:#f7fcf9;border:1.5px solid #cae3d4;border-radius:16px;">
         <div id="mgrStoresMount"></div>
 
@@ -1357,7 +1330,6 @@ input:focus,textarea:focus,select:focus{
         <p id="managerDeliveryChargeMsg" class="small"></p>
       </div>
 
-      <!-- MANAGER: DELIVERY STAFF ACCOUNTS -->
       <div id="managerDeliveryStaffBox" class="hidden" style="margin:16px 0;padding:16px;background:#f7fcf9;border:1.5px solid #cae3d4;border-radius:16px;">
         <h3 style="margin:0 0 6px;">Manager: Delivery Staff Accounts</h3>
         <div class="staff-grid-2">
@@ -1372,7 +1344,6 @@ input:focus,textarea:focus,select:focus{
         </div>
       </div>
 
-      <!-- MANAGER: ADD / EDIT PRODUCT -->
       <div id="staffProductFormBox" class="hidden" style="margin:16px 0;padding:16px;background:#f7fcf9;border:1.5px solid #cae3d4;border-radius:16px;">
         <h3 id="staffProdFormTitle" style="margin:0 0 6px;">Manager: Add / Edit Product &amp; Availability</h3>
         <input id="staffProdName" placeholder="Product name (e.g. Organic Spinach)">
@@ -1398,7 +1369,6 @@ input:focus,textarea:focus,select:focus{
         <button type="button" class="secondary" onclick="clearStaffProductForm()">Clear Form</button>
       </div>
 
-      <!-- SHOP PRODUCT AVAILABILITY TABLE -->
       <div id="staffProductsAvailabilityBox" style="margin-top:16px;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
           <h3 id="staffProductsHeading" style="margin:0;">Shop Product Availability &amp; Stock</h3>
@@ -1407,7 +1377,6 @@ input:focus,textarea:focus,select:focus{
         <div id="staffProductsList" style="margin-top:10px;">Loading products...</div>
       </div>
 
-      <!-- DELIVERY STAFF: ORDERS, CUSTOMER LOCATIONS & STATUS CHANGE -->
       <div id="deliveryOrdersBox" class="hidden" style="margin-top:16px;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
           <h3 style="margin:0;">Delivery Staff: Assigned Orders, Customer Locations &amp; Status</h3>
@@ -1746,7 +1715,7 @@ function isCityAllowed(customerCity, storeCity) {
 
 async function reverseGeocodeCity(lat, lng) {
   try {
-    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=12&addressdetails=1`;
+    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}&zoom=14&addressdetails=1`;
     const res = await fetch(url, { headers: { "Accept": "application/json" } });
     if (!res.ok) throw new Error("Reverse geocode failed");
     const data = await res.json();
@@ -1790,6 +1759,7 @@ function getServingStores() {
   if (stores.length) return [];
   return [Object.assign({ id: "default" }, getStoreLocation())];
 }
+
 function servedCitiesList() {
   return [...new Set(getServingStores().map(s => s.city).filter(Boolean))];
 }
@@ -1890,8 +1860,8 @@ function useMyGpsForStore() {
   msg.innerHTML = `<span style="color:#0369a1;font-weight:700;">Live GPS fetch ho raha hai...</span>`;
   navigator.geolocation.getCurrentPosition(
     pos => setStorePin(pos.coords.latitude, pos.coords.longitude, true),
-    () => { msg.innerHTML = `<span style="color:#b52b2b;font-weight:700;">GPS permission nahi mili. Map par click karein ya place search karein.</span>`; },
-    { enableHighAccuracy: true, timeout: 10000 }
+    err => { msg.innerHTML = `<span style="color:#b52b2b;font-weight:700;">GPS error (${escapeHtml(err.message || "permission denied")}). Map par click karein ya place search karein.</span>`; },
+    { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
   );
 }
 
@@ -2708,6 +2678,9 @@ function evaluateCustomerRadius(lat, lng, cityName) {
   } else if (!store) {
     statusEl.className = "pin-status-badge err";
     statusEl.innerHTML = `&#10060; Abhi koi active store available nahi hai.`;
+  } else if (!cityName) {
+    statusEl.className = "pin-status-badge warn";
+    statusEl.innerHTML = `&#9888; Coordinates (${lat}, ${lng}) mil gaye, par city detect nahi ho saki. Internet/map service check karein ya dobara try karein.`;
   } else if (!cityOk) {
     statusEl.className = "pin-status-badge err";
     statusEl.innerHTML = `&#10060; ${cityDisplay} abhi serviceable nahi hai. Delivery in: <b>${served}</b>.`;
@@ -2737,16 +2710,18 @@ function detectCustomerLocation() {
       if (!addrInput.value.trim()) {
         if (geo.displayName) addrInput.value = geo.displayName;
         else if (geo.city) addrInput.value = geo.city;
+        else addrInput.value = `${lat}, ${lng}`;
       }
 
       evaluateCustomerRadius(lat, lng, geo.city);
       if (geo.city) showToast(`City fetched: ${geo.city}`);
+      else showToast(`GPS fetched (${lat}, ${lng})`);
     },
-    () => {
+    err => {
       statusEl.className = "pin-status-badge warn";
-      statusEl.textContent = "Location permission denied or unavailable. Please allow GPS to verify city & radius.";
+      statusEl.textContent = `Location fetch nahi ho saki (${err?.message || "permission denied"}). Browser/App me Location permission ON karein.`;
     },
-    { enableHighAccuracy: true, timeout: 10000 }
+    { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
   );
 }
 
@@ -2776,13 +2751,16 @@ async function placeOrder() {
   const cityVal = document.getElementById("deliveryCity").value.trim();
   const storeId = document.getElementById("deliveryStoreId").value;
   const store = getServingStores().find(x => x.id === storeId) || getStoreLocation();
+  const effectiveRadiusKm = Number(store.radiusKm || MAX_DELIVERY_RADIUS_KM);
 
   if (withinFlag !== "yes" || !storeId) {
     let reason = `Please tap "Get My Live Location" first so we can find the nearest store in your city.`;
-    if (cityMatchFlag === "no") {
+    if (!cityVal && document.getElementById("deliveryLat").value) {
+      reason = `Location coordinates mil gaye, par city detect nahi ho saki. Dobara "Get My Live Location" dabayein.`;
+    } else if (cityMatchFlag === "no") {
       reason = `Delivery abhi sirf <b>${escapeHtml(servedCitiesList().join(", ") || "-")}</b> me available hai (detected city: <b>${escapeHtml(cityVal || "Unknown")}</b>).`;
     } else if (distVal) {
-      reason = `Aapki location nearest store ke delivery radius ke bahar hai (distance: <b>${escapeHtml(distVal)} km</b>).`;
+      reason = `Aapki location nearest store ke delivery radius ke bahar hai (distance: <b>${escapeHtml(distVal)} km</b> / ${effectiveRadiusKm} km).`;
     }
     msgEl.innerHTML = `<span style="color:#b52b2b;font-weight:700;">${reason}</span>`;
     return;
@@ -2859,7 +2837,7 @@ async function placeOrder() {
   document.getElementById("orderConfirmation").innerHTML = `
     <p>Thank you, <b>${escapeHtml(newOrder.customerName)}</b>! Your order has been placed &amp; synced.</p>
     <p><b>Order ID:</b> <span class="badge">${escapeHtml(newOrder.id)}</span></p>
-    <p><b>City:</b> ${escapeHtml(newOrder.city)} &bull; <b>Distance:</b> ${escapeHtml(newOrder.distanceKm)} km / ${radiusKm} km</p>
+    <p><b>City:</b> ${escapeHtml(newOrder.city)} &bull; <b>Distance:</b> ${escapeHtml(newOrder.distanceKm)} km / ${effectiveRadiusKm} km</p>
     <p><b>Status:</b> ${escapeHtml(newOrder.status)}</p>
     <p><b>Delivery Address:</b> ${escapeHtml(newOrder.address)}</p>
     <p><b>Total Payable (COD):</b> &#8377;${newOrder.total.toFixed(0)}</p>
@@ -3118,7 +3096,6 @@ function renderStaffPortal() {
   if (getRoleType() !== "staff" || !currentUser) return;
   const isManager = currentUser.role === "manager";
   const isDelivery = currentUser.role === "delivery";
-  const store = getStoreLocation();
 
   document.getElementById("staffPortalHeading").textContent = isManager
     ? "Manager Workspace — Product Availability & Orders"
