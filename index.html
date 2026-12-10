@@ -1696,6 +1696,36 @@ let loginInFlight = false;
 let applySeq = 0;
 const trackedOrders = {};
 
+async function getNativeOrWebPosition() {
+  const CapGeo = window.Capacitor?.Plugins?.Geolocation;
+  if (CapGeo) {
+    const perm = await CapGeo.checkPermissions();
+    if (perm.location !== "granted" && perm.coarseLocation !== "granted") {
+      const req = await CapGeo.requestPermissions();
+      if (req.location !== "granted" && req.coarseLocation !== "granted") {
+        throw new Error("Location permission denied");
+      }
+    }
+    const pos = await CapGeo.getCurrentPosition({
+      enableHighAccuracy: true,
+      timeout: 15000
+    });
+    return { lat: pos.coords.latitude, lng: pos.coords.longitude };
+  }
+
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error("Geolocation is not supported on this browser."));
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      pos => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+      err => reject(err),
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    );
+  });
+}
+
 function normalizeCity(val) {
   return String(val || "")
     .toLowerCase()
@@ -1854,15 +1884,15 @@ function storeCoordsTyped() {
   storeCoordsTyped._t = setTimeout(() => setStorePin(lat, lng, true), 700);
 }
 
-function useMyGpsForStore() {
+async function useMyGpsForStore() {
   const msg = document.getElementById("storeFormMsg");
-  if (!navigator.geolocation) { msg.innerHTML = `<span style="color:#b52b2b;font-weight:700;">GPS is browser me supported nahi hai.</span>`; return; }
-  msg.innerHTML = `<span style="color:#0369a1;font-weight:700;">Live GPS fetch ho raha hai...</span>`;
-  navigator.geolocation.getCurrentPosition(
-    pos => setStorePin(pos.coords.latitude, pos.coords.longitude, true),
-    err => { msg.innerHTML = `<span style="color:#b52b2b;font-weight:700;">GPS error (${escapeHtml(err.message || "permission denied")}). Map par click karein ya place search karein.</span>`; },
-    { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
-  );
+  msg.innerHTML = `<span style="color:#0369a1;font-weight:700;">Permission check karke live GPS fetch ho raha hai...</span>`;
+  try {
+    const coords = await getNativeOrWebPosition();
+    await setStorePin(coords.lat, coords.lng, true);
+  } catch (err) {
+    msg.innerHTML = `<span style="color:#b52b2b;font-weight:700;">GPS error (${escapeHtml(err?.message || "permission denied")}). Map par click karein ya place search karein.</span>`;
+  }
 }
 
 async function searchStorePlace() {
@@ -2059,7 +2089,6 @@ function saveCart() {
 
 function saveSession() {}
 
-/* FIRESTORE SYNC HELPERS */
 function friendlyError(e) {
   const c = e && e.code ? e.code : "";
   if (["auth/invalid-credential","auth/user-not-found","auth/wrong-password","auth/invalid-email"].includes(c)) return "Invalid ID or password.";
@@ -2690,39 +2719,31 @@ function evaluateCustomerRadius(lat, lng, cityName) {
   }
 }
 
-function detectCustomerLocation() {
+async function detectCustomerLocation() {
   const statusEl = document.getElementById("pinLocationStatus");
-  if (!navigator.geolocation) {
-    statusEl.className = "pin-status-badge warn";
-    statusEl.textContent = "Geolocation is not supported on this browser.";
-    return;
-  }
   statusEl.className = "pin-status-badge ok";
-  statusEl.textContent = "Fetching live GPS, auto-detecting city & checking city + radius...";
+  statusEl.textContent = "Requesting location permission & fetching live GPS...";
 
-  navigator.geolocation.getCurrentPosition(
-    async pos => {
-      const lat = Number(pos.coords.latitude.toFixed(6));
-      const lng = Number(pos.coords.longitude.toFixed(6));
-      const geo = await reverseGeocodeCity(lat, lng);
+  try {
+    const coords = await getNativeOrWebPosition();
+    const lat = Number(coords.lat.toFixed(6));
+    const lng = Number(coords.lng.toFixed(6));
+    const geo = await reverseGeocodeCity(lat, lng);
 
-      const addrInput = document.getElementById("customerAddress");
-      if (!addrInput.value.trim()) {
-        if (geo.displayName) addrInput.value = geo.displayName;
-        else if (geo.city) addrInput.value = geo.city;
-        else addrInput.value = `${lat}, ${lng}`;
-      }
+    const addrInput = document.getElementById("customerAddress");
+    if (!addrInput.value.trim()) {
+      if (geo.displayName) addrInput.value = geo.displayName;
+      else if (geo.city) addrInput.value = geo.city;
+      else addrInput.value = `${lat}, ${lng}`;
+    }
 
-      evaluateCustomerRadius(lat, lng, geo.city);
-      if (geo.city) showToast(`City fetched: ${geo.city}`);
-      else showToast(`GPS fetched (${lat}, ${lng})`);
-    },
-    err => {
-      statusEl.className = "pin-status-badge warn";
-      statusEl.textContent = `Location fetch nahi ho saki (${err?.message || "permission denied"}). Browser/App me Location permission ON karein.`;
-    },
-    { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
-  );
+    evaluateCustomerRadius(lat, lng, geo.city);
+    if (geo.city) showToast(`City fetched: ${geo.city}`);
+    else showToast(`GPS fetched (${lat}, ${lng})`);
+  } catch (err) {
+    statusEl.className = "pin-status-badge warn";
+    statusEl.textContent = `Location fetch nahi ho saki (${err?.message || "permission denied"}). Phone ka GPS ON karein aur App Location permission allow karein.`;
+  }
 }
 
 function handleAddressChange() {
