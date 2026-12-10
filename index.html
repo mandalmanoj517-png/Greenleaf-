@@ -1692,39 +1692,12 @@ let stores = [];
 let storeMap = null, storeMarker = null, storeLayer = null, lastAutoAddr = "";
 let auth = null;
 let unsubs = [];
+let cartSyncUnsub = null;
+let savingCartRemote = false;
+let cartSyncTimer = null;
 let loginInFlight = false;
 let applySeq = 0;
 const trackedOrders = {};
-
-async function getNativeOrWebPosition() {
-  const CapGeo = window.Capacitor?.Plugins?.Geolocation;
-  if (CapGeo) {
-    const perm = await CapGeo.checkPermissions();
-    if (perm.location !== "granted" && perm.coarseLocation !== "granted") {
-      const req = await CapGeo.requestPermissions();
-      if (req.location !== "granted" && req.coarseLocation !== "granted") {
-        throw new Error("Location permission denied");
-      }
-    }
-    const pos = await CapGeo.getCurrentPosition({
-      enableHighAccuracy: true,
-      timeout: 15000
-    });
-    return { lat: pos.coords.latitude, lng: pos.coords.longitude };
-  }
-
-  return new Promise((resolve, reject) => {
-    if (!navigator.geolocation) {
-      reject(new Error("Geolocation is not supported on this browser."));
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(
-      pos => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-      err => reject(err),
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
-    );
-  });
-}
 
 function normalizeCity(val) {
   return String(val || "")
@@ -1882,6 +1855,36 @@ function storeCoordsTyped() {
   if (document.getElementById("storeLatInput").value === "" || document.getElementById("storeLngInput").value === "") return;
   clearTimeout(storeCoordsTyped._t);
   storeCoordsTyped._t = setTimeout(() => setStorePin(lat, lng, true), 700);
+}
+
+async function getNativeOrWebPosition() {
+  const CapGeo = window.Capacitor?.Plugins?.Geolocation;
+  if (CapGeo) {
+    const perm = await CapGeo.checkPermissions();
+    if (perm.location !== "granted" && perm.coarseLocation !== "granted") {
+      const req = await CapGeo.requestPermissions();
+      if (req.location !== "granted" && req.coarseLocation !== "granted") {
+        throw new Error("Location permission denied");
+      }
+    }
+    const pos = await CapGeo.getCurrentPosition({
+      enableHighAccuracy: true,
+      timeout: 15000
+    });
+    return { lat: pos.coords.latitude, lng: pos.coords.longitude };
+  }
+
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error("Geolocation is not supported on this browser."));
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(
+      pos => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+      err => reject(err),
+      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+    );
+  });
 }
 
 async function useMyGpsForStore() {
@@ -2082,13 +2085,70 @@ function cacheLocally() {
   localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(settings));
 }
 
+async function syncCartToFirebase() {
+  if (!isFirebaseConnected || !db || !auth?.currentUser || savingCartRemote) return;
+  const role = getRoleType();
+  if (role === "staff" || role === "admin") return;
+
+  try {
+    await setDoc(
+      doc(db, "gl_carts", auth.currentUser.uid),
+      {
+        items: cart,
+        updatedAt: Date.now()
+      },
+      { merge: true }
+    );
+  } catch (e) {
+    console.error("Cart sync failed:", e);
+  }
+}
+
+function startCartListener(uid) {
+  if (cartSyncUnsub) {
+    cartSyncUnsub();
+    cartSyncUnsub = null;
+  }
+  if (!db || !uid) return;
+
+  cartSyncUnsub = onSnapshot(
+    doc(db, "gl_carts", uid),
+    async snap => {
+      if (!snap.exists()) {
+        if (cart.length > 0) await syncCartToFirebase();
+        return;
+      }
+      const remoteItems = Array.isArray(snap.data()?.items) ? snap.data().items : [];
+      if (JSON.stringify(cart) !== JSON.stringify(remoteItems)) {
+        savingCartRemote = true;
+        cart = remoteItems;
+        localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart));
+        updateCartBadges();
+        renderProducts();
+        if (!document.getElementById("cart").classList.contains("hidden")) renderCart();
+        if (!document.getElementById("checkout").classList.contains("hidden")) renderCheckoutSummary();
+        savingCartRemote = false;
+      }
+    },
+    err => console.error("Cart listener error:", err.code || err.message)
+  );
+}
+
 function saveCart() {
   localStorage.setItem(STORAGE_KEYS.cart, JSON.stringify(cart));
   updateCartBadges();
+
+  clearTimeout(cartSyncTimer);
+  cartSyncTimer = setTimeout(() => {
+    Promise.resolve(syncCartToFirebase()).catch(err => {
+      console.error("Cart sync error:", err);
+    });
+  }, 250);
 }
 
 function saveSession() {}
 
+/* FIRESTORE SYNC HELPERS */
 function friendlyError(e) {
   const c = e && e.code ? e.code : "";
   if (["auth/invalid-credential","auth/user-not-found","auth/wrong-password","auth/invalid-email"].includes(c)) return "Invalid ID or password.";
@@ -2097,7 +2157,7 @@ function friendlyError(e) {
   if (c === "auth/operation-not-allowed" || c === "auth/admin-restricted-operation") return "Firebase Console me Authentication > Sign-in method me Email/Password aur Anonymous enable karein.";
   if (c === "auth/network-request-failed") return "Internet / network problem. Dobara try karein.";
   if (c === "auth/too-many-requests") return "Too many attempts. Try again later.";
-  if (c === "permission-denied") return "Permission denied: Firestore rules publish karein (gl_login_index / gl_users) aur Anonymous sign-in enable karein.";
+  if (c === "permission-denied") return "Permission denied: Firestore rules publish karein (gl_login_index / gl_users / gl_carts) aur Anonymous sign-in enable karein.";
   return (c ? c + ": " : "") + ((e && e.message) || "Something went wrong.");
 }
 function requireFirebase() {
@@ -2261,6 +2321,7 @@ function rerenderActiveViews() {
 async function applyAuthUser(user) {
   const my = ++applySeq;
   unsubs.forEach(u => u()); unsubs = [];
+  if (cartSyncUnsub) { cartSyncUnsub(); cartSyncUnsub = null; }
   if (!user) { await signInAnonymously(auth).catch(e => console.error(e)); return; }
   let prof = null;
   if (!user.isAnonymous) {
@@ -2284,6 +2345,8 @@ async function applyAuthUser(user) {
 function startListeners(uid, prof) {
   const role = prof ? prof.role : "guest";
   const on = (ref, cb) => unsubs.push(onSnapshot(ref, cb, e => console.error("Snapshot error:", e.code)));
+
+  startCartListener(uid);
 
   on(collection(db, "gl_products"), snap => {
     products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
