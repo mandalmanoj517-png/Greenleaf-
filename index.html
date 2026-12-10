@@ -587,6 +587,31 @@ input:focus,textarea:focus,select:focus{
   color:var(--green-dark);
   margin-bottom:6px;
 }
+.nearby-shops-box{
+  margin-top:10px;
+  padding:12px;
+  border-radius:12px;
+  background:#ffffff;
+  border:1.5px solid #c3dccb;
+}
+.nearby-shop-chip{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:8px 10px;
+  border-radius:10px;
+  border:1.5px solid #d5e8dc;
+  background:#f8fcfa;
+  margin-top:6px;
+  cursor:pointer;
+  transition:all 0.15s ease;
+}
+.nearby-shop-chip.selected{
+  background:#ecfdf3;
+  border-color:#15803d;
+  box-shadow:0 3px 10px rgba(21,128,61,0.14);
+}
 .city-auto-badge{
   display:inline-flex;
   align-items:center;
@@ -935,6 +960,7 @@ input:focus,textarea:focus,select:focus{
 .data-table th{background:#f4faf6;color:var(--green-dark);font-size:12px;text-transform:uppercase}
 .role-tag-manager{background:var(--sky-soft);color:var(--sky-dark);padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800}
 .role-tag-delivery{background:#fef3c7;color:#b45309;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800}
+.role-tag-shop{background:#dcfce7;color:#14532d;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:800}
 
 #toastBanner{
   position:fixed;
@@ -1010,11 +1036,12 @@ input:focus,textarea:focus,select:focus{
 }
 
 #storeMap{height:300px;border-radius:12px;border:1.5px solid #c6dacd;margin:10px 0;position:relative;z-index:0;background:#eaf4ee}
-.store-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:560px}
-.store-form-grid input{max-width:none}
+.store-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:620px}
+.store-form-grid input,.store-form-grid select{max-width:none}
 .store-form-grid .full{grid-column:1/-1}
 .tag-on{background:#d4edda;color:#155724;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800}
 .tag-off{background:#fde2e2;color:#8d1f1f;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800}
+.tag-warn{background:#fef3c7;color:#92400e;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:800}
 .site-footer{
   margin-top:32px;
   background:linear-gradient(135deg,#08361b 0%,#15803d 100%);
@@ -1030,7 +1057,7 @@ input:focus,textarea:focus,select:focus{
 <body>
 
 <div class="promo-strip">
-  &#127807; Freshness at Your Doorstep &bull; Free Delivery on Orders &#8377;500+ &bull; Cash on Delivery
+  &#127807; Freshness at Your Doorstep &bull; 5 km Registered Shops &bull; Cash on Delivery
 </div>
 
 <header>
@@ -1053,17 +1080,17 @@ input:focus,textarea:focus,select:focus{
   <div class="merged-products-banner" aria-label="Fresh Grocery Products Banner">
     <div class="merged-prod-title-group">
       <h2>Fresh Grocery Products</h2>
-      <span class="merged-offer-pill" id="shopDeliveryBanner">&#128176; &#8377;20 Delivery &bull; FREE above &#8377;500</span>
+      <span class="merged-offer-pill" id="shopDeliveryBanner">&#128176; Delivery: &#8377;20 &bull; 5 km Shops</span>
     </div>
     <div class="merged-ticker-wrap" aria-label="Grocery Highlights">
       <div class="merged-ticker-track">
-        <span>Daily essentials, crisp farm produce, and pantry staples with live stock availability.</span>
+        <span>Daily essentials, dryfruits, kitchen items &amp; crisp farm produce with live stock availability.</span>
         <span>&bull;</span>
-        <span id="heroRunningOfferText">&#128176; &#8377;20 Delivery &bull; FREE above &#8377;500</span>
+        <span id="heroRunningOfferText">&#128176; Delivery: &#8377;20 &bull; 5 km Shops</span>
         <span>&bull;</span>
-        <span>Daily essentials, crisp farm produce, and pantry staples with live stock availability.</span>
+        <span>Daily essentials, dryfruits, kitchen items &amp; crisp farm produce with live stock availability.</span>
         <span>&bull;</span>
-        <span id="heroRunningOfferTextDup">&#128176; &#8377;20 Delivery &bull; FREE above &#8377;500</span>
+        <span id="heroRunningOfferTextDup">&#128176; Delivery: &#8377;20 &bull; 5 km Shops</span>
       </div>
     </div>
   </div>
@@ -1087,7 +1114,7 @@ input:focus,textarea:focus,select:focus{
   <button id="navTrackBtn" onclick="showTrackOrder()">Track Order</button>
   <button id="staffPortalBtn" class="hidden" onclick="showStaffPortal()">Staff Portal</button>
   <button id="customerLoginBtn" class="secondary" onclick="showCustomerAuth()">Customer Login</button>
-  <button id="staffLoginBtn" class="ghost-pill" onclick="showStaffLogin()">Staff Login</button>
+  <button id="staffLoginBtn" class="ghost-pill" onclick="showStaffLogin()">Staff / Shop Login</button>
   <button id="adminLoginBtn" onclick="showAdminLogin()">Admin Login</button>
   <button id="adminPanelBtn" class="hidden" onclick="showAdminPanel()">Admin Dashboard</button>
   <button id="logoutBtn" class="danger hidden" onclick="logoutUser()">Logout</button>
@@ -1111,18 +1138,20 @@ input:focus,textarea:focus,select:focus{
     <div class="running-marquee-box" aria-label="Store Highlights Ticker">
       <div class="running-marquee-track">
         <span class="trust-run-pill"><span class="trust-run-icon">&#127806;</span>Fresh Local Fields</span>
-        <span class="trust-run-pill"><span class="trust-run-icon">&#127978;</span>Clean City Stores</span>
-        <span class="trust-run-pill"><span class="trust-run-icon">&#128205;</span>City + 5 km Delivery</span>
+        <span class="trust-run-pill"><span class="trust-run-icon">&#129372;</span>Dryfruits &amp; Kitchen Items</span>
+        <span class="trust-run-pill"><span class="trust-run-icon">&#127978;</span>Greenleaf + Local Shops</span>
+        <span class="trust-run-pill"><span class="trust-run-icon">&#128205;</span>5 km Shop Delivery</span>
         <span class="trust-run-pill"><span class="trust-run-icon">&#128181;</span>Cash on Delivery</span>
         <span class="trust-run-pill"><span class="trust-run-icon">&#127806;</span>Fresh Local Fields</span>
-        <span class="trust-run-pill"><span class="trust-run-icon">&#127978;</span>Clean City Stores</span>
-        <span class="trust-run-pill"><span class="trust-run-icon">&#128205;</span>City + 5 km Delivery</span>
+        <span class="trust-run-pill"><span class="trust-run-icon">&#129372;</span>Dryfruits &amp; Kitchen Items</span>
+        <span class="trust-run-pill"><span class="trust-run-icon">&#127978;</span>Greenleaf + Local Shops</span>
+        <span class="trust-run-pill"><span class="trust-run-icon">&#128205;</span>5 km Shop Delivery</span>
         <span class="trust-run-pill"><span class="trust-run-icon">&#128181;</span>Cash on Delivery</span>
       </div>
     </div>
 
     <div class="shop-toolbar">
-      <input id="searchInput" placeholder="Search grocery items (e.g. apple, tomato, milk, rice)..." oninput="renderProducts()">
+      <input id="searchInput" placeholder="Search grocery, dryfruits, kitchen items (e.g. almond, pan, apple)..." oninput="renderProducts()">
       <button id="inStockToggleBtn" class="ghost-pill" onclick="toggleInStockFilter()">In Stock Only: OFF</button>
     </div>
 
@@ -1172,9 +1201,9 @@ input:focus,textarea:focus,select:focus{
 
       <div class="delivery-map-box">
         <div class="radius-banner" id="deliveryRadiusInfo">
-          &#128666; Delivery available within 5 km of store in allowed city
+          &#128666; 5 km area ke andar registered sabhi shops show hongi — apni pasand ki shop chunein
         </div>
-        <label class="box-title">Customer Location (Auto GPS + City Check + Radius)</label>
+        <label class="box-title">Customer Location (Auto GPS + 5 km Registered Shops)</label>
 
         <div class="map-btn-row">
           <button type="button" id="detectLocationBtn" onclick="detectCustomerLocation()">
@@ -1189,11 +1218,17 @@ input:focus,textarea:focus,select:focus{
           &#127961; City: <span id="detectedCityText">&mdash;</span>
         </div>
         <div id="detectedDistBadge" class="city-auto-badge hidden">
-          &#128205; Distance: <span id="detectedDistanceText">&mdash;</span>
+          &#128205; Selected Shop: <span id="detectedDistanceText">&mdash;</span>
         </div>
 
         <div id="pinLocationStatus" class="pin-status-badge ok">
-          &#128205; Click <b>Get My Live Location</b> to auto-fetch your city &amp; verify city + 5 km store radius.
+          &#128205; Click <b>Get My Live Location</b> to see all registered shops within 5 km and select your preferred shop.
+        </div>
+
+        <div id="nearbyShopsBox" class="nearby-shops-box hidden">
+          <label class="box-title" for="nearbyShopSelect" style="margin-bottom:4px;">Registered Shops Within 5 km (Choose Your Preferred Shop)</label>
+          <select id="nearbyShopSelect" onchange="selectCustomerPreferredShop(this.value)" style="max-width:none;margin:4px 0 8px;"></select>
+          <div id="nearbyShopChips"></div>
         </div>
 
         <div class="map-picker-wrap">
@@ -1235,7 +1270,7 @@ input:focus,textarea:focus,select:focus{
   <section id="myOrders" class="hidden">
     <div class="panel">
       <h2>My Orders &amp; Live Status</h2>
-      <p class="small">Live status updates are active—whenever Manager or Delivery Staff updates your order, it reflects here.</p>
+      <p class="small">Live status updates are active&mdash;whenever Shop / Manager or Delivery Staff updates your order, it reflects here.</p>
       <div id="orderStatusFilterBar" class="cat-bar"></div>
       <button class="secondary" onclick="refreshCustomerOrders()">Refresh Now</button>
       <div id="customerOrdersList" style="margin-top:12px;">Loading your orders...</div>
@@ -1281,25 +1316,47 @@ input:focus,textarea:focus,select:focus{
     <p id="customerAuthMsg" class="small"></p>
   </section>
 
-  <!-- STAFF LOGIN -->
+  <!-- STAFF & SHOP LOGIN -->
   <section id="staffLogin" class="hidden panel">
-    <h2>Staff Login (Manager &amp; Delivery Staff)</h2>
-    <p class="small">Select your role and sign in with your Staff User ID and Password.</p>
-    <select id="staffLoginRole" onchange="syncStaffLoginHint()">
-      <option value="manager">Shop Manager (Availability &amp; Orders)</option>
-      <option value="delivery">Delivery Staff (Locations &amp; Delivery Status)</option>
-    </select>
-    <input id="staffLoginId" placeholder="Staff User ID (e.g. mgr1 or del1)">
-    <input id="staffLoginPassword" type="password" placeholder="Staff Password">
-    <button id="staffLoginSubmitBtn" onclick="loginStaffAccount()">Login as Staff</button>
+    <div class="tab-row">
+      <button type="button" id="staffTabLoginBtn" onclick="switchStaffAuthMode('login')">Staff / Shop Login</button>
+      <button type="button" id="staffTabForgotBtn" class="ghost-pill" onclick="switchStaffAuthMode('forgot')">Forgot / Reset Password</button>
+    </div>
+    <h2 id="staffAuthTitle">Staff &amp; Shop Owner Login</h2>
+    <p id="staffAuthSubtitle" class="small">Select your role (<b>Manager</b>, <b>Delivery Staff</b>, or <b>Shop Owner</b>) and sign in with your User ID / Shop ID and Password.</p>
+
+    <div id="staffLoginFields">
+      <select id="staffLoginRole" onchange="syncStaffLoginHint()">
+        <option value="manager">Shop Manager (Availability, Shops &amp; Orders)</option>
+        <option value="delivery">Delivery Staff (Locations &amp; Delivery Status)</option>
+        <option value="shop">Shop Owner (Assigned Shop ID &amp; Password)</option>
+      </select>
+      <input id="staffLoginId" placeholder="Staff User ID or Shop ID (e.g. mgr1, del1, or shop_local1)">
+      <input id="staffLoginPassword" type="password" placeholder="Password">
+      <div class="map-btn-row">
+        <button type="button" id="staffLoginSubmitBtn" onclick="loginStaffAccount()">Login</button>
+        <button type="button" class="link-btn" onclick="switchStaffAuthMode('forgot')">Forgot Password?</button>
+      </div>
+    </div>
+
+    <div id="staffForgotFields" class="hidden">
+      <p class="small">Apni shop register karte waqt jo <b>Registered Email</b> ya <b>Shop ID</b> daali thi, woh likhein. Password reset link email par bheja jayega (ya Admin/Manager se new password reset karwa sakte hain).</p>
+      <input id="staffResetEmailOrId" placeholder="Registered Shop/Staff Email (e.g. owner@shop.com) or Shop ID">
+      <div class="map-btn-row">
+        <button type="button" id="staffResetBtn" onclick="sendStaffOrShopPasswordReset()">Send Password Reset Email</button>
+        <button type="button" class="ghost-pill" onclick="switchStaffAuthMode('login')">Back to Login</button>
+      </div>
+    </div>
+
     <div id="staffLoginMessage"></div>
   </section>
 
-  <!-- STAFF PORTAL -->
+  <!-- STAFF & SHOP PORTAL -->
   <section id="staffPortal" class="hidden">
     <div class="panel">
-      <h2 id="staffPortalHeading">Staff Portal</h2>
+      <h2 id="staffPortalHeading">Staff &amp; Shop Portal</h2>
       <div id="staffPortalRoleBanner" class="delivery-note"></div>
+      <div id="staffShopExpiryBanner" class="delivery-note hidden" style="background:#fff7ed;border-left-color:#ea580c;color:#9a3412;"></div>
       <div id="staffPortalStats" class="stats-grid"></div>
       <p id="staffPortalMsg" class="small"></p>
 
@@ -1307,7 +1364,7 @@ input:focus,textarea:focus,select:focus{
 
       <div id="managerOrdersBox" class="hidden" style="margin:16px 0;padding:16px;background:#f7fcf9;border:1.5px solid #cae3d4;border-radius:16px;">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-          <h3 style="margin:0;">Manager: Manage Customer Orders</h3>
+          <h3 id="mgrOrdersHeading" style="margin:0;">Manage Customer Orders</h3>
           <select id="mgrOrderStatusFilter" style="width:auto;min-width:170px;margin:0;padding:7px 11px;font-size:13px;" onchange="renderStaffPortal()">
             <option value="ALL">All Orders</option>
             <option value="Order Placed">Order Placed</option>
@@ -1346,13 +1403,15 @@ input:focus,textarea:focus,select:focus{
 
       <div id="staffProductFormBox" class="hidden" style="margin:16px 0;padding:16px;background:#f7fcf9;border:1.5px solid #cae3d4;border-radius:16px;">
         <h3 id="staffProdFormTitle" style="margin:0 0 6px;">Manager: Add / Edit Product &amp; Availability</h3>
-        <input id="staffProdName" placeholder="Product name (e.g. Organic Spinach)">
+        <input id="staffProdName" placeholder="Product name (e.g. California Almonds 500g or Non-Stick Tawa)">
         <select id="staffProdCategory">
           <option value="General">General</option>
           <option value="Fruits">Fruits</option>
           <option value="Vegetables">Vegetables</option>
           <option value="Dairy">Dairy</option>
           <option value="Pantry">Pantry</option>
+          <option value="Dryfruits">Dryfruits</option>
+          <option value="Kitchen">Kitchen</option>
           <option value="Beverages">Beverages</option>
         </select>
         <input id="staffProdPrice" type="number" min="0" step="0.01" placeholder="Product Price &#8377;">
@@ -1421,22 +1480,27 @@ input:focus,textarea:focus,select:focus{
     </div>
 
     <div class="panel" id="adminStaffAccountsPanel">
-      <h2>Manage Manager &amp; Delivery Staff IDs</h2>
+      <h2>Manage Staff &amp; Shop Owner Access</h2>
+      <p class="small"><b>Manager</b> aur <b>Admin</b> shop ka ID &amp; password set/update kar sakte hain; shop access <b>Shop Owner</b> aur <b>Admin</b> ke paas rehta hai.</p>
       <div class="staff-grid-2">
         <div>
-          <h3 style="margin:6px 0;">Create New Staff ID</h3>
-          <select id="newStaffRole">
+          <h3 style="margin:6px 0;">Create Staff / Shop Owner ID</h3>
+          <select id="newStaffRole" onchange="syncAdminNewStaffFields()">
             <option value="manager">Manager</option>
             <option value="delivery">Delivery Staff</option>
+            <option value="shop">Shop Owner (Local / Partner Shop)</option>
           </select>
-          <input id="newStaffName" placeholder="Staff Full Name">
-          <input id="newStaffUserId" placeholder="Login User ID (e.g. mgr2 or del2)">
+          <input id="newStaffName" placeholder="Staff or Shop Owner Full Name">
+          <input id="newStaffUserId" placeholder="Login User ID / Shop ID (e.g. mgr2, del2, shop_local1)">
+          <select id="newStaffLinkedStore" class="hidden">
+            <option value="">Link to Shop (Optional for Shop Owner)</option>
+          </select>
           <input id="newStaffPassword" type="text" placeholder="Password (min 6 chars)">
-          <button type="button" id="createStaffIdBtn" onclick="createStaffAccountByAdmin()">+ Create Staff ID</button>
+          <button type="button" id="createStaffIdBtn" onclick="createStaffAccountByAdmin()">+ Create Account ID</button>
           <p id="staffAccountAdminMsg" class="small"></p>
         </div>
         <div>
-          <h3 style="margin:6px 0;">Active Staff IDs</h3>
+          <h3 style="margin:6px 0;">Active Staff &amp; Shop Owner Accounts</h3>
           <div id="adminStaffAccountsList">Loading staff accounts...</div>
         </div>
       </div>
@@ -1452,6 +1516,8 @@ input:focus,textarea:focus,select:focus{
         <option value="Vegetables">Vegetables</option>
         <option value="Dairy">Dairy</option>
         <option value="Pantry">Pantry</option>
+        <option value="Dryfruits">Dryfruits</option>
+        <option value="Kitchen">Kitchen</option>
         <option value="Beverages">Beverages</option>
       </select>
       <input id="productPrice" type="number" min="0" step="0.01" placeholder="Product Price &#8377;">
@@ -1486,29 +1552,39 @@ input:focus,textarea:focus,select:focus{
 
 <div id="storesPanelHome" style="display:none">
   <div class="panel" id="storesPanel">
-    <h2 style="margin-top:0;">Stores &amp; Cities (Multi-City)</h2>
-    <p class="small">Map par click karein ya marker drag karein &mdash; latitude, longitude, city aur address apne aap bhar jayenge. Sirf <b>Admin</b> aur <b>Manager</b> store add / edit / delete kar sakte hain.</p>
+    <h2 style="margin-top:0;">Greenleaf &amp; Local Partner Shops (Multi-City)</h2>
+    <p class="small"><b>Shop Plan:</b> 1st month <b>FREE</b>, uske baad <b>&#8377;1,000/month</b> fee. Validity expire hone ke <b>1 din pehle</b> email reminder bheja jata hai, aur fee na dene par shop <b>Disable</b> ki ja sakti hai.</p>
     <div class="map-btn-row">
       <button type="button" class="warn-btn" onclick="useMyGpsForStore()">&#128205; Use My GPS</button>
       <input id="storeSearchInput" placeholder="Search place / area / city on map..." style="max-width:300px;margin:0;" onkeydown="if(event.key==='Enter')searchStorePlace()">
       <button type="button" class="secondary" onclick="searchStorePlace()">Search on Map</button>
+      <button type="button" class="ghost-pill" onclick="runOneDayExpiryReminders()">&#9993; Check 1-Day Expiry Email Reminders</button>
     </div>
     <div id="storeMap"></div>
     <input type="hidden" id="storeEditId">
     <div class="store-form-grid">
-      <input id="storeNameInput" class="full" placeholder="Store Name (e.g. Greenleaf Patna Store)">
+      <input id="storeNameInput" placeholder="Shop Name (e.g. Sharma Local Kirana)">
+      <select id="storeTypeInput">
+        <option value="local">Local Partner Shop</option>
+        <option value="greenleaf">Greenleaf Store</option>
+      </select>
       <input id="storeCityInput" placeholder="City (auto from map)">
       <input id="storeRadiusInput" type="number" min="0.5" max="100" step="0.5" placeholder="Delivery radius km (e.g. 5)" value="5">
       <input id="storeLatInput" type="number" step="any" placeholder="Latitude" oninput="storeCoordsTyped()">
       <input id="storeLngInput" type="number" step="any" placeholder="Longitude" oninput="storeCoordsTyped()">
-      <input id="storeAddressInput" class="full" placeholder="Store Address / Landmark (auto from map)">
+      <input id="storeOwnerNameInput" placeholder="Shop Owner Name">
+      <input id="storeMobileInput" type="tel" maxlength="15" placeholder="Shop Owner Mobile Number">
+      <input id="storeEmailInput" class="full" type="email" placeholder="Shop Owner Email (for 1-day expiry reminder & password reset)">
+      <input id="storeLoginIdInput" placeholder="Shop ID (set by Admin/Manager, e.g. shop1)">
+      <input id="storeLoginPassInput" type="text" placeholder="Shop Password (min 6 chars — set/reset by Admin/Manager)">
+      <input id="storeAddressInput" class="full" placeholder="Shop Address / Landmark (auto from map)">
     </div>
     <div class="map-btn-row">
-      <button type="button" id="saveStoreBtn" onclick="saveStore()">Save Store</button>
-      <button type="button" class="ghost-pill" onclick="clearStoreForm()">Clear / New Store</button>
+      <button type="button" id="saveStoreBtn" onclick="saveStore()">Save Shop &amp; Credentials</button>
+      <button type="button" class="ghost-pill" onclick="clearStoreForm()">Clear / New Shop</button>
     </div>
     <p id="storeFormMsg" class="small"></p>
-    <h3 style="margin:14px 0 6px;">Saved Stores</h3>
+    <h3 style="margin:14px 0 6px;">Saved Shops (Greenleaf &amp; Local)</h3>
     <div id="storesList"></div>
   </div>
 </div>
@@ -1550,6 +1626,9 @@ const FIREBASE_CONFIG = {
 };
 
 const MAX_DELIVERY_RADIUS_KM = 5;
+const SHOP_FIRST_MONTH_DAYS = 30;
+const SHOP_MONTHLY_FEE = 1000;
+const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
 const EMBEDDED_LOGO_SRC = "data:image/svg+xml;utf8," + encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420">
@@ -1618,6 +1697,7 @@ const STORAGE_KEYS = {
 
 const DEFAULT_STORE = {
   name: "Greenleaf Grocery Store",
+  shopType: "greenleaf",
   lat: 23.7957,
   lng: 86.4304,
   city: "Dhanbad",
@@ -1631,10 +1711,10 @@ const DEFAULT_PRODUCTS = [
   { id: "p3", name: "Farm Toned Milk (1 L)", category: "Dairy", price: 62, stock: 8, active: true, image: "" },
   { id: "p4", name: "Organic Spinach Bunch", category: "Vegetables", price: 30, stock: 0, active: false, image: "" },
   { id: "p5", name: "Aged Basmati Rice (5 kg)", category: "Pantry", price: 490, stock: 16, active: true, image: "" },
-  { id: "p6", name: "Nagpur Oranges (1 kg)", category: "Fruits", price: 110, stock: 22, active: true, image: "" },
-  { id: "p7", name: "Paneer Fresh Malai (250 g)", category: "Dairy", price: 95, stock: 6, active: true, image: "" },
-  { id: "p8", name: "Cold-Pressed Sugarcane Juice", category: "Beverages", price: 55, stock: 19, active: true, image: "" },
-  { id: "p9", name: "Alphonso Mangoes (1 kg)", category: "Fruits", price: 220, stock: 15, active: true, image: "" },
+  { id: "p6", name: "California Almonds Badam (500 g)", category: "Dryfruits", price: 420, stock: 20, active: true, image: "" },
+  { id: "p7", name: "Whole Cashews Kaju (500 g)", category: "Dryfruits", price: 460, stock: 18, active: true, image: "" },
+  { id: "p8", name: "Stainless Steel Kadhai & Spatula Set", category: "Kitchen", price: 690, stock: 12, active: true, image: "" },
+  { id: "p9", name: "Silicone Kitchen Utensil Set (6 pcs)", category: "Kitchen", price: 340, stock: 15, active: true, image: "" },
   { id: "p10", name: "Desi Potatoes (2 kg)", category: "Vegetables", price: 54, stock: 35, active: true, image: "" },
   { id: "p11", name: "Farm Curd Cup (400 g)", category: "Dairy", price: 42, stock: 18, active: true, image: "" },
   { id: "p12", name: "Whole Wheat Chakki Atta (5 kg)", category: "Pantry", price: 245, stock: 20, active: true, image: "" }
@@ -1643,20 +1723,20 @@ const DEFAULT_PRODUCTS = [
 const SLIDES = [
   {
     pill: "DAWN HARVEST",
-    title: "Crisp Veggies & Orchard Fruits",
-    desc: "Picked fresh and stocked daily within our city + 5 km local delivery zone.",
+    title: "Crisp Veggies, Fruits & Dryfruits",
+    desc: "Fresh daily essentials, dryfruits, and kitchen items from Greenleaf & local partner shops.",
     bg: "linear-gradient(120deg, #14532d 0%, #166534 55%, #ea580c 100%)"
   },
   {
-    pill: "CITY + RADIUS ZONE",
-    title: "City-Based Delivery Radius Check",
-    desc: "Automatic city match & distance radius verification for fast, accurate delivery.",
+    pill: "LOCAL PARTNER SHOPS",
+    title: "Choose Any Registered Shop Within 5 km",
+    desc: "All registered Greenleaf & local partner shops within 5 km appear at checkout so you pick your preferred shop.",
     bg: "linear-gradient(120deg, #064e3b 0%, #15803d 60%, #d97706 100%)"
   },
   {
     pill: "DOORSTEP TRACKING",
     title: "Live Location & Delivery Status",
-    desc: "Delivery riders view customer map pins and update live delivery progress seamlessly.",
+    desc: "Shop owners, managers, and delivery riders track & update live delivery progress.",
     bg: "linear-gradient(120deg, #0f291e 0%, #166534 50%, #c2410c 100%)"
   }
 ];
@@ -1675,7 +1755,7 @@ let products = [];
 let orders = [];
 let staffAccounts = [];
 let customerAccounts = [];
-let settings = { deliveryCharge: 20, freeDeliveryMin: 500, store: structuredClone(DEFAULT_STORE) };
+let settings = { deliveryCharge: 20, freeDeliveryMin: 999999, store: structuredClone(DEFAULT_STORE) };
 let cart = [];
 let currentUser = null;
 let currentSlide = 0;
@@ -1686,9 +1766,11 @@ let editingStaffProdId = null;
 let editingAdminProdId = null;
 let lastBillHtml = "";
 let customerAuthMode = "login";
+let staffAuthMode = "login";
 let knownOrderIds = null;
 let latestAlertOrderId = null;
 let stores = [];
+let nearbyEligibleShops = [];
 let storeMap = null, storeMarker = null, storeLayer = null, lastAutoAddr = "";
 let auth = null;
 let unsubs = [];
@@ -1698,6 +1780,91 @@ let cartSyncTimer = null;
 let loginInFlight = false;
 let applySeq = 0;
 const trackedOrders = {};
+
+function getShopExpiryTs(st) {
+  const created = Number(st?.createdAt || Date.now());
+  return Number(st?.planExpiresAt || (created + SHOP_FIRST_MONTH_DAYS * ONE_DAY_MS));
+}
+
+function isWithinOneDayBeforeExpiry(st) {
+  const exp = getShopExpiryTs(st);
+  const diff = exp - Date.now();
+  return diff > 0 && diff <= ONE_DAY_MS;
+}
+
+function isShopExpired(st) {
+  return Date.now() > getShopExpiryTs(st);
+}
+
+function formatExpiryDate(st) {
+  return new Date(getShopExpiryTs(st)).toLocaleDateString([], { dateStyle: "medium" });
+}
+
+function sendExpiryEmailReminder(st) {
+  if (!st?.email) {
+    showToast(`${st?.name || "Shop"} ke paas email registered nahi hai.`);
+    return;
+  }
+  const subject = encodeURIComponent(`Greenleaf Grocery Shop Validity Reminder — ${st.name}`);
+  const body = encodeURIComponent(
+    `Namaste ${st.ownerName || st.name},\n\n` +
+    `Aapki shop "${st.name}" (${st.city || ""}) ki validity ${formatExpiryDate(st)} ko expire hone wali hai.\n` +
+    `1st month free trial ke baad monthly renewal fee ₹${SHOP_MONTHLY_FEE} hai.\n` +
+    `Validity expire hone ya fee pending rehne par shop disable ki ja sakti hai. Kripya samay par renewal karein.\n\n` +
+    `— Greenleaf Grocery Team`
+  );
+  window.open(`mailto:${encodeURIComponent(st.email)}?subject=${subject}&body=${body}`, "_blank");
+  showToast(`Expiry reminder email prepared for ${st.email}`);
+}
+
+async function runOneDayExpiryReminders() {
+  const dueShops = stores.filter(s => s.email && (isWithinOneDayBeforeExpiry(s) || isShopExpired(s)));
+  const msg = document.getElementById("storeFormMsg");
+  if (!dueShops.length) {
+    if (msg) msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Kisi shop ki validity 1 din ke andar expire nahi ho rahi hai (1st month free ke baad ₹${SHOP_MONTHLY_FEE}/mo fee apply hoti hai).</span>`;
+    showToast("No shops within 1-day expiry window right now.");
+    return;
+  }
+  for (const st of dueShops) {
+    if (db && !st.reminderSent1Day) {
+      await setDoc(doc(db, "gl_stores", st.id), { reminderSent1Day: true, reminderSentAt: Date.now() }, { merge: true }).catch(() => {});
+    }
+  }
+  if (msg) {
+    msg.innerHTML = `<span style="color:#9a3412;font-weight:700;">1-Day Expiry Reminder ready for: ${dueShops.map(s => `${escapeHtml(s.name)} (${escapeHtml(s.email)})`).join(", ")}.</span>`;
+  }
+  sendExpiryEmailReminder(dueShops[0]);
+}
+
+async function renewShopMonthlyFee(id) {
+  if (!canManageShopsAndCredentials()) return;
+  const st = stores.find(s => s.id === id);
+  if (!st) return;
+  const nextExpiry = Math.max(Date.now(), getShopExpiryTs(st)) + SHOP_FIRST_MONTH_DAYS * ONE_DAY_MS;
+  const ok = await guarded(() => setDoc(doc(db, "gl_stores", id), {
+    active: true,
+    feePaid: true,
+    monthlyFee: SHOP_MONTHLY_FEE,
+    planExpiresAt: nextExpiry,
+    reminderSent1Day: false,
+    updatedAt: Date.now()
+  }, { merge: true }));
+  if (ok) showToast(`${st.name} renewed for 30 days (₹${SHOP_MONTHLY_FEE}) & enabled`);
+}
+
+async function disableShopForNonPayment(id) {
+  if (!canManageShopsAndCredentials()) return;
+  const st = stores.find(s => s.id === id);
+  if (!st) return;
+  if (!confirm(`Fee pending / non-payment ki wajah se "${st.name}" ko Disable karein?`)) return;
+  const ok = await guarded(() => setDoc(doc(db, "gl_stores", id), {
+    active: false,
+    feePaid: false,
+    disabledReason: "Monthly fee unpaid / validity expired",
+    updatedAt: Date.now()
+  }, { merge: true }));
+  if (ok) showToast(`${st.name} disabled`);
+}
 
 function normalizeCity(val) {
   return String(val || "")
@@ -1771,14 +1938,24 @@ function syncStoreLocationUi() {
   const act = getServingStores();
   const cities = servedCitiesList();
   const cLabel = cities.length === 1 ? "City" : "Cities";
-  const sLabel = act.length === 1 ? "Store" : "Stores";
+  const sLabel = act.length === 1 ? "Shop" : "Shops";
   const pill = document.getElementById("headerRadiusPill");
-  if (pill) pill.innerHTML = act.length ? `&#9989; ${cities.length || 1} ${cLabel} &bull; ${act.length} ${sLabel}` : "&#9888; No store active";
+  if (pill) pill.innerHTML = act.length ? `&#9989; 5 km &bull; ${act.length} ${sLabel}` : "&#9888; No shop active";
   const info = document.getElementById("deliveryRadiusInfo");
   if (info) info.innerHTML = act.length
-    ? `&#128666; Delivery available in: <b>${escapeHtml(cities.join(", ") || "our service area")}</b> &mdash; within each store's delivery radius`
+    ? `&#128666; 5 km area ke andar registered shops show hongi in: <b>${escapeHtml(cities.join(", ") || "our service area")}</b>`
     : `&#9888; Delivery is currently unavailable.`;
+  populateStoreSelectOptions();
   renderStoresList();
+}
+
+function populateStoreSelectOptions() {
+  const sel = document.getElementById("newStaffLinkedStore");
+  if (!sel) return;
+  const prev = sel.value;
+  sel.innerHTML = `<option value="">Link to Shop (Optional for Shop Owner)</option>` +
+    stores.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)} (${escapeHtml(s.city || "—")})</option>`).join("");
+  if (prev) sel.value = prev;
 }
 
 function mountStoresPanel(mountId) {
@@ -1815,10 +1992,14 @@ function renderStoreMarkers() {
   stores.forEach(st => {
     if (isNaN(Number(st.lat)) || isNaN(Number(st.lng))) return;
     const on = st.active !== false;
+    const isLocal = st.shopType === "local";
     L.circle([st.lat, st.lng], {
       radius: Number(st.radiusKm || 5) * 1000,
-      color: on ? "#15803d" : "#9ca3af", fillColor: on ? "#4ade80" : "#d1d5db", fillOpacity: 0.12, weight: 1.5
-    }).bindPopup(`<b>${escapeHtml(st.name)}</b><br>${escapeHtml(st.city || "")} &bull; ${Number(st.radiusKm || 5)} km`).addTo(storeLayer);
+      color: on ? (isLocal ? "#ea580c" : "#15803d") : "#9ca3af",
+      fillColor: on ? (isLocal ? "#fdba74" : "#4ade80") : "#d1d5db",
+      fillOpacity: 0.12,
+      weight: 1.5
+    }).bindPopup(`<b>${escapeHtml(st.name)}</b> (${isLocal ? "Local Shop" : "Greenleaf"})<br>${escapeHtml(st.city || "")} &bull; ${Number(st.radiusKm || 5)} km`).addTo(storeLayer);
     L.circleMarker([st.lat, st.lng], { radius: 6, color: on ? "#0a3d1f" : "#6b7280", fillOpacity: 1 }).addTo(storeLayer);
   });
 }
@@ -1843,9 +2024,12 @@ async function setStorePin(lat, lng, reverse) {
   const addr = document.getElementById("storeAddressInput");
   if (geo.displayName && (!addr.value.trim() || addr.value === lastAutoAddr)) { addr.value = geo.displayName; lastAutoAddr = geo.displayName; }
   const nm = document.getElementById("storeNameInput");
-  if (!nm.value.trim() && geo.city) nm.value = `Greenleaf ${geo.city} Store`;
+  const stType = document.getElementById("storeTypeInput").value;
+  if (!nm.value.trim() && geo.city) {
+    nm.value = stType === "local" ? `Local Partner Shop (${geo.city})` : `Greenleaf ${geo.city} Store`;
+  }
   msg.innerHTML = geo.city
-    ? `<span style="color:#15803d;font-weight:700;">Location mil gayi: ${escapeHtml(geo.city)} (${lat}, ${lng}). Ab "Save Store" dabayein.</span>`
+    ? `<span style="color:#15803d;font-weight:700;">Location mil gayi: ${escapeHtml(geo.city)} (${lat}, ${lng}). Ab "Save Shop &amp; Credentials" dabayein.</span>`
     : `<span style="color:#9c5900;font-weight:700;">Coordinates mil gaye, city auto nahi mili &mdash; city manually likhein.</span>`;
 }
 
@@ -1914,55 +2098,117 @@ async function searchStorePlace() {
 }
 
 function clearStoreForm() {
-  ["storeEditId","storeNameInput","storeCityInput","storeLatInput","storeLngInput","storeAddressInput","storeSearchInput"].forEach(id => document.getElementById(id).value = "");
+  ["storeEditId","storeNameInput","storeCityInput","storeLatInput","storeLngInput","storeAddressInput","storeSearchInput","storeOwnerNameInput","storeMobileInput","storeEmailInput","storeLoginIdInput","storeLoginPassInput"].forEach(id => document.getElementById(id).value = "");
+  document.getElementById("storeTypeInput").value = "local";
   document.getElementById("storeRadiusInput").value = 5;
-  document.getElementById("saveStoreBtn").textContent = "Save Store";
+  document.getElementById("saveStoreBtn").textContent = "Save Shop & Credentials";
   document.getElementById("storeFormMsg").textContent = "";
   lastAutoAddr = "";
   if (storeMarker && storeMap) { storeMap.removeLayer(storeMarker); storeMarker = null; }
 }
 
-async function saveStore() {
+function canManageShopsAndCredentials() {
   const role = getRoleType();
-  if (role !== "admin" && !(role === "staff" && currentUser?.role === "manager")) { showToast("Sirf Admin / Manager store save kar sakte hain."); return; }
+  return role === "admin" || (role === "staff" && currentUser?.role === "manager");
+}
+
+async function saveStore() {
+  if (!canManageShopsAndCredentials()) {
+    showToast("Sirf Admin aur Manager hi shop aur uski ID/Password save/update kar sakte hain.");
+    return;
+  }
   const msg = document.getElementById("storeFormMsg");
   const err = t => { msg.innerHTML = `<span style="color:#b52b2b;font-weight:700;">${escapeHtml(t)}</span>`; };
   const editId = document.getElementById("storeEditId").value;
   const name = document.getElementById("storeNameInput").value.trim();
+  const shopType = document.getElementById("storeTypeInput").value || "local";
   const city = document.getElementById("storeCityInput").value.trim();
   const lat = Number(document.getElementById("storeLatInput").value);
   const lng = Number(document.getElementById("storeLngInput").value);
   const radiusKm = Math.min(100, Math.max(0.5, Number(document.getElementById("storeRadiusInput").value) || MAX_DELIVERY_RADIUS_KM));
+  const ownerName = document.getElementById("storeOwnerNameInput").value.trim() || `${name} Owner`;
+  const mobile = document.getElementById("storeMobileInput").value.trim();
+  const email = document.getElementById("storeEmailInput").value.trim().toLowerCase();
+  const shopLoginId = document.getElementById("storeLoginIdInput").value.trim().toLowerCase();
+  const shopPassword = document.getElementById("storeLoginPassInput").value;
   const address = document.getElementById("storeAddressInput").value.trim();
-  if (!name) return err("Store ka naam likhein.");
+
+  if (!name) return err("Shop ka naam likhein.");
   if (!city) return err("City zaroori hai (map par pin lagayein ya manually likhein).");
+  if (mobile && !/^\d{10,15}$/.test(mobile)) return err("Valid mobile number enter karein.");
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err("Valid email address enter karein.");
   if (document.getElementById("storeLatInput").value === "" || isNaN(lat) || isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180)
-    return err("Pehle map par store ki location chunein.");
+    return err("Pehle map par shop ki location chunein.");
+
+  if (shopLoginId || shopPassword) {
+    if (!/^[a-z0-9_]{3,20}$/.test(shopLoginId)) {
+      return err("Shop ID 3-20 characters ka hona chahiye (sirf small letters, numbers ya _).");
+    }
+    if (shopPassword.length < 6) {
+      return err("Shop Password kam se kam 6 characters ka hona chahiye.");
+    }
+  }
+
   const existing = stores.find(s => s.id === editId);
   const id = editId || "store_" + Date.now().toString(36);
+  const createdAt = existing?.createdAt || Date.now();
+  const planExpiresAt = existing?.planExpiresAt || (createdAt + SHOP_FIRST_MONTH_DAYS * ONE_DAY_MS);
+  const nextShopId = shopLoginId || existing?.shopLoginId || "";
   const data = {
-    id, name, city, lat, lng, radiusKm, address,
+    id, name, shopType, city, lat, lng, radiusKm, address,
+    ownerName, mobile, email,
+    shopLoginId: nextShopId,
+    monthlyFee: SHOP_MONTHLY_FEE,
+    firstMonthFree: true,
+    planExpiresAt,
     active: existing ? existing.active !== false : true,
-    updatedAt: Date.now(), updatedBy: currentUser?.name || ""
+    updatedAt: Date.now(), updatedBy: currentUser?.name || currentUser?.email || ""
   };
-  if (!existing) data.createdAt = Date.now();
-  if (await guarded(() => setDoc(doc(db, "gl_stores", id), data, { merge: true }))) {
-    msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Store saved &amp; synced: ${escapeHtml(name)} (${escapeHtml(city)}, ${radiusKm} km).</span>`;
-    showToast("Store saved & synced!");
+  if (!existing) data.createdAt = createdAt;
+
+  const ok = await guarded(async () => {
+    await setDoc(doc(db, "gl_stores", id), data, { merge: true });
+    if (nextShopId && shopPassword) {
+      await createStaffAccount({
+        name: ownerName,
+        userId: nextShopId,
+        password: shopPassword,
+        role: "shop",
+        storeId: id,
+        storeName: name,
+        email,
+        mobile
+      });
+    }
+  });
+
+  if (ok) {
+    msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Shop saved &amp; synced: ${escapeHtml(name)} (1st month FREE, then ₹${SHOP_MONTHLY_FEE}/mo)${nextShopId && shopPassword ? ` &bull; Shop ID "${escapeHtml(nextShopId)}" ready` : ""}.</span>`;
+    showToast("Shop saved & synced!");
     clearStoreForm();
-    msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Store saved &amp; synced.</span>`;
+    msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Shop saved &amp; synced.</span>`;
   }
 }
 
 function editStore(id) {
+  if (!canManageShopsAndCredentials()) {
+    showToast("Sirf Admin aur Manager hi shop credentials edit kar sakte hain.");
+    return;
+  }
   const st = stores.find(s => s.id === id); if (!st) return;
   document.getElementById("storeEditId").value = st.id;
   document.getElementById("storeNameInput").value = st.name || "";
+  document.getElementById("storeTypeInput").value = st.shopType || "local";
   document.getElementById("storeCityInput").value = st.city || "";
   document.getElementById("storeRadiusInput").value = st.radiusKm || 5;
+  document.getElementById("storeOwnerNameInput").value = st.ownerName || "";
+  document.getElementById("storeMobileInput").value = st.mobile || "";
+  document.getElementById("storeEmailInput").value = st.email || "";
+  document.getElementById("storeLoginIdInput").value = st.shopLoginId || "";
+  document.getElementById("storeLoginPassInput").value = "";
   document.getElementById("storeAddressInput").value = st.address || "";
   lastAutoAddr = st.address || "";
-  document.getElementById("saveStoreBtn").textContent = "Update Store";
+  document.getElementById("saveStoreBtn").textContent = "Update Shop & Credentials";
   setStorePin(st.lat, st.lng, false);
   document.getElementById("storesPanel").scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -1971,13 +2217,17 @@ function focusStore(id) {
   if (st && storeMap) { storeMap.setView([st.lat, st.lng], 14); document.getElementById("storeMap").scrollIntoView({ behavior: "smooth", block: "center" }); }
 }
 async function toggleStoreActive(id) {
+  if (!canManageShopsAndCredentials()) { showToast("Sirf Admin / Manager status badal sakte hain."); return; }
   const st = stores.find(s => s.id === id); if (!st) return;
-  await guarded(() => setDoc(doc(db, "gl_stores", id), { active: st.active === false, updatedAt: Date.now() }, { merge: true }));
+  const nextActive = st.active === false;
+  await guarded(() => setDoc(doc(db, "gl_stores", id), { active: nextActive, updatedAt: Date.now() }, { merge: true }));
+  showToast(`${st.name} ${nextActive ? "Enabled" : "Disabled"}`);
 }
 async function deleteStore(id) {
+  if (!canManageShopsAndCredentials()) { showToast("Sirf Admin / Manager shop delete kar sakte hain."); return; }
   const st = stores.find(s => s.id === id); if (!st) return;
-  if (!confirm(`Store "${st.name}" (${st.city}) delete karein?`)) return;
-  if (await guarded(() => deleteDoc(doc(db, "gl_stores", id)))) showToast("Store deleted");
+  if (!confirm(`Shop "${st.name}" (${st.city}) delete karein?`)) return;
+  if (await guarded(() => deleteDoc(doc(db, "gl_stores", id)))) showToast("Shop deleted");
 }
 
 function renderStoresList() {
@@ -1986,24 +2236,40 @@ function renderStoresList() {
   const sorted = [...stores].sort((a, b) => String(a.city).localeCompare(String(b.city)) || String(a.name).localeCompare(String(b.name)));
   const cityCount = new Set(stores.map(s => s.city).filter(Boolean)).size;
   if (!sorted.length) {
-    box.innerHTML = `<p class="small">Abhi koi store save nahi hai. Upar map se pehla store add karein. (Tab tak default store use hota hai.)</p>`;
+    box.innerHTML = `<p class="small">Abhi koi additional shop save nahi hai. Upar map se local ya Greenleaf shop add karein. (Tab tak default store use hota hai.)</p>`;
   } else {
-    box.innerHTML = `<p class="small" style="margin:0 0 6px;"><b>${stores.length}</b> stores &bull; <b>${cityCount}</b> cities</p>
+    box.innerHTML = `<p class="small" style="margin:0 0 6px;"><b>${stores.length}</b> shops &bull; <b>${cityCount}</b> cities &bull; 1st month FREE, then &#8377;${SHOP_MONTHLY_FEE}/month</p>
       <div class="data-table-wrap"><table class="data-table">
-        <thead><tr><th>Store</th><th>City</th><th>Radius</th><th>Status</th><th>Actions</th></tr></thead>
-        <tbody>${sorted.map(st => `
+        <thead><tr><th>Shop &amp; Contact</th><th>Type</th><th>Validity &amp; Fee</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>${sorted.map(st => {
+          const isLocal = st.shopType === "local";
+          const expDate = formatExpiryDate(st);
+          const dueSoon = isWithinOneDayBeforeExpiry(st);
+          const expired = isShopExpired(st);
+          return `
           <tr>
-            <td><b>${escapeHtml(st.name)}</b><div class="small">${escapeHtml(st.address || "")}</div></td>
-            <td>${escapeHtml(st.city || "—")}</td>
-            <td>${Number(st.radiusKm || 5)} km</td>
-            <td><span class="${st.active !== false ? "tag-on" : "tag-off"}">${st.active !== false ? "Active" : "Disabled"}</span></td>
             <td>
-              <button type="button" class="ghost-pill" style="padding:5px 9px;font-size:12px;margin:0 2px;" onclick="focusStore('${st.id}')">Map</button>
-              <button type="button" class="secondary" style="padding:5px 9px;font-size:12px;margin:0 2px;" onclick="editStore('${st.id}')">Edit</button>
-              <button type="button" class="warn-btn" style="padding:5px 9px;font-size:12px;margin:0 2px;" onclick="toggleStoreActive('${st.id}')">${st.active !== false ? "Disable" : "Enable"}</button>
-              <button type="button" class="danger" style="padding:5px 9px;font-size:12px;margin:0 2px;" onclick="deleteStore('${st.id}')">Delete</button>
+              <b>${escapeHtml(st.name)}</b> (${escapeHtml(st.city || "—")})
+              <div class="small">${escapeHtml(st.ownerName ? "Owner: " + st.ownerName : "")}${st.mobile ? " • " + escapeHtml(st.mobile) : ""}${st.email ? " • " + escapeHtml(st.email) : ""}</div>
+              <div class="small">${st.shopLoginId ? "ID: <b>" + escapeHtml(st.shopLoginId) + "</b>" : ""} ${escapeHtml(st.address || "")}</div>
             </td>
-          </tr>`).join("")}
+            <td><span class="${isLocal ? "role-tag-delivery" : "role-tag-shop"}">${isLocal ? "Local Shop" : "Greenleaf"}</span></td>
+            <td>
+              <div><b>&#8377;${SHOP_MONTHLY_FEE}/mo</b> (1st mo free)</div>
+              <div class="small">Expires: <b>${escapeHtml(expDate)}</b></div>
+              ${dueSoon ? `<span class="tag-warn">1-Day Reminder Due</span>` : expired ? `<span class="tag-off">Expired</span>` : `<span class="tag-on">Active Plan</span>`}
+            </td>
+            <td><span class="${st.active !== false ? "tag-on" : "tag-off"}">${st.active !== false ? "Enabled" : "Disabled"}</span></td>
+            <td>
+              <button type="button" class="ghost-pill" style="padding:5px 8px;font-size:12px;margin:0 2px;" onclick="focusStore('${st.id}')">Map</button>
+              <button type="button" class="secondary" style="padding:5px 8px;font-size:12px;margin:0 2px;" onclick="editStore('${st.id}')">Edit</button>
+              <button type="button" class="${st.active === false ? "" : "danger"}" style="padding:5px 8px;font-size:12px;margin:0 2px;" onclick="toggleStoreActive('${st.id}')">${st.active === false ? "Enable" : "Disable"}</button>
+              <button type="button" class="ghost-pill" style="padding:5px 8px;font-size:12px;margin:0 2px;" onclick="renewShopMonthlyFee('${st.id}')">Paid ₹${SHOP_MONTHLY_FEE}</button>
+              ${st.email ? `<button type="button" class="warn-btn" style="padding:5px 8px;font-size:12px;margin:0 2px;" onclick="sendExpiryEmailReminder(stores.find(x=>x.id==='${st.id}'))">Email Remind</button>` : ""}
+              <button type="button" class="danger" style="padding:5px 8px;font-size:12px;margin:0 2px;" onclick="deleteStore('${st.id}')">Delete</button>
+            </td>
+          </tr>`;
+        }).join("")}
         </tbody></table></div>`;
   }
   renderStoreMarkers();
@@ -2068,12 +2334,12 @@ function loadLocalCache() {
   try {
     products = JSON.parse(localStorage.getItem(STORAGE_KEYS.products)) || structuredClone(DEFAULT_PRODUCTS);
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.settings) || "{}");
-    settings = Object.assign({ deliveryCharge: 20, freeDeliveryMin: 500 }, saved,
+    settings = Object.assign({ deliveryCharge: 20, freeDeliveryMin: 999999 }, saved,
       { store: Object.assign(structuredClone(DEFAULT_STORE), saved.store || {}) });
     cart = JSON.parse(localStorage.getItem(STORAGE_KEYS.cart)) || [];
   } catch (_) {
     products = structuredClone(DEFAULT_PRODUCTS);
-    settings = { deliveryCharge: 20, freeDeliveryMin: 500, store: structuredClone(DEFAULT_STORE) };
+    settings = { deliveryCharge: 20, freeDeliveryMin: 999999, store: structuredClone(DEFAULT_STORE) };
     cart = [];
   }
   orders = []; staffAccounts = []; customerAccounts = [];
@@ -2191,6 +2457,13 @@ async function loginWithRole(email, password, roles) {
       await signOut(auth);
       throw new Error("This account cannot login here. Use the correct login page.");
     }
+    if (prof.role === "shop" && prof.storeId) {
+      const stSnap = await getDoc(doc(db, "gl_stores", prof.storeId));
+      if (stSnap.exists() && stSnap.data().active === false) {
+        await signOut(auth);
+        throw new Error("Aapki shop fee ya validity ki wajah se Disabled hai. Kripya Admin/Manager se sampark karein.");
+      }
+    }
   });
 }
 async function ensureAuthReady() {
@@ -2224,13 +2497,18 @@ async function customerSignup({ name, mobile, email, password }) {
     }
   });
 }
-async function createStaffAccount({ name, userId, password, role }) {
+async function createStaffAccount({ name, userId, password, role, storeId = "", storeName = "", email = "", mobile = "" }) {
   requireFirebase();
   const sec = initializeApp(FIREBASE_CONFIG, "sec" + Date.now());
   try {
     const sAuth = getAuth(sec);
     const cred = await createUserWithEmailAndPassword(sAuth, staffEmail(userId), password);
-    await setDoc(doc(db, "gl_users", cred.user.uid), { role, name, userId, createdAt: serverTimestamp() });
+    const payload = { role, name, userId, createdAt: serverTimestamp() };
+    if (storeId) payload.storeId = storeId;
+    if (storeName) payload.storeName = storeName;
+    if (email) payload.contactEmail = email;
+    if (mobile) payload.mobile = mobile;
+    await setDoc(doc(db, "gl_users", cred.user.uid), payload);
     await signOut(sAuth);
   } finally { await deleteApp(sec); }
 }
@@ -2333,10 +2611,12 @@ async function applyAuthUser(user) {
     ...prof,
     email: prof.email || user.email || "",
     isAdmin: prof.role === "admin",
-    isStaff: prof.role === "manager" || prof.role === "delivery"
+    isStaff: prof.role === "manager" || prof.role === "delivery" || prof.role === "shop"
   } : null;
   orders = []; staffAccounts = []; knownOrderIds = null;
-  if (prof) staffActiveTab = prof.role === "delivery" ? "deliveries" : "orders";
+  if (prof) {
+    staffActiveTab = prof.role === "delivery" ? "deliveries" : "orders";
+  }
   updateNavAndUserBar();
   startListeners(user.uid, prof);
   if (!prof) enforceRoleSectionAccess();
@@ -2359,13 +2639,13 @@ function startListeners(uid, prof) {
   on(doc(db, "gl_settings", "store"), snap => {
     if (!snap.exists()) return;
     const d = snap.data();
-    settings = Object.assign({ deliveryCharge: 20, freeDeliveryMin: 500 }, d,
+    settings = Object.assign({ deliveryCharge: 20, freeDeliveryMin: 999999 }, d,
       { store: Object.assign(structuredClone(DEFAULT_STORE), d.store || {}) });
     cacheLocally(); syncDeliveryOfferLabels(); rerenderActiveViews();
   });
 
   let oq;
-  if (role === "admin" || role === "manager") oq = collection(db, "gl_orders");
+  if (role === "admin" || role === "manager" || role === "shop") oq = collection(db, "gl_orders");
   else if (role === "delivery") oq = query(collection(db, "gl_orders"), where("assignedRider", "==", prof.userId));
   else oq = query(collection(db, "gl_orders"), where("customerUid", "==", uid));
   on(oq, snap => {
@@ -2376,7 +2656,7 @@ function startListeners(uid, prof) {
   });
 
   if (role === "admin" || role === "manager") {
-    on(query(collection(db, "gl_users"), where("role", "in", ["manager", "delivery"])), snap => {
+    on(query(collection(db, "gl_users"), where("role", "in", ["manager", "delivery", "shop"])), snap => {
       staffAccounts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
       rerenderActiveViews();
     });
@@ -2448,7 +2728,8 @@ function showCustomerAuth() {
   showSection("customerAuth");
 }
 function showStaffLogin() {
-  if (getRoleType() !== "guest") { showToast("Logout first to access Staff Login."); return; }
+  if (getRoleType() !== "guest") { showToast("Logout first to access Staff / Shop Login."); return; }
+  switchStaffAuthMode("login");
   syncStaffLoginHint(); showSection("staffLogin");
 }
 function showAdminLogin() {
@@ -2456,7 +2737,7 @@ function showAdminLogin() {
   showSection("adminLogin");
 }
 function showStaffPortal() {
-  if (getRoleType() !== "staff") { showToast("Staff login required."); showStaffLogin(); return; }
+  if (getRoleType() !== "staff") { showToast("Staff or Shop login required."); showStaffLogin(); return; }
   renderStaffPortal(); showSection("staffPortal");
 }
 function showAdminPanel() {
@@ -2496,9 +2777,14 @@ function updateNavAndUserBar() {
   } else if (role === "staff") {
     ["staffPortalBtn","logoutBtn"].forEach(id => document.getElementById(id).classList.remove("hidden"));
     bar.classList.remove("hidden");
-    bar.innerHTML = `Signed in as <b>${currentUser.role === "manager" ? "Shop Manager" : "Delivery Staff"}</b> — ${escapeHtml(currentUser.name)}`;
+    const roleLabel = currentUser.role === "manager"
+      ? "Shop Manager"
+      : currentUser.role === "shop"
+        ? `Shop Owner (${currentUser.storeName || currentUser.userId})`
+        : "Delivery Staff";
+    bar.innerHTML = `Signed in as <b>${escapeHtml(roleLabel)}</b> — ${escapeHtml(currentUser.name)}`;
     [mobShopBtn,mobCartBtn,mobTrackBtn].forEach(b => b.classList.add("hidden"));
-    mobAccountLabel.textContent = "Staff";
+    mobAccountLabel.textContent = "Shop/Staff";
   } else if (role === "admin") {
     ["adminPanelBtn","logoutBtn"].forEach(id => document.getElementById(id).classList.remove("hidden"));
     bar.classList.remove("hidden");
@@ -2543,12 +2829,12 @@ function nextSlide() { goToSlide(currentSlide + 1); }
 function prevSlide() { goToSlide(currentSlide - 1); }
 
 function getCategoryEmoji(cat) {
-  return ({ Fruits:"🍎", Vegetables:"🥦", Dairy:"🥛", Pantry:"🌾", Beverages:"🧃" })[cat] || "🛒";
+  return ({ Fruits:"🍎", Vegetables:"🥦", Dairy:"🥛", Pantry:"🌾", Dryfruits:"🥜", Kitchen:"🍳", Beverages:"🧃" })[cat] || "🛒";
 }
 function isProductAvailable(p) { return p.active !== false && Number(p.stock || 0) > 0; }
 
 function renderCategoryBar() {
-  const cats = ["All", "Fruits", "Vegetables", "Dairy", "Pantry", "Beverages", "General"];
+  const cats = ["All", "Fruits", "Vegetables", "Dairy", "Pantry", "Dryfruits", "Kitchen", "Beverages", "General"];
   document.getElementById("categoryFilterBar").innerHTML = cats.map(c =>
     `<button type="button" class="${activeCategory === c ? "active-pill" : "ghost-pill"}" onclick="selectCategory('${c}')">${c}</button>`
   ).join("");
@@ -2563,7 +2849,7 @@ function toggleInStockFilter() {
 }
 
 function syncDeliveryOfferLabels() {
-  const offerStr = `&#128176; &#8377;${settings.deliveryCharge} Delivery &bull; FREE above &#8377;${settings.freeDeliveryMin}`;
+  const offerStr = `&#128176; Delivery: &#8377;${Number(settings.deliveryCharge || 20).toFixed(0)} &bull; 5 km Shops`;
   document.getElementById("shopDeliveryBanner").innerHTML = offerStr;
   document.getElementById("heroRunningOfferText").innerHTML = offerStr;
   document.getElementById("heroRunningOfferTextDup").innerHTML = offerStr;
@@ -2657,7 +2943,7 @@ function changeCartQty(id, delta) {
 
 function computeTotals() {
   const subtotal = cart.reduce((s, i) => s + Number(i.price) * Number(i.qty), 0);
-  const deliveryCharge = subtotal === 0 || subtotal >= settings.freeDeliveryMin ? 0 : Number(settings.deliveryCharge || 20);
+  const deliveryCharge = subtotal === 0 ? 0 : Number(settings.deliveryCharge || 20);
   return { subtotal, deliveryCharge, total: subtotal + deliveryCharge };
 }
 
@@ -2698,13 +2984,11 @@ function renderCart() {
   const cityTxt = servedCitiesList().join(", ");
   const { subtotal, deliveryCharge, total } = computeTotals();
   note.classList.remove("hidden");
-  note.textContent = deliveryCharge === 0
-    ? `🎉 Free delivery unlocked (Orders ₹${settings.freeDeliveryMin}+) • ${cityTxt ? cityTxt + " • " : ""}nearest store delivery`
-    : `Add ₹${(settings.freeDeliveryMin - subtotal).toFixed(0)} more for FREE delivery, or pay ₹${deliveryCharge} delivery fee (${cityTxt ? cityTxt + " • " : ""}nearest store delivery).`;
+  note.textContent = `Delivery charge: ₹${deliveryCharge.toFixed(0)} • ${cityTxt ? cityTxt + " • " : ""}choose from registered shops within 5 km at checkout.`;
 
   sumBox.innerHTML = `
     <p><span>Items Subtotal</span><span>&#8377;${subtotal.toFixed(0)}</span></p>
-    <p><span>Delivery Charge</span><span>${deliveryCharge === 0 ? "FREE" : "&#8377;" + deliveryCharge.toFixed(0)}</span></p>
+    <p><span>Delivery Charge</span><span>&#8377;${deliveryCharge.toFixed(0)}</span></p>
     <p class="grand-total"><span>Grand Total (COD)</span><span>&#8377;${total.toFixed(0)}</span></p>
   `;
 }
@@ -2713,7 +2997,7 @@ function renderCheckoutSummary() {
   const { subtotal, deliveryCharge, total } = computeTotals();
   document.getElementById("checkoutSummary").innerHTML = `
     <p><span>Items (${cart.reduce((a,b)=>a+b.qty,0)})</span><span>&#8377;${subtotal.toFixed(0)}</span></p>
-    <p><span>Delivery Charge</span><span>${deliveryCharge === 0 ? "FREE" : "&#8377;" + deliveryCharge.toFixed(0)}</span></p>
+    <p><span>Delivery Charge</span><span>&#8377;${deliveryCharge.toFixed(0)}</span></p>
     <p class="grand-total"><span>Payable on Delivery</span><span>&#8377;${total.toFixed(0)}</span></p>
   `;
   if (getRoleType() === "customer" && currentUser) {
@@ -2723,26 +3007,86 @@ function renderCheckoutSummary() {
   }
 }
 
+function applySelectedNearbyShop(storeId, lat, lng, cityName) {
+  const chosen = nearbyEligibleShops.find(item => item.st.id === storeId) || nearbyEligibleShops[0] || null;
+  const distBadge = document.getElementById("detectedDistBadge");
+  const distText = document.getElementById("detectedDistanceText");
+  const statusEl = document.getElementById("pinLocationStatus");
+  const cityDisplay = cityName ? `<b>${escapeHtml(cityName)}</b>` : "<b>Unknown City</b>";
+
+  if (!chosen) {
+    document.getElementById("deliveryStoreId").value = "";
+    document.getElementById("deliveryStoreName").value = "";
+    document.getElementById("deliveryDistanceKm").value = "";
+    document.getElementById("deliveryWithinRadius").value = "no";
+    distBadge.classList.remove("hidden");
+    distBadge.classList.add("mismatch");
+    distText.textContent = "None within 5 km";
+    return;
+  }
+
+  const { st, dist } = chosen;
+  const shopTag = st.shopType === "local" ? "Local Partner Shop" : "Greenleaf Store";
+  document.getElementById("deliveryStoreId").value = st.id;
+  document.getElementById("deliveryStoreName").value = st.name;
+  document.getElementById("deliveryDistanceKm").value = dist.toFixed(2);
+  document.getElementById("deliveryWithinRadius").value = "yes";
+
+  distBadge.classList.remove("hidden", "mismatch");
+  distText.textContent = `${st.name} (${dist.toFixed(2)} km)`;
+
+  statusEl.className = "pin-status-badge ok";
+  statusEl.innerHTML = `&#9989; <b>${nearbyEligibleShops.length}</b> registered ${nearbyEligibleShops.length === 1 ? "shop" : "shops"} within 5 km in ${cityDisplay}. Selected: <b>${escapeHtml(st.name)}</b> (${escapeHtml(shopTag)}, <b>${dist.toFixed(2)} km</b>).`;
+
+  const sel = document.getElementById("nearbyShopSelect");
+  if (sel && sel.value !== st.id) sel.value = st.id;
+
+  const chipsEl = document.getElementById("nearbyShopChips");
+  if (chipsEl) {
+    chipsEl.innerHTML = nearbyEligibleShops.map(entry => {
+      const active = entry.st.id === st.id;
+      const badgeText = entry.st.shopType === "local" ? "Local Shop" : "Greenleaf";
+      return `
+        <div class="nearby-shop-chip ${active ? "selected" : ""}" onclick="selectCustomerPreferredShop('${escapeHtml(entry.st.id)}')">
+          <div>
+            <b>${escapeHtml(entry.st.name)}</b>
+            <div class="small">${escapeHtml(badgeText)} &bull; ${escapeHtml(entry.st.city || cityName || "—")}</div>
+          </div>
+          <div style="text-align:right;">
+            <b>${entry.dist.toFixed(2)} km</b>
+            <div class="small">${active ? "Selected ✓" : "Tap to choose"}</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+}
+
+function selectCustomerPreferredShop(storeId) {
+  const lat = Number(document.getElementById("deliveryLat").value);
+  const lng = Number(document.getElementById("deliveryLng").value);
+  const cityName = document.getElementById("deliveryCity").value;
+  applySelectedNearbyShop(storeId, lat, lng, cityName);
+}
+
 function evaluateCustomerRadius(lat, lng, cityName) {
   const list = getServingStores();
-  const ranked = list.map(st => ({ st, dist: calculateDistanceKm(st.lat, st.lng, lat, lng) })).sort((a, b) => a.dist - b.dist);
-  const match = ranked.find(r => r.dist <= Number(r.st.radiusKm || MAX_DELIVERY_RADIUS_KM) && isCityAllowed(cityName, r.st.city));
-  const best = match || ranked[0] || null;
-  const eligible = Boolean(match);
-  const store = best ? best.st : null;
-  const distKm = best ? best.dist : 0;
-  const radiusKm = store ? Number(store.radiusKm || MAX_DELIVERY_RADIUS_KM) : 0;
-  const cityOk = Boolean(match) || (store ? isCityAllowed(cityName, store.city) : false);
-  const withinRadius = Boolean(match) || (store ? distKm <= radiusKm : false);
+  const ranked = list
+    .map(st => ({ st, dist: calculateDistanceKm(st.lat, st.lng, lat, lng) }))
+    .sort((a, b) => a.dist - b.dist);
+
+  const within5KmAll = ranked.filter(r => r.dist <= MAX_DELIVERY_RADIUS_KM && r.dist <= Number(r.st.radiusKm || MAX_DELIVERY_RADIUS_KM));
+  const cityMatched5Km = within5KmAll.filter(r => isCityAllowed(cityName, r.st.city));
+  nearbyEligibleShops = cityMatched5Km.length ? cityMatched5Km : within5KmAll;
+
+  const best = ranked[0] || null;
+  const eligible = nearbyEligibleShops.length > 0;
+  const cityOk = best ? isCityAllowed(cityName, best.st.city) : false;
 
   document.getElementById("deliveryLat").value = lat;
   document.getElementById("deliveryLng").value = lng;
   document.getElementById("deliveryCity").value = cityName || "";
-  document.getElementById("deliveryDistanceKm").value = store ? distKm.toFixed(2) : "";
-  document.getElementById("deliveryCityMatch").value = cityOk ? "yes" : "no";
-  document.getElementById("deliveryWithinRadius").value = eligible ? "yes" : "no";
-  document.getElementById("deliveryStoreId").value = eligible ? store.id : "";
-  document.getElementById("deliveryStoreName").value = eligible ? store.name : "";
+  document.getElementById("deliveryCityMatch").value = eligible || cityOk ? "yes" : "no";
 
   const mapUrl = `https://www.google.com/maps?q=${lat},${lng}`;
   document.getElementById("deliveryMapUrl").value = mapUrl;
@@ -2754,31 +3098,46 @@ function evaluateCustomerRadius(lat, lng, cityName) {
   const distBadge = document.getElementById("detectedDistBadge");
   const distText = document.getElementById("detectedDistanceText");
   const statusEl = document.getElementById("pinLocationStatus");
+  const shopsBox = document.getElementById("nearbyShopsBox");
+  const shopSelect = document.getElementById("nearbyShopSelect");
 
   cityBadge.classList.remove("hidden");
   cityBadge.classList.toggle("mismatch", !eligible);
   cityText.textContent = cityName || "Unknown";
-  distBadge.classList.remove("hidden");
-  distBadge.classList.toggle("mismatch", !withinRadius);
-  distText.textContent = store ? `${distKm.toFixed(2)} km / ${radiusKm} km` : "—";
 
   const cityDisplay = cityName ? `<b>${escapeHtml(cityName)}</b>` : "<b>Unknown City</b>";
   const served = escapeHtml(servedCitiesList().join(", ") || "—");
+
   if (eligible) {
-    statusEl.className = "pin-status-badge ok";
-    statusEl.innerHTML = `&#9989; ${cityDisplay} me delivery available. Nearest store: <b>${escapeHtml(store.name)}</b> (${escapeHtml(store.city || "")}) &bull; <b>${distKm.toFixed(2)} km</b> (radius ${radiusKm} km). Ready to order!`;
-  } else if (!store) {
-    statusEl.className = "pin-status-badge err";
-    statusEl.innerHTML = `&#10060; Abhi koi active store available nahi hai.`;
-  } else if (!cityName) {
-    statusEl.className = "pin-status-badge warn";
-    statusEl.innerHTML = `&#9888; Coordinates (${lat}, ${lng}) mil gaye, par city detect nahi ho saki. Internet/map service check karein ya dobara try karein.`;
-  } else if (!cityOk) {
-    statusEl.className = "pin-status-badge err";
-    statusEl.innerHTML = `&#10060; ${cityDisplay} abhi serviceable nahi hai. Delivery in: <b>${served}</b>.`;
+    shopsBox.classList.remove("hidden");
+    shopSelect.innerHTML = nearbyEligibleShops.map(entry => {
+      const t = entry.st.shopType === "local" ? "Local Shop" : "Greenleaf";
+      return `<option value="${escapeHtml(entry.st.id)}">${escapeHtml(entry.st.name)} (${t} — ${entry.dist.toFixed(2)} km)</option>`;
+    }).join("");
+    applySelectedNearbyShop(nearbyEligibleShops[0].st.id, lat, lng, cityName);
   } else {
-    statusEl.className = "pin-status-badge err";
-    statusEl.innerHTML = `&#10060; ${cityDisplay} me aapki location nearest store <b>${escapeHtml(store.name)}</b> se <b>${distKm.toFixed(2)} km</b> door hai &mdash; <b>${radiusKm} km</b> radius ke bahar.`;
+    shopsBox.classList.add("hidden");
+    document.getElementById("deliveryStoreId").value = "";
+    document.getElementById("deliveryStoreName").value = "";
+    document.getElementById("deliveryDistanceKm").value = best ? best.dist.toFixed(2) : "";
+    document.getElementById("deliveryWithinRadius").value = "no";
+    distBadge.classList.remove("hidden");
+    distBadge.classList.add("mismatch");
+    distText.textContent = best ? `${best.dist.toFixed(2)} km (> 5 km)` : "—";
+
+    if (!best) {
+      statusEl.className = "pin-status-badge err";
+      statusEl.innerHTML = `&#10060; Abhi koi active shop available nahi hai.`;
+    } else if (!cityName) {
+      statusEl.className = "pin-status-badge warn";
+      statusEl.innerHTML = `&#9888; Coordinates (${lat}, ${lng}) mil gaye, par 5 km ke andar koi shop nahi mili ya city detect nahi hui.`;
+    } else if (!cityOk) {
+      statusEl.className = "pin-status-badge err";
+      statusEl.innerHTML = `&#10060; ${cityDisplay} me 5 km ke andar koi registered shop nahi hai. Active cities: <b>${served}</b>.`;
+    } else {
+      statusEl.className = "pin-status-badge err";
+      statusEl.innerHTML = `&#10060; Aapki location se 5 km ke andar koi registered shop nahi hai (nearest shop <b>${escapeHtml(best.st.name)}</b> <b>${best.dist.toFixed(2)} km</b> door hai).`;
+    }
   }
 }
 
@@ -2830,23 +3189,14 @@ async function placeOrder() {
   }
 
   const withinFlag = document.getElementById("deliveryWithinRadius").value;
-  const cityMatchFlag = document.getElementById("deliveryCityMatch").value;
   const distVal = document.getElementById("deliveryDistanceKm").value;
   const cityVal = document.getElementById("deliveryCity").value.trim();
   const storeId = document.getElementById("deliveryStoreId").value;
-  const store = getServingStores().find(x => x.id === storeId) || getStoreLocation();
-  const effectiveRadiusKm = Number(store.radiusKm || MAX_DELIVERY_RADIUS_KM);
+  const store = getServingStores().find(x => x.id === storeId) || nearbyEligibleShops[0]?.st || null;
+  const effectiveRadiusKm = store ? Math.min(MAX_DELIVERY_RADIUS_KM, Number(store.radiusKm || MAX_DELIVERY_RADIUS_KM)) : MAX_DELIVERY_RADIUS_KM;
 
-  if (withinFlag !== "yes" || !storeId) {
-    let reason = `Please tap "Get My Live Location" first so we can find the nearest store in your city.`;
-    if (!cityVal && document.getElementById("deliveryLat").value) {
-      reason = `Location coordinates mil gaye, par city detect nahi ho saki. Dobara "Get My Live Location" dabayein.`;
-    } else if (cityMatchFlag === "no") {
-      reason = `Delivery abhi sirf <b>${escapeHtml(servedCitiesList().join(", ") || "-")}</b> me available hai (detected city: <b>${escapeHtml(cityVal || "Unknown")}</b>).`;
-    } else if (distVal) {
-      reason = `Aapki location nearest store ke delivery radius ke bahar hai (distance: <b>${escapeHtml(distVal)} km</b> / ${effectiveRadiusKm} km).`;
-    }
-    msgEl.innerHTML = `<span style="color:#b52b2b;font-weight:700;">${reason}</span>`;
+  if (withinFlag !== "yes" || !store) {
+    msgEl.innerHTML = `<span style="color:#b52b2b;font-weight:700;">Please tap "Get My Live Location" to find registered shops within 5 km and select a shop.</span>`;
     return;
   }
 
@@ -2872,6 +3222,7 @@ async function placeOrder() {
     city: cityVal || store.city || store.name,
     storeId: store.id || "",
     storeName: store.name || "",
+    storeType: store.shopType || "greenleaf",
     storeCity: store.city || "",
     lat,
     lng,
@@ -2921,7 +3272,7 @@ async function placeOrder() {
   document.getElementById("orderConfirmation").innerHTML = `
     <p>Thank you, <b>${escapeHtml(newOrder.customerName)}</b>! Your order has been placed &amp; synced.</p>
     <p><b>Order ID:</b> <span class="badge">${escapeHtml(newOrder.id)}</span></p>
-    <p><b>City:</b> ${escapeHtml(newOrder.city)} &bull; <b>Distance:</b> ${escapeHtml(newOrder.distanceKm)} km / ${effectiveRadiusKm} km</p>
+    <p><b>Selected Shop:</b> ${escapeHtml(newOrder.storeName || "—")} (${escapeHtml(newOrder.city)}) &bull; <b>Distance:</b> ${escapeHtml(newOrder.distanceKm)} km / ${effectiveRadiusKm} km</p>
     <p><b>Status:</b> ${escapeHtml(newOrder.status)}</p>
     <p><b>Delivery Address:</b> ${escapeHtml(newOrder.address)}</p>
     <p><b>Total Payable (COD):</b> &#8377;${newOrder.total.toFixed(0)}</p>
@@ -2964,7 +3315,7 @@ async function handleTrackOrder() {
     <div class="order-card">
       <div class="order-card-head"><b>Order #${escapeHtml(found.id)}</b><span class="${statusBadgeClass(found.status)}">${escapeHtml(found.status)}</span></div>
       ${renderTrackerSteps(found.status)}
-      <p class="small" style="margin:6px 0;"><b>City:</b> ${escapeHtml(found.city || "—")} &bull; <b>Address:</b> ${escapeHtml(found.address)}</p>
+      <p class="small" style="margin:6px 0;"><b>Shop:</b> ${escapeHtml(found.storeName || "—")} &bull; <b>City:</b> ${escapeHtml(found.city || "—")} &bull; <b>Address:</b> ${escapeHtml(found.address)}</p>
       <p class="small" style="margin:6px 0;"><b>Total (COD):</b> &#8377;${Number(found.total).toFixed(0)}</p>
       <button type="button" class="secondary" onclick="openOrderBill('${found.id}')">View Bill</button>
     </div>
@@ -2981,7 +3332,8 @@ function buildBillHtml(order) {
       </div>
       <p style="margin:4px 0;"><b>Order ID:</b> ${escapeHtml(order.id)} &nbsp;|&nbsp; <b>Date:</b> ${escapeHtml(order.createdAt)}</p>
       <p style="margin:4px 0;"><b>Customer:</b> ${escapeHtml(order.customerName)} (${escapeHtml(order.customerMobile)})</p>
-      <p style="margin:4px 0;"><b>City:</b> ${escapeHtml(order.city || "—")} &bull; <b>Address:</b> ${escapeHtml(order.address)}</p>
+      <p style="margin:4px 0;"><b>Shop:</b> ${escapeHtml(order.storeName || "—")} &bull; <b>City:</b> ${escapeHtml(order.city || "—")}</p>
+      <p style="margin:4px 0;"><b>Address:</b> ${escapeHtml(order.address)}</p>
       <p style="margin:4px 0;"><b>Status:</b> ${escapeHtml(order.status)}</p>
       <table class="bill-table">
         <thead><tr><th>Item</th><th>Qty</th><th>Price</th></tr></thead>
@@ -2989,7 +3341,7 @@ function buildBillHtml(order) {
       </table>
       <div class="bill-totals">
         <p><span>Subtotal</span><span>&#8377;${Number(order.subtotal || 0).toFixed(0)}</span></p>
-        <p><span>Delivery Charge</span><span>${Number(order.deliveryCharge || 0) === 0 ? "FREE" : "&#8377;" + Number(order.deliveryCharge).toFixed(0)}</span></p>
+        <p><span>Delivery Charge</span><span>&#8377;${Number(order.deliveryCharge || 0).toFixed(0)}</span></p>
         <p class="bill-grand"><span>Total (COD)</span><span>&#8377;${Number(order.total || 0).toFixed(0)}</span></p>
       </div>
     </div>
@@ -3142,17 +3494,61 @@ function renderCustomerOrders() {
       <div class="order-card-head"><b>Order #${escapeHtml(o.id)}</b><span class="${statusBadgeClass(o.status)}">${escapeHtml(o.status)}</span></div>
       ${renderTrackerSteps(o.status)}
       <div class="small"><b>Items:</b> ${o.items.map(i => `${escapeHtml(i.name)} ×${i.qty}`).join(", ")}</div>
-      <div class="small" style="margin-top:4px;"><b>Store:</b> ${escapeHtml(o.storeName || "—")} &bull; <b>City:</b> ${escapeHtml(o.city || "—")} &bull; <b>Total:</b> &#8377;${Number(o.total).toFixed(0)} &bull; ${escapeHtml(o.createdAt)}</div>
+      <div class="small" style="margin-top:4px;"><b>Shop:</b> ${escapeHtml(o.storeName || "—")} &bull; <b>City:</b> ${escapeHtml(o.city || "—")} &bull; <b>Total:</b> &#8377;${Number(o.total).toFixed(0)} &bull; ${escapeHtml(o.createdAt)}</div>
       <div style="margin-top:8px;"><button type="button" class="secondary" onclick="openOrderBill('${o.id}')">View Bill</button></div>
     </div>
   `).join("");
 }
 function refreshCustomerOrders() { renderCustomerOrders(); showToast("Orders refreshed"); }
 
+function switchStaffAuthMode(mode) {
+  staffAuthMode = mode;
+  const isForgot = mode === "forgot";
+  document.getElementById("staffTabLoginBtn").className = isForgot ? "secondary" : "";
+  document.getElementById("staffTabForgotBtn").className = isForgot ? "active-pill" : "ghost-pill";
+  document.getElementById("staffAuthTitle").textContent = isForgot ? "Forgot / Reset Shop & Staff Password" : "Staff & Shop Owner Login";
+  document.getElementById("staffAuthSubtitle").innerHTML = isForgot
+    ? "Enter your registered <b>Email</b> or <b>Shop ID</b> to send a password reset email."
+    : "Select your role (<b>Manager</b>, <b>Delivery Staff</b>, or <b>Shop Owner</b>) and sign in with your User ID / Shop ID and Password.";
+  document.getElementById("staffLoginFields").classList.toggle("hidden", isForgot);
+  document.getElementById("staffForgotFields").classList.toggle("hidden", !isForgot);
+  document.getElementById("staffLoginMessage").innerHTML = "";
+}
+
+async function sendStaffOrShopPasswordReset() {
+  const raw = document.getElementById("staffResetEmailOrId").value.trim().toLowerCase();
+  const msgEl = document.getElementById("staffLoginMessage");
+  if (!raw) {
+    msgEl.innerHTML = `<div class="error-box">Registered Email ya Shop ID enter karein.</div>`;
+    return;
+  }
+  try {
+    requireFirebase();
+    let targetEmail = raw;
+    if (!raw.includes("@")) {
+      const matchedStore = stores.find(s => String(s.shopLoginId || "").toLowerCase() === raw);
+      if (matchedStore?.email) targetEmail = matchedStore.email.toLowerCase();
+      else targetEmail = staffEmail(raw);
+    }
+    await sendPasswordResetEmail(auth, targetEmail);
+    msgEl.innerHTML = `<div class="delivery-note">Password reset link <b>${escapeHtml(targetEmail)}</b> par bhej diya gaya hai. Email inbox/spam check karein (ya Admin/Manager se new password set karwa sakte hain).</div>`;
+    showToast("Password reset link sent");
+  } catch (e) {
+    console.error(e);
+    msgEl.innerHTML = `<div class="error-box">${escapeHtml(friendlyError(e))}</div>`;
+  }
+}
+
 function syncStaffLoginHint() {
   const role = document.getElementById("staffLoginRole").value;
   const idInput = document.getElementById("staffLoginId");
-  if (!idInput.value) idInput.placeholder = role === "manager" ? "Manager User ID (e.g. mgr1)" : "Delivery Staff ID (e.g. del1)";
+  if (!idInput.value) {
+    idInput.placeholder = role === "manager"
+      ? "Manager User ID (e.g. mgr1)"
+      : role === "shop"
+        ? "Shop ID assigned by Admin/Manager (e.g. shop_local1)"
+        : "Delivery Staff ID (e.g. del1)";
+  }
 }
 
 async function loginStaffAccount() {
@@ -3161,7 +3557,7 @@ async function loginStaffAccount() {
   const userId = document.getElementById("staffLoginId").value.trim().toLowerCase();
   const password = document.getElementById("staffLoginPassword").value;
   const msgEl = document.getElementById("staffLoginMessage");
-  if (!userId || !password) { msgEl.innerHTML = `<div class="error-box">Enter Staff ID and password.</div>`; return; }
+  if (!userId || !password) { msgEl.innerHTML = `<div class="error-box">Enter User ID / Shop ID and password.</div>`; return; }
   try {
     await loginWithRole(staffEmail(userId), password, [role]);
     msgEl.innerHTML = "";
@@ -3179,15 +3575,32 @@ function setStaffSubTab(tab) { staffActiveTab = tab; renderStaffPortal(); }
 function renderStaffPortal() {
   if (getRoleType() !== "staff" || !currentUser) return;
   const isManager = currentUser.role === "manager";
+  const isShopOwner = currentUser.role === "shop";
   const isDelivery = currentUser.role === "delivery";
+  const canManage = isManager || isShopOwner;
 
-  document.getElementById("staffPortalHeading").textContent = isManager
-    ? "Manager Workspace — Product Availability & Orders"
-    : "Delivery Staff Workspace — Customer Locations & Delivery Status";
+  document.getElementById("staffPortalHeading").textContent = isShopOwner
+    ? `Shop Owner Workspace — ${escapeHtml(currentUser.storeName || currentUser.name)}`
+    : isManager
+      ? "Manager Workspace — Shops, Availability & Orders"
+      : "Delivery Staff Workspace — Customer Locations & Delivery Status";
 
-  document.getElementById("staffPortalRoleBanner").innerHTML = isManager
-    ? `<b>Role: Shop Manager</b> — Stores: <b>${getServingStores().length}</b> &bull; Cities: <b>${escapeHtml(servedCitiesList().join(", ") || "—")}</b>`
-    : `<b>Role: Delivery Staff</b> — View assigned orders, inspect customer cities &amp; map pins, and update delivery status.`;
+  document.getElementById("staffPortalRoleBanner").innerHTML = isShopOwner
+    ? `<b>Role: Shop Owner</b> (${escapeHtml(currentUser.userId)}) &bull; 1st month FREE, then &#8377;${SHOP_MONTHLY_FEE}/month.`
+    : isManager
+      ? `<b>Role: Shop Manager</b> — Shops: <b>${getServingStores().length}</b> &bull; Cities: <b>${escapeHtml(servedCitiesList().join(", ") || "—")}</b>`
+      : `<b>Role: Delivery Staff</b> — View assigned orders, inspect customer cities &amp; map pins, and update delivery status.`;
+
+  const expiryBanner = document.getElementById("staffShopExpiryBanner");
+  if (expiryBanner) {
+    const linkedShop = isShopOwner && currentUser.storeId ? stores.find(s => s.id === currentUser.storeId) : null;
+    if (linkedShop && (isWithinOneDayBeforeExpiry(linkedShop) || isShopExpired(linkedShop))) {
+      expiryBanner.classList.remove("hidden");
+      expiryBanner.innerHTML = `&#9200; <b>Validity Reminder:</b> Shop "<b>${escapeHtml(linkedShop.name)}</b>" ki validity <b>${escapeHtml(formatExpiryDate(linkedShop))}</b> ko expire ho rahi hai/ho chuki hai. Renewal fee: <b>&#8377;${SHOP_MONTHLY_FEE}/month</b>.`;
+    } else {
+      expiryBanner.classList.add("hidden");
+    }
+  }
 
   const availCount = products.filter(isProductAvailable).length;
   const outCount = products.length - availCount;
@@ -3201,12 +3614,12 @@ function renderStaffPortal() {
     <div class="stat-card info-card"><div class="stat-label">Delivered Orders</div><div class="stat-value">${deliveredCount}</div></div>
   `;
 
-  const tabs = isManager
+  const tabs = canManage
     ? [
         { id: "orders", label: `Manage Orders (${orders.length})` },
         { id: "availability", label: `Product Availability (${products.length})` },
         { id: "addprod", label: editingStaffProdId ? "Edit Product" : "+ Add Product" },
-        { id: "settings", label: "Stores, Cities & Delivery" }
+        { id: "settings", label: isManager ? "Shops, ID/Pass & Delivery" : "Shop & Delivery Settings" }
       ]
     : [
         { id: "deliveries", label: `Delivery Orders & Locations (${orders.length})` },
@@ -3219,19 +3632,19 @@ function renderStaffPortal() {
     `<button type="button" class="${staffActiveTab === t.id ? "active-pill" : "ghost-pill"}" onclick="setStaffSubTab('${t.id}')">${t.label}</button>`
   ).join("");
 
-  document.getElementById("managerOrdersBox").classList.toggle("hidden", !(isManager && staffActiveTab === "orders"));
-  document.getElementById("staffProductFormBox").classList.toggle("hidden", !(isManager && staffActiveTab === "addprod"));
-  document.getElementById("managerDeliveryChargeBox").classList.toggle("hidden", !(isManager && staffActiveTab === "settings"));
+  document.getElementById("managerOrdersBox").classList.toggle("hidden", !(canManage && staffActiveTab === "orders"));
+  document.getElementById("staffProductFormBox").classList.toggle("hidden", !(canManage && staffActiveTab === "addprod"));
+  document.getElementById("managerDeliveryChargeBox").classList.toggle("hidden", !(canManage && staffActiveTab === "settings"));
   document.getElementById("managerDeliveryStaffBox").classList.toggle("hidden", !(isManager && staffActiveTab === "settings"));
   document.getElementById("staffProductsAvailabilityBox").classList.toggle("hidden", staffActiveTab !== "availability");
   document.getElementById("deliveryOrdersBox").classList.toggle("hidden", !(isDelivery && staffActiveTab === "deliveries"));
 
-  if (isManager) {
+  if (canManage) {
     document.getElementById("managerDeliveryChargeInput").value = settings.deliveryCharge;
     syncStoreLocationUi();
     if (staffActiveTab === "settings") mountStoresPanel("mgrStoresMount");
     renderManagerOrders();
-    renderManagerDeliveryStaffList();
+    if (isManager) renderManagerDeliveryStaffList();
   }
   if (isDelivery) renderDeliveryStaffOrders();
   renderStaffProductsList();
@@ -3240,7 +3653,12 @@ function renderStaffPortal() {
 function renderManagerOrders() {
   const filter = document.getElementById("mgrOrderStatusFilter").value;
   const list = document.getElementById("managerOrdersList");
-  const filtered = orders.filter(o => filter === "ALL" || o.status === filter);
+  let baseOrders = orders;
+  if (currentUser?.role === "shop" && currentUser.storeId) {
+    const mine = orders.filter(o => o.storeId === currentUser.storeId);
+    if (mine.length) baseOrders = mine;
+  }
+  const filtered = baseOrders.filter(o => filter === "ALL" || o.status === filter);
   if (!filtered.length) { list.innerHTML = `<p class="small">No orders in "${escapeHtml(filter)}" state.</p>`; return; }
 
   list.innerHTML = filtered.map(o => `
@@ -3251,7 +3669,7 @@ function renderManagerOrders() {
       </div>
       <div class="order-meta-grid">
         <div><b>Customer:</b> ${escapeHtml(o.customerName)} (${escapeHtml(o.customerMobile)})</div>
-        <div><b>Store:</b> ${escapeHtml(o.storeName || "—")} &bull; <b>City:</b> ${escapeHtml(o.city || "—")} &bull; <b>Total (COD):</b> &#8377;${Number(o.total).toFixed(0)}</div>
+        <div><b>Shop:</b> ${escapeHtml(o.storeName || "—")} &bull; <b>City:</b> ${escapeHtml(o.city || "—")} &bull; <b>Total (COD):</b> &#8377;${Number(o.total).toFixed(0)}</div>
         <div style="grid-column:1/-1;"><b>Address:</b> ${escapeHtml(o.address)}</div>
       </div>
       <div class="order-items-box"><b>Items:</b> ${o.items.map(i => `${escapeHtml(i.name)} (×${i.qty})`).join(", ")}</div>
@@ -3296,7 +3714,7 @@ function renderDeliveryStaffOrders() {
         <div class="order-meta-grid">
           <div><b>Customer:</b> ${escapeHtml(o.customerName)}</div>
           <div><b>Phone:</b> <a href="tel:${escapeHtml(o.customerMobile)}">${escapeHtml(o.customerMobile)}</a></div>
-          <div><b>City:</b> <b>${escapeHtml(o.city || "—")}</b></div>
+          <div><b>Shop:</b> ${escapeHtml(o.storeName || "—")} &bull; <b>City:</b> <b>${escapeHtml(o.city || "—")}</b></div>
           <div><b>Collect Cash (COD):</b> <b>&#8377;${Number(o.total).toFixed(0)}</b></div>
           <div style="grid-column:1/-1;"><b>Customer Location:</b> ${escapeHtml(o.address)}</div>
         </div>
@@ -3324,14 +3742,14 @@ async function updateOrderStatus(orderId, newStatus) {
 function renderStaffProductsList() {
   const list = document.getElementById("staffProductsList");
   const q = (document.getElementById("staffProdSearch")?.value || "").trim().toLowerCase();
-  const isManager = currentUser?.role === "manager";
+  const canEditStock = currentUser?.role === "manager" || currentUser?.role === "shop";
   const items = products.filter(p => !q || p.name.toLowerCase().includes(q) || (p.category || "").toLowerCase().includes(q));
   if (!items.length) { list.innerHTML = `<p class="small">No products found.</p>`; return; }
 
   list.innerHTML = `
     <div class="data-table-wrap">
       <table class="data-table">
-        <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Availability</th>${isManager ? "<th>Manager Actions</th>" : ""}</tr></thead>
+        <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Availability</th>${canEditStock ? "<th>Actions</th>" : ""}</tr></thead>
         <tbody>
           ${items.map(p => {
             const avail = isProductAvailable(p);
@@ -3342,7 +3760,7 @@ function renderStaffProductsList() {
                 <td>&#8377;${Number(p.price).toFixed(0)}</td>
                 <td><b>${Number(p.stock || 0)}</b></td>
                 <td><span class="badge ${avail ? "delivered" : "cancelled"}">${avail ? "Available" : "Out of Stock"}</span></td>
-                ${isManager ? `
+                ${canEditStock ? `
                   <td>
                     <button type="button" class="${avail ? "ghost-pill" : "secondary"}" style="padding:5px 9px;font-size:12px;margin:0 2px;" onclick="toggleProductAvailability('${p.id}')">${avail ? "Mark Unavailable" : "Mark Available"}</button>
                     <button type="button" class="ghost-pill" style="padding:5px 8px;font-size:12px;margin:0 2px;" onclick="adjustProductStock('${p.id}', -1)">−1</button>
@@ -3445,10 +3863,16 @@ async function createDeliveryStaffByManager() {
 function renderManagerDeliveryStaffList() {
   const box = document.getElementById("managerDeliveryStaffList");
   const riders = staffAccounts.filter(s => s.role === "delivery");
+  const shopOwners = staffAccounts.filter(s => s.role === "shop");
   box.innerHTML = `<h4 style="margin:0 0 6px;">Delivery Staff (${riders.length})</h4>` + riders.map(r => `
     <div class="profile-info-card" style="margin-bottom:8px;padding:10px 12px;">
       <b>${escapeHtml(r.name)}</b> <span class="role-tag-delivery">delivery</span>
       <div class="small">ID: <b>${escapeHtml(r.userId)}</b></div>
+    </div>
+  `).join("") + `<h4 style="margin:10px 0 6px;">Shop Owner IDs (${shopOwners.length})</h4>` + shopOwners.map(s => `
+    <div class="profile-info-card" style="margin-bottom:8px;padding:10px 12px;">
+      <b>${escapeHtml(s.name)}</b> <span class="role-tag-shop">shop owner</span>
+      <div class="small">Shop ID: <b>${escapeHtml(s.userId)}</b>${s.storeName ? " • " + escapeHtml(s.storeName) : ""}</div>
     </div>
   `).join("");
 }
@@ -3479,6 +3903,11 @@ async function loginAdmin() {
   }
 }
 
+function syncAdminNewStaffFields() {
+  const role = document.getElementById("newStaffRole").value;
+  document.getElementById("newStaffLinkedStore").classList.toggle("hidden", role !== "shop");
+}
+
 function renderAdminPanel() {
   if (getRoleType() !== "admin") return;
   const revenue = orders.filter(o => o.status !== "Cancelled").reduce((s, o) => s + Number(o.total || 0), 0);
@@ -3486,9 +3915,10 @@ function renderAdminPanel() {
     <div class="stat-card"><div class="stat-label">Total Orders</div><div class="stat-value">${orders.length}</div></div>
     <div class="stat-card"><div class="stat-label">Active Revenue</div><div class="stat-value">&#8377;${revenue.toFixed(0)}</div></div>
     <div class="stat-card warn"><div class="stat-label">Products</div><div class="stat-value">${products.length}</div></div>
-    <div class="stat-card info-card"><div class="stat-label">Staff Accounts</div><div class="stat-value">${staffAccounts.length}</div></div>
+    <div class="stat-card info-card"><div class="stat-label">Staff &amp; Shop IDs</div><div class="stat-value">${staffAccounts.length}</div></div>
   `;
   syncStoreLocationUi();
+  syncAdminNewStaffFields();
   mountStoresPanel("adminStoresMount");
   document.getElementById("adminDeliveryChargeInput").value = settings.deliveryCharge;
   renderAdminStaffAccounts();
@@ -3501,32 +3931,53 @@ async function createStaffAccountByAdmin() {
   const name = document.getElementById("newStaffName").value.trim();
   const userId = document.getElementById("newStaffUserId").value.trim().toLowerCase();
   const password = document.getElementById("newStaffPassword").value;
+  const linkedStoreId = role === "shop" ? document.getElementById("newStaffLinkedStore").value : "";
+  const linkedStore = stores.find(s => s.id === linkedStoreId);
   const msg = document.getElementById("staffAccountAdminMsg");
   if (!name || !/^[a-z0-9_]{3,20}$/.test(userId) || password.length < 6) {
-    msg.innerHTML = `<span style="color:#b52b2b;">Complete all fields (user ID 3-20 letters/digits/_, password min 6 chars).</span>`; return;
+    msg.innerHTML = `<span style="color:#b52b2b;">Complete all fields (ID 3-20 letters/digits/_, password min 6 chars).</span>`; return;
   }
   try {
-    await createStaffAccount({ name, userId, password, role });
+    await createStaffAccount({
+      name,
+      userId,
+      password,
+      role,
+      storeId: linkedStore?.id || "",
+      storeName: linkedStore?.name || "",
+      email: linkedStore?.email || "",
+      mobile: linkedStore?.mobile || ""
+    });
+    if (role === "shop" && linkedStore) {
+      await setDoc(doc(db, "gl_stores", linkedStore.id), {
+        shopLoginId: userId,
+        ownerName: name,
+        updatedAt: Date.now()
+      }, { merge: true });
+    }
     ["newStaffName","newStaffUserId","newStaffPassword"].forEach(id => document.getElementById(id).value = "");
-    msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Staff ID "${escapeHtml(userId)}" created!</span>`;
+    msg.innerHTML = `<span style="color:#15803d;font-weight:700;">Account ID "${escapeHtml(userId)}" (${escapeHtml(role)}) created!</span>`;
   } catch (e) { msg.innerHTML = `<span style="color:#b52b2b;">${escapeHtml(friendlyError(e))}</span>`; }
 }
 
 async function deleteStaffAccount(id) {
-  if (!confirm("Remove this staff account? They will no longer be able to use the portal.")) return;
-  if (await guarded(() => deleteDoc(doc(db, "gl_users", id)))) showToast("Staff account removed");
+  if (!confirm("Remove this account? They will no longer be able to login.")) return;
+  if (await guarded(() => deleteDoc(doc(db, "gl_users", id)))) showToast("Account removed");
 }
 
 function renderAdminStaffAccounts() {
-  document.getElementById("adminStaffAccountsList").innerHTML = staffAccounts.map(s => `
+  document.getElementById("adminStaffAccountsList").innerHTML = staffAccounts.map(s => {
+    const badgeCls = s.role === "manager" ? "role-tag-manager" : s.role === "shop" ? "role-tag-shop" : "role-tag-delivery";
+    return `
     <div class="order-card" style="padding:10px 12px;margin-bottom:8px;">
       <div class="order-card-head" style="margin-bottom:4px;">
-        <div><b>${escapeHtml(s.name)}</b> <span class="${s.role === "manager" ? "role-tag-manager" : "role-tag-delivery"}">${escapeHtml(s.role)}</span></div>
+        <div><b>${escapeHtml(s.name)}</b> <span class="${badgeCls}">${escapeHtml(s.role)}</span></div>
         <button type="button" class="danger" style="padding:5px 10px;font-size:12px;margin:0;" onclick="deleteStaffAccount('${s.id}')">Remove</button>
       </div>
-      <div class="small">User ID: <b>${escapeHtml(s.userId)}</b></div>
+      <div class="small">Login ID: <b>${escapeHtml(s.userId)}</b>${s.storeName ? ` &bull; Shop: <b>${escapeHtml(s.storeName)}</b>` : ""}</div>
     </div>
-  `).join("");
+  `;
+  }).join("");
 }
 
 function handleProductImageFile(input) {
@@ -3610,7 +4061,7 @@ function renderAdminOrders() {
         <b>Order #${escapeHtml(o.id)}</b> — ${escapeHtml(o.customerName)} (${escapeHtml(o.customerMobile)})
         <span class="${statusBadgeClass(o.status)}">${escapeHtml(o.status)}</span>
       </div>
-      <div class="small"><b>Store:</b> ${escapeHtml(o.storeName || "—")} &bull; <b>City:</b> ${escapeHtml(o.city || "—")} &bull; <b>Location:</b> ${escapeHtml(o.address)} &bull; <b>Total:</b> &#8377;${Number(o.total).toFixed(0)}</div>
+      <div class="small"><b>Shop:</b> ${escapeHtml(o.storeName || "—")} &bull; <b>City:</b> ${escapeHtml(o.city || "—")} &bull; <b>Location:</b> ${escapeHtml(o.address)} &bull; <b>Total:</b> &#8377;${Number(o.total).toFixed(0)}</div>
       <div class="order-controls-row">
         <select onchange="updateOrderStatus('${o.id}', this.value)">
           ${["Order Placed", "Packed & Ready", "Out for Delivery", "Delivered", "Cancelled"].map(st =>
@@ -3631,15 +4082,16 @@ Object.assign(window, {
   handleMobileAccountTap, logoutUser, goToSlide, nextSlide, prevSlide,
   selectCategory, toggleInStockFilter, addToCart, changeCartQty,
   useMyGpsForStore, searchStorePlace, storeCoordsTyped, saveStore, editStore, focusStore, toggleStoreActive, deleteStore, clearStoreForm, backToDashboard,
-  detectCustomerLocation, handleAddressChange, placeOrder, handleTrackOrder,
+  runOneDayExpiryReminders, renewShopMonthlyFee, disableShopForNonPayment, sendExpiryEmailReminder,
+  detectCustomerLocation, selectCustomerPreferredShop, handleAddressChange, placeOrder, handleTrackOrder,
   openOrderBill, printConfirmedOrder, closeBillModal, handleBillBackdropClick,
   openOrderFromStaffAlert, dismissStaffOrderAlert,
   switchCustomerAuthMode, submitCustomerAuth, saveAccountProfile, refreshCustomerOrders,
-  syncStaffLoginHint, loginStaffAccount, setStaffSubTab,
+  switchStaffAuthMode, sendStaffOrShopPasswordReset, syncStaffLoginHint, loginStaffAccount, setStaffSubTab,
   updateOrderStatus, toggleProductAvailability, adjustProductStock, startEditStaffProduct,
   clearStaffProductForm, saveProductFromStaffPortal, handleStaffProductImageFile,
   syncStaffImagePreviewFromInput, createDeliveryStaffByManager, saveDeliveryChargeFromInput,
-  loginAdmin, createStaffAccountByAdmin, deleteStaffAccount, handleProductImageFile,
+  loginAdmin, syncAdminNewStaffFields, createStaffAccountByAdmin, deleteStaffAccount, handleProductImageFile,
   syncImagePreviewFromInput, clearForm, saveProduct, editAdminProduct, deleteAdminProduct,
   refreshAdminOrders, seedDemoData, assignOrderRider
 });
@@ -3656,7 +4108,7 @@ initFirebaseSync();
 </script>
 
 <footer class="site-footer">
-  <b>Greenleaf Grocery</b> &bull; Freshness at Your Doorstep &bull; City + Radius Delivery &bull; Cash on Delivery
+  <b>Greenleaf Grocery</b> &bull; Freshness at Your Doorstep &bull; 5 km Registered Shops &bull; Cash on Delivery
 </footer>
 
 </body>
