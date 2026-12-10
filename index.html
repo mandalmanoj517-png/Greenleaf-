@@ -11,10 +11,11 @@
 <title>Greenleaf Grocery — Freshness at Your Doorstep</title>
 <link id="siteFavicon" rel="icon" type="image/png" href="">
 
+<!-- Google reCAPTCHA v3 -->
+<script src="https://www.google.com/recaptcha/api.js?render=6LeagEQuAAAAAGtUn-qcWgXoj1eneMzD90xwlTU7" async defer></script>
+
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://www.google.com/recaptcha/api.js" async defer></script>
-
 <style>
 :root{
   --green-dark:#0a3d1f;
@@ -410,11 +411,6 @@ input:focus,textarea:focus,select:focus{
   background:#ffffff;
   border-color:var(--green-main);
   box-shadow:0 0 0 4px rgba(21,128,61,0.14);
-}
-
-.captcha-box{
-  margin:10px 0 12px;
-  min-height:78px;
 }
 
 .profile-summary-grid{
@@ -1316,12 +1312,15 @@ input:focus,textarea:focus,select:focus{
     <input id="custNewPassword" class="hidden" type="password" placeholder="New Password (min 6 characters)">
     <input id="custConfirmPassword" class="hidden" type="password" placeholder="Confirm New Password">
 
-    <div id="customerCaptchaSlot" class="captcha-box"></div>
-
     <div class="map-btn-row">
       <button id="customerAuthSubmitBtn" onclick="submitCustomerAuth()">Login</button>
       <button type="button" id="forgotInlineBtn" class="link-btn" onclick="switchCustomerAuthMode('forgot')">Forgot Password?</button>
     </div>
+    <p class="notice" style="margin-top:12px;font-size:11.5px;color:var(--text-muted);">
+      Protected by reCAPTCHA v3 &mdash; Google
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a> &amp;
+      <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms of Service</a> apply.
+    </p>
     <p id="customerAuthMsg" class="small"></p>
   </section>
 
@@ -1342,7 +1341,6 @@ input:focus,textarea:focus,select:focus{
       </select>
       <input id="staffLoginId" placeholder="Staff User ID or Shop ID (e.g. mgr1, del1, or shop_local1)">
       <input id="staffLoginPassword" type="password" placeholder="Password">
-      <div id="staffCaptchaSlot" class="captcha-box"></div>
       <div class="map-btn-row">
         <button type="button" id="staffLoginSubmitBtn" onclick="loginStaffAccount()">Login</button>
         <button type="button" class="link-btn" onclick="switchStaffAuthMode('forgot')">Forgot Password?</button>
@@ -1467,7 +1465,6 @@ input:focus,textarea:focus,select:focus{
     <h2>Admin Login</h2>
     <input id="adminEmail" type="email" placeholder="Admin Email">
     <input id="adminPassword" type="password" placeholder="Admin Password">
-    <div id="adminCaptchaSlot" class="captcha-box"></div>
     <button id="adminLoginSubmitBtn" onclick="loginAdmin()">Login as Admin</button>
     <div id="loginMessage"></div>
   </section>
@@ -1626,7 +1623,25 @@ import {
   query, where, runTransaction, writeBatch, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const RECAPTCHA_SITE_KEY = "6LeagEQuAAAAAGtUn-qcWgXoj1eneMzD90xwlTU7";
+const RECAPTCHA_V3_SITE_KEY = "6LeagEQuAAAAAGtUn-qcWgXoj1eneMzD90xwlTU7";
+let lastRecaptchaToken = "";
+
+async function executeRecaptchaV3(action = "submit") {
+  if (typeof window.grecaptcha === "undefined") {
+    return "";
+  }
+  return new Promise(resolve => {
+    window.grecaptcha.ready(() => {
+      window.grecaptcha
+        .execute(RECAPTCHA_V3_SITE_KEY, { action })
+        .then(token => {
+          lastRecaptchaToken = token || "";
+          resolve(lastRecaptchaToken);
+        })
+        .catch(() => resolve(""));
+    });
+  });
+}
 
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyDY0DvO7QnannRzxO9LhtUFCD3UYXnfNQk",
@@ -1793,86 +1808,6 @@ let cartSyncTimer = null;
 let loginInFlight = false;
 let applySeq = 0;
 const trackedOrders = {};
-
-const captchaWidgetIds = {
-  customer: null,
-  staff: null,
-  admin: null
-};
-
-function mountCaptchaIn(slotId, keyName) {
-  const slot = document.getElementById(slotId);
-  if (!slot || !window.grecaptcha || typeof window.grecaptcha.render !== "function") return;
-  try {
-    if (captchaWidgetIds[keyName] !== null) {
-      window.grecaptcha.reset(captchaWidgetIds[keyName]);
-      return;
-    }
-    slot.innerHTML = "";
-    captchaWidgetIds[keyName] = window.grecaptcha.render(slot, {
-      sitekey: RECAPTCHA_SITE_KEY
-    });
-  } catch (e) {
-    console.warn("reCAPTCHA render notice:", e);
-  }
-}
-
-function renderActiveCaptchaForSection(secId) {
-  const tryRender = () => {
-    if (secId === "customerAuth") {
-      if (customerAuthMode === "login" || customerAuthMode === "signup") {
-        mountCaptchaIn("customerCaptchaSlot", "customer");
-      }
-    } else if (secId === "staffLogin") {
-      if (staffAuthMode === "login") {
-        mountCaptchaIn("staffCaptchaSlot", "staff");
-      }
-    } else if (secId === "adminLogin") {
-      mountCaptchaIn("adminCaptchaSlot", "admin");
-    }
-  };
-  if (window.grecaptcha && typeof window.grecaptcha.render === "function") {
-    tryRender();
-  } else {
-    let attempts = 0;
-    const timer = setInterval(() => {
-      attempts++;
-      if (window.grecaptcha && typeof window.grecaptcha.render === "function") {
-        clearInterval(timer);
-        tryRender();
-      } else if (attempts > 25) {
-        clearInterval(timer);
-      }
-    }, 200);
-  }
-}
-
-function verifyCaptchaOrWarn(keyName, msgEl) {
-  if (!window.grecaptcha || typeof window.grecaptcha.getResponse !== "function") {
-    return true;
-  }
-  const widgetId = captchaWidgetIds[keyName];
-  const token = widgetId !== null ? window.grecaptcha.getResponse(widgetId) : window.grecaptcha.getResponse();
-  if (!token) {
-    const errText = "Please complete the reCAPTCHA verification first.";
-    if (msgEl) {
-      if (msgEl.id === "loginMessage" || msgEl.id === "staffLoginMessage") {
-        msgEl.innerHTML = `<div class="error-box">${escapeHtml(errText)}</div>`;
-      } else {
-        msgEl.innerHTML = `<span style="color:#b52b2b;font-weight:700;">${escapeHtml(errText)}</span>`;
-      }
-    }
-    showToast(errText);
-    return false;
-  }
-  return true;
-}
-
-function resetCaptcha(keyName) {
-  if (window.grecaptcha && typeof window.grecaptcha.reset === "function" && captchaWidgetIds[keyName] !== null) {
-    try { window.grecaptcha.reset(captchaWidgetIds[keyName]); } catch (_) {}
-  }
-}
 
 function getShopExpiryTs(st) {
   const created = Number(st?.createdAt || Date.now());
@@ -2792,7 +2727,6 @@ function showSection(id) {
     target = role === "staff" ? "staffPortal" : role === "admin" ? "adminPanel" : "shop";
   }
   ALL_SECTIONS.forEach(sec => document.getElementById(sec).classList.toggle("hidden", sec !== target));
-  renderActiveCaptchaForSection(target);
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -3300,6 +3234,8 @@ async function placeOrder() {
     }
   }
 
+  const captchaToken = await executeRecaptchaV3("place_order");
+
   const { subtotal, deliveryCharge, total } = computeTotals();
   const lat = document.getElementById("deliveryLat").value;
   const lng = document.getElementById("deliveryLng").value;
@@ -3320,6 +3256,7 @@ async function placeOrder() {
     lng,
     distanceKm: Number(distVal || 0),
     mapUrl,
+    recaptchaToken,
     assignedRider: "",
     status: "Order Placed",
     items: cart.map(i => ({ id: i.id, name: i.name, price: Number(i.price), qty: Number(i.qty) })),
@@ -3488,9 +3425,6 @@ function switchCustomerAuthMode(mode) {
   document.getElementById("custNewPassword").classList.add("hidden");
   document.getElementById("custConfirmPassword").classList.add("hidden");
 
-  document.getElementById("customerCaptchaSlot").classList.toggle("hidden", isForgot);
-  if (isLogin || isSignup) mountCaptchaIn("customerCaptchaSlot", "customer");
-
   document.getElementById("forgotInlineBtn").classList.toggle("hidden", !isLogin);
 
   document.getElementById("customerAuthSubmitBtn").textContent = isSignup
@@ -3508,8 +3442,9 @@ async function submitCustomerAuth() {
   const ok = t => { msg.innerHTML = `<span style="color:#15803d;font-weight:700;">${escapeHtml(t)}</span>`; };
   try {
     requireFirebase();
+    await executeRecaptchaV3("customer_" + customerAuthMode);
+
     if (customerAuthMode === "signup") {
-      if (!verifyCaptchaOrWarn("customer", msg)) return;
       const name = document.getElementById("custRegName").value.trim();
       const mobile = document.getElementById("custRegMobile").value.trim();
       const email = document.getElementById("custRegEmail").value.trim().toLowerCase();
@@ -3519,7 +3454,6 @@ async function submitCustomerAuth() {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return err("Please enter a valid email address.");
       if (password.length < 6) return err("Password must be at least 6 characters.");
       await customerSignup({ name, mobile, email, password });
-      resetCaptcha("customer");
       ["custRegName", "custRegMobile", "custRegEmail", "custPassword"].forEach(id => document.getElementById(id).value = "");
       msg.textContent = "";
       showToast(`Account created! Welcome, ${name}`);
@@ -3533,7 +3467,6 @@ async function submitCustomerAuth() {
       await sendPasswordResetEmail(auth, email);
       return ok("Password reset link sent to your registered email.");
     }
-    if (!verifyCaptchaOrWarn("customer", msg)) return;
     const rawId = document.getElementById("custIdentifier").value.trim();
     const pass = document.getElementById("custPassword").value.trim();
     if (!rawId || pass.length < 6) return err("Enter your registered Mobile Number or Email and password (min 6 characters).");
@@ -3546,7 +3479,6 @@ async function submitCustomerAuth() {
         if (!ix.exists()) await setDoc(doc(db, "gl_login_index", m), { email: currentUser.email, uid: currentUser.uid });
       }
     } catch (e) { console.warn("login index repair skipped:", e.code || e.message); }
-    resetCaptcha("customer");
     document.getElementById("custIdentifier").value = "";
     document.getElementById("custPassword").value = "";
     msg.textContent = "";
@@ -3554,7 +3486,6 @@ async function submitCustomerAuth() {
     showShop();
   } catch (e) {
     console.error(e);
-    resetCaptcha("customer");
     err(friendlyError(e));
   }
 }
@@ -3612,7 +3543,6 @@ function switchStaffAuthMode(mode) {
     : "Select your role (<b>Manager</b>, <b>Delivery Staff</b>, or <b>Shop Owner</b>) and sign in with your User ID / Shop ID and Password.";
   document.getElementById("staffLoginFields").classList.toggle("hidden", isForgot);
   document.getElementById("staffForgotFields").classList.toggle("hidden", !isForgot);
-  if (!isForgot) mountCaptchaIn("staffCaptchaSlot", "staff");
   document.getElementById("staffLoginMessage").innerHTML = "";
 }
 
@@ -3625,6 +3555,7 @@ async function sendStaffOrShopPasswordReset() {
   }
   try {
     requireFirebase();
+    await executeRecaptchaV3("staff_reset");
     let targetEmail = raw;
     if (!raw.includes("@")) {
       const matchedStore = stores.find(s => String(s.shopLoginId || "").toLowerCase() === raw);
@@ -3658,18 +3589,16 @@ async function loginStaffAccount() {
   const userId = document.getElementById("staffLoginId").value.trim().toLowerCase();
   const password = document.getElementById("staffLoginPassword").value;
   const msgEl = document.getElementById("staffLoginMessage");
-  if (!verifyCaptchaOrWarn("staff", msgEl)) return;
   if (!userId || !password) { msgEl.innerHTML = `<div class="error-box">Enter User ID / Shop ID and password.</div>`; return; }
   try {
+    await executeRecaptchaV3("staff_login");
     await loginWithRole(staffEmail(userId), password, [role]);
-    resetCaptcha("staff");
     msgEl.innerHTML = "";
     document.getElementById("staffLoginPassword").value = "";
     showToast(`Welcome, ${currentUser?.name || userId}`);
     showStaffPortal();
   } catch (e) {
     console.error(e);
-    resetCaptcha("staff");
     msgEl.innerHTML = `<div class="error-box">${escapeHtml(friendlyError(e))}</div>`;
   }
 }
@@ -3994,18 +3923,16 @@ async function loginAdmin() {
   const email = document.getElementById("adminEmail").value.trim().toLowerCase();
   const pass = document.getElementById("adminPassword").value;
   const msg = document.getElementById("loginMessage");
-  if (!verifyCaptchaOrWarn("admin", msg)) return;
   if (!email || !pass) { msg.innerHTML = `<div class="error-box">Please enter admin email and password.</div>`; return; }
   try {
+    await executeRecaptchaV3("admin_login");
     await loginWithRole(email, pass, ["admin"]);
-    resetCaptcha("admin");
     msg.innerHTML = "";
     document.getElementById("adminPassword").value = "";
     showToast("Logged in as Admin");
     showAdminPanel();
   } catch (e) {
     console.error(e);
-    resetCaptcha("admin");
     msg.innerHTML = `<div class="error-box">${escapeHtml(friendlyError(e))}</div>`;
   }
 }
@@ -4200,7 +4127,7 @@ Object.assign(window, {
   syncStaffImagePreviewFromInput, createDeliveryStaffByManager, saveDeliveryChargeFromInput,
   loginAdmin, syncAdminNewStaffFields, createStaffAccountByAdmin, deleteStaffAccount, handleProductImageFile,
   syncImagePreviewFromInput, clearForm, saveProduct, editAdminProduct, deleteAdminProduct,
-  refreshAdminOrders, seedDemoData, assignOrderRider
+  refreshAdminOrders, seedDemoData, assignOrderRider, executeRecaptchaV3
 });
 
 /* INIT */
